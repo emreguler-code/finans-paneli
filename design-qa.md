@@ -22,6 +22,8 @@ Birlikte açılan odak karşılaştırmaları calendar-comparison.jpg, alert-com
 - Görseller: bu bileşenler raster varlık gerektirmez; mevcut Lucide ikonları kullanıldı. Finans logosu/marka varlıkları değiştirilmedi.
 - İçerik: kısa Türkçe başlıklar, veri kaybı açıklaması, anlamlı düğme etiketleri. Takvimde ay/yıl doğrudan seçimi ve sistem saati açıklaması korundu.
 
+Ek WebKit kabulünde de 105 kontrol geçti; webkit-mobile-keyboard-sequence.png ve webkit-mobile-discard-alert.png çalışan ikinci motorun görüntüleridir.
+
 Fiziksel cihaz klavye testi yapılmadı; browser/visualViewport simülasyonu bunun yerine sayılmaz. CI motor/Windows kabulü ayrı yayın kapısıdır. Görsel karşılaştırmada açık P0/P1/P2 kalmadı. Mobil kaynak tasarım bulunmadığından dar görünüm sözleşme ve işlevsel kabul üzerinden değerlendirildi.
 
 final result: passed

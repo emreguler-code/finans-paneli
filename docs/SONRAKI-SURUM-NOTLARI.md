@@ -1660,3 +1660,7 @@ Kullanıcı birikmiş notlarla birlikte mobil sorunların giderildiği yeni sür
 ### 1.31.0 uygulama kaydı
 
 30 Kasım 2026 talimatı kapsamında kompakt Radix takvim, ortak Dialog/AlertDialog, mobil klavye/odak ve sıralama sadeleştirmesi uygulandı. Tasarım sözleşmesi 1.31 olarak güncellendi. Detay: SURUM-1.31.0.md ve TEST-RAPORU-1.31.0.md. Yayın sonucu CI ve indirilen paket doğrulaması tamamlandığında publication.json içinde kaydedilir; bu paragraf tek başına yayın başarı beyanı değildir.
+
+### 1.31.0 yayın sonucu — 30 Kasım 2026
+
+Windows/Linux kabulü başarılı; v1.31.0 GitHub Release yayımlandı. Release varlıkları indirilerek checksum ve depodaki hosting ZIP eşliği doğrulandı. Nihai kaynak/tag b00bb935e762f48d5c3522c4461d363f89a53abd, yayın kaydı evidence/1.31.0/publication.json. Hosting bağlantısı/yükleme yapılmadı. Fiziksel cihaz testi yapılmadı. Yeni talepler için yeniden açık uygulama talimatı gerekir.
