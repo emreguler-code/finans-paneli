@@ -769,7 +769,13 @@ const server = http.createServer((req, res) => {
         !(await p.locator(".radix-popover").count()),
       );
       await dateTrigger.click();
+      await p.locator(".radix-popover").waitFor();
       await p.keyboard.press("Escape");
+      await p.locator(".radix-popover").waitFor({ state: "hidden" });
+      await p.waitForFunction(
+        (trigger) => document.activeElement === trigger,
+        await dateTrigger.elementHandle(),
+      );
       ok(
         "Calendar Escape returns focus to its trigger",
         await dateTrigger.evaluate((n) => n === document.activeElement),

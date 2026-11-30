@@ -9,3 +9,5 @@
 - Güvenlik denetiminde bilinen açık bulunmadı.
 
 Fiziksel iPhone/Android klavyesi denenmedi. VisualViewport olay simülasyonu gerçek işletim sistemi klavyesi değildir. Kullanıcı videosundan gerçek kayıt içeren kareler depoya eklenmedi; kanıt ekranları sentetik veridir.
+
+İlk CI adayı 6d2e82e: Windows kabulü geçti; Linux takvim Escape kontrolü kapanış sonrası odak dönüşü tamamlanmadan ölçüm yaptığı için başarısız oldu. Takvimin açıldığını/kaybolduğunu ve tetikleyici odağını olay sonucuna göre bekleyen kabul düzeltildi; bekleme süre aşımı gerçek odak hatasını yine başarısız kılar. Finansal/arayüz kaynak veya ZIP değiştirilmedi. Nihai yayın yalnız yeni CI sonucuyla doğrulanır.
