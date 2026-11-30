@@ -1,0 +1,110 @@
+.dialog-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: var(--overlay-dim);
+  backdrop-filter: none;
+}
+.finance-dialog {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
+  transform: translate(-50%, -50%);
+  z-index: 221;
+  display: flex;
+  flex-direction: column;
+  width: min(600px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(var(--visible-height, 100dvh) - 24px);
+  background: var(--surface-raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-dialog);
+  box-shadow: 0 12px 32px var(--palette-202c3918);
+  overflow: hidden;
+}
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.dialog-heading h2 {
+  font-size: var(--text-section);
+  margin: 0;
+}
+.finance-dialog .sheet-body {
+  overflow-y: auto;
+}
+.radix-alert {
+  position: fixed;
+  inset: auto;
+  left: 50%;
+  top: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
+  transform: translate(-50%, -50%);
+  z-index: 301;
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(var(--visible-height, 100dvh) - 24px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-dialog);
+  padding: 24px;
+  box-shadow: 0 12px 32px var(--palette-202c3918);
+}
+.overlay-shade.dialog-shade {
+  z-index: 300;
+}
+.alert-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.alert-copy > svg {
+  flex-shrink: 0;
+  color: var(--status-warning);
+}
+.alert-copy h2 {
+  margin: 0 0 8px;
+  font-size: var(--text-section);
+}
+.alert-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.radix-alert .confirmation-actions {
+  flex-direction: row-reverse;
+}
+.radix-popover {
+  position: relative;
+  inset: auto;
+  z-index: 240;
+  max-height: var(--radix-popover-content-available-height);
+  overflow-y: auto;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+  .finance-dialog:has(.entry-form) {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+  }
+}
+
+.radix-popover .date-footer {
+  position: sticky;
+  bottom: -16px;
+  background: var(--surface-raised);
+  padding-block: 8px;
+  margin-top: 0;
+}
+
+.radix-alert .danger-text {
+  border-color: var(--status-negative);
+}

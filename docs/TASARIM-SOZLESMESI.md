@@ -1,6 +1,6 @@
 # Sade Netlik — tek güncel tasarım sözleşmesi
 
-Sözleşme sürümü 1.30, 26 Kasım 2026. Kullanıcının tasarım analizi sonrası açık uygulama talimatıyla yürürlüğe girer. Önceki tasarım belgeleri ve AGENTS sürüm paragrafları tarihçedir. Çelişki halinde bu belge kullanılır; yeni bir kullanıcı kararı uygulamaya alınırken bu belge de güncellenir. Bu belge ürünün finansal hesaplama modelini değiştirmez.
+Sözleşme sürümü 1.31, 30 Kasım 2026. Kullanıcının tasarım analizi sonrası açık uygulama talimatıyla yürürlüğe girer. Önceki tasarım belgeleri ve AGENTS sürüm paragrafları tarihçedir. Çelişki halinde bu belge kullanılır; yeni bir kullanıcı kararı uygulamaya alınırken bu belge de güncellenir. Bu belge ürünün finansal hesaplama modelini değiştirmez.
 
 ## 1. Konsept ve görsel roller
 
@@ -29,6 +29,10 @@ Sağdaki İşlemin etkisi alanında etiket solda, para sağda, sonuç bakiye dah
 Radix Select form ve sayfa araçlarındaki ortak seçim altyapısıdır; takvimin kendi iç ay/yıl denetimleri bileşene özgü native kontroller olarak kalır. Görünümü ortak tokenlarla oluşturulur. Yerel FormData/doğrulama korunur. Serbest etiket ve banka araması gerçek combobox görevini korur; bunlar basit seçim menüsüyle karıştırılmaz. Klavye, odak dönüşü, Escape ve ekran sınırlarına bağlı portal davranışı doğrulanır.
 
 İşlem seçilmeden işlem ek bilgileri gösterilmez. Zorunlu boş alan ana akışta görünür veya ilgili bölüm açık gelir; kısa vurgu reduced-motion tercihini gözetir. İsteğe bağlı ayrıntı varsayılan kapalıdır; düzenlemede mevcut ilgili veri gizlenerek kaybolmaz. İşlem tarihi başlangıçta ikon, seçim sonrası kısa tarih olabilir; saat aynı pencerededir. Dokunulmamış yeni saat kayıt anındaki uygulama saati; düzenlemede eski saat korunur. Aynı takvim tetikleyicisi tekrar tıklanınca kapanır.
+
+Takvimler Radix Popover ile tetikleyiciye bağlı beyaz, tek başlıklı kompakt yüzeydir; tek tarih/saat bir ay, aralık seçiminde mevcut iki ay/preset davranışı korunur. Ay/yıl doğrudan seçilebilir. Saat aynı pencerede, Bugün/Uygula alt bölümündedir. Ekran sınırında içerik kayabilir; alt eylemler görünür kalır. Standart merkezi pencereler Radix Dialog, taslak terk etme Radix AlertDialog kullanır. Modal arka plan karartılır; blur yoktur. Taslak onayında ilk odak Düzenlemeye dön, veri kaybı eylemi ikincildir. Bağlamsal özet ancak doğrulanmış taslak bilgisi varsa eklenebilir; zorunlu tekrar bilgi değildir.
+
+Mobil klavye visualViewport yüksekliğini daralttığında ana kabuk bu yüksekliğe zorlanmaz. Gerekli alt kaydırma payı ayrılır; odak alanı yalnız görünür sınır dışındaysa en yakın kaydırma sahibinde en kısa mesafeyle görünür kılınır. Kullanıcının pinch zoom hareketi otomatik odak düzeltmesini tetiklemez; yakınlaştırma kapatılmaz. Portal içindekiler dahil mobil veri girişleri en az 16 px olur. Mobil sıralama araçları tek satırda yerel yatay kayar; sayfa genişlemez.
 
 ## 4. Liste, özet ve boş durumlar
 

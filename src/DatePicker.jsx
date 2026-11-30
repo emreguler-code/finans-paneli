@@ -6,8 +6,8 @@ import React, {
   useId,
 } from "react";
 import { createPortal } from "react-dom";
-import { FloatingPanel } from "./FloatingPanel";
-import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { AnchoredPopover } from "./AnchoredPopover";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { dateAdd, weekStart } from "./list-utils.mjs";
 import { presetRange, monthDays, shiftMonth } from "./date-utils.mjs";
 export const dateLabel = (d) =>
@@ -214,7 +214,7 @@ export function DatePicker({
     [draftEnd, setDraftEnd] = useState(""),
     [timeDraft, setTimeDraft] = useState(""),
     [timeChanged, setTimeChanged] = useState(false);
-  const CalendarWindow = FloatingPanel;
+  const CalendarWindow = AnchoredPopover;
   const close = React.useCallback(() => setAnchor(null), []);
   function show(e) {
     if (anchor) {
@@ -299,7 +299,7 @@ export function DatePicker({
       )}
       {anchor && (
         <CalendarWindow
-          title={label}
+          title={onTimeChange ? "İşlem tarihi ve saati" : label}
           anchor={anchor}
           width={range ? 620 : 340}
           className="date-floating"
@@ -310,17 +310,6 @@ export function DatePicker({
               "sheet-scroll date-centered " + (range ? "date-range" : "")
             }
           >
-            <div className="date-pop-head">
-              <strong>{label}</strong>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Takvimi kapat"
-                onClick={close}
-              >
-                <X size={18} />
-              </button>
-            </div>
             {range && (
               <div className="date-presets">
                 {["Bugün", "Bu Hafta", "Bu Ay", "Son 3 Ay", "Son 1 Yıl"].map(
@@ -438,7 +427,7 @@ export function DatePicker({
             )}
             {onTimeChange && (
               <label className="date-time-field">
-                İşlem saati
+                <span>Saat</span>
                 <input
                   type="time"
                   step="1"

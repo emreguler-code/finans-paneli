@@ -358,9 +358,11 @@ export function Ledger({
                             />
                           </strong>
                         </div>
-                        <p className="mobile-txn-description">
-                          {e.description || operationLabel(e)}
-                        </p>
+                        {e.description && (
+                          <p className="mobile-txn-description">
+                            {e.description}
+                          </p>
+                        )}
                         {active && (
                           <div className="mobile-txn-details">
                             <span>

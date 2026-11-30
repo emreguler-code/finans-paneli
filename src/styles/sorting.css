@@ -44,10 +44,14 @@
 @container ledger (width < 880px) {
   .ledger-mobile-sort {
     display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
     padding: 8px 16px;
     border-top: 1px solid var(--line);
   }
   .ledger-mobile-sort .sort-label {
+    flex-shrink: 0;
     min-height: 44px;
   }
 }

@@ -1,5 +1,6 @@
-import { useId, useLayoutEffect, useRef } from "react";
-import { createPortal } from "react-dom";
+import { useLayoutEffect, useRef } from "react";
+import * as AlertDialog from "@radix-ui/react-alert-dialog";
+import { TriangleAlert } from "lucide-react";
 const inertLocks = new WeakMap();
 let scrollLocks = 0,
   priorOverflow = "";
@@ -25,83 +26,72 @@ export function isolateBackground(elements) {
     if (--scrollLocks === 0) document.body.style.overflow = priorOverflow;
   };
 }
-// App-independent layer: never clipped by a table, drawer or composer overflow.
+// Radix owns focus trapping; the existing inert lock remains shared with drawers.
 export function DiscardConfirmation({ onContinue, onDiscard }) {
-  const ref = useRef(null),
-    heading = useId(),
-    description = useId(),
-    callbacks = useRef({ onContinue, onDiscard });
-  callbacks.current = { onContinue, onDiscard };
-  useLayoutEffect(() => {
-    const prior = document.activeElement;
-    const release = isolateBackground([
-      ...document.querySelectorAll(".app,.drawer-layer"),
-    ]);
-    ref.current?.querySelector("button")?.focus({ preventScroll: true });
-    const key = (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        callbacks.current.onContinue();
-      }
-      if (e.key === "Tab") {
-        const buttons = [
-          ...ref.current.querySelectorAll("button:not(:disabled)"),
-        ];
-        if (e.shiftKey && document.activeElement === buttons[0]) {
-          e.preventDefault();
-          buttons.at(-1)?.focus();
-        } else if (!e.shiftKey && document.activeElement === buttons.at(-1)) {
-          e.preventDefault();
-          buttons[0]?.focus();
-        }
-      }
-    };
-    document.addEventListener("keydown", key, true);
-    return () => {
-      document.removeEventListener("keydown", key, true);
-      release();
-      requestAnimationFrame(() => {
-        if (prior?.isConnected) prior.focus({ preventScroll: true });
-      });
-    };
-  }, []);
-  return createPortal(
-    <div
-      className="overlay-layer discard-layer"
-      data-overlay-layer="confirmation"
-    >
-      <button
-        type="button"
-        className="overlay-shade"
-        aria-label="Onayı kapat, düzenlemeye dön"
-        tabIndex={-1}
-        onClick={onContinue}
-      />
-      <section
-        ref={ref}
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby={heading}
-        aria-describedby={description}
-        className="discard-confirm"
-      >
-        <h2 id={heading}>Değişiklikler kaydedilmedi</h2>
-        <p id={description}>Çıkarsanız girdiğiniz bilgiler kaybolacak.</p>
-        <div className="confirmation-actions">
-          <button type="button" className="primary-button" onClick={onContinue}>
-            Düzenlemeye dön
-          </button>
+  const safe = useRef(null);
+  useLayoutEffect(
+    () =>
+      isolateBackground([...document.querySelectorAll(".app,.drawer-layer")]),
+    [],
+  );
+  return (
+    <AlertDialog.Root open>
+      <AlertDialog.Portal>
+        <AlertDialog.Overlay asChild>
           <button
             type="button"
-            className="secondary-button danger-text"
-            onClick={onDiscard}
-          >
-            Değişikliklerden vazgeç
-          </button>
-        </div>
-      </section>
-    </div>,
-    document.body,
+            tabIndex={-1}
+            className="overlay-shade dialog-shade"
+            aria-label="Onayı kapat, düzenlemeye dön"
+            onClick={onContinue}
+          />
+        </AlertDialog.Overlay>
+        <AlertDialog.Content
+          className="discard-confirm radix-alert"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            safe.current?.focus({ preventScroll: true });
+          }}
+          onEscapeKeyDown={(event) => {
+            event.preventDefault();
+            onContinue();
+          }}
+        >
+          <div className="alert-copy">
+            <TriangleAlert size={24} aria-hidden="true" />
+            <div>
+              <AlertDialog.Title>
+                Değişikliklerden vazgeçilsin mi?
+              </AlertDialog.Title>
+              <AlertDialog.Description>
+                Bu işlem henüz kaydedilmedi. Çıkarsanız girdiğiniz bilgiler
+                kaybolur.
+              </AlertDialog.Description>
+            </div>
+          </div>
+          <div className="confirmation-actions">
+            <AlertDialog.Cancel asChild>
+              <button
+                ref={safe}
+                type="button"
+                className="primary-button"
+                onClick={onContinue}
+              >
+                Düzenlemeye dön
+              </button>
+            </AlertDialog.Cancel>
+            <AlertDialog.Action asChild>
+              <button
+                type="button"
+                className="secondary-button danger-text"
+                onClick={onDiscard}
+              >
+                Değişikliklerden vazgeç
+              </button>
+            </AlertDialog.Action>
+          </div>
+        </AlertDialog.Content>
+      </AlertDialog.Portal>
+    </AlertDialog.Root>
   );
 }

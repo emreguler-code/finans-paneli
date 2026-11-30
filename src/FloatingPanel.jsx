@@ -2,6 +2,15 @@ import { useLayoutEffect, useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 const panels = new Map();
+export function registerFloatingPanel(id, element, anchor, close) {
+  panels.set(id, {
+    element,
+    anchor,
+    close,
+    parent: anchor?.closest("[data-floating-panel]")?.dataset.floatingPanel,
+  });
+  return () => panels.delete(id);
+}
 function inside(id, target) {
   let node = target?.closest?.("[data-floating-panel]");
   while (node) {

@@ -1610,3 +1610,53 @@ Kullanıcı tasarım kararlarının çakışmasını gidermeyi, tek güncel söz
 ## 26 Kasım 2026 — 1.30.0 tamamlandı ve doğrulanarak yayımlandı
 
 Tek güncel tasarım sözleşmesi, tarihsel kararların ayrılması ve ortak Radix UI + CSS Grid düzeni uygulandı. Seçim altyapısı form ve sayfa araçlarına yayıldı; arama komutları, zorunluluk/odak ve taslak koruması uyumlandı. Gerçek form container genişliği ve tek bölüm aralığı kuralı doğrulandı. Windows/Linux tam kabulü sonrası v1.30.0 yayımlandı; kaynak 12f423d99e19fcec68289afef8f9b149ffd2136e, koşu 45826515683. İndirilen dört varlık ve depodaki hosting ZIP eşliği docs/evidence/1.30.0/publication.json içinde doğrulandı. Hosting/cron kurulumu yapılmadı. Bu sürümün uygulama talimatı yeni taleplere taşınmaz; sonraki fikirler önce notlara alınır.
+
+## 28 Kasım 2026 — Açılır pencereler için görsel alternatifler
+
+Kullanıcı mevcut açılır pencereleri beğenmediğini belirterek birkaç örnek imaj istedi. Product Design görsel çalışma kapsamında mevcut Sade Netlik dili korunarak üç bağımsız alternatif hazırlanır. Karşılaştırma için işlem tarihi ve saati seçimi ortak örnektir: tek sütunlu kompakt takvim, tarih/saatin yan yana ayrıldığı panel ve hızlı gün seçimli düzen. Bunlar Radix Popover ile uygulanabilecek görsel yönlerdir; mevcut Radix kapsamı yalnız Select'tir. Takvim/filtre/bildirim için tetikleyiciye bağlı açılma, karartma/blur/sayfa kayması olmaması kuralı korunur. Tarih örneği 28 Kasım 2026 Cumartesi'ye dayanır. Tasarım seçimi uygulama talimatı sayılmaz; uygulama kodu, bağımlılık veya yayın değiştirilmez.
+
+Bu turda görüntülenen alternatiflerin sırası (yalnız tasarım seçimi için):
+
+1. Kompakt takvim — `/workspace/generated_images/exec-dd6f4438-2111-4291-ae5d-ae6e5f30da10.png`
+2. Tarih ve saat yan yana — `/workspace/generated_images/exec-9c8f4012-78ca-48fa-a616-26da0299d8e2.png`
+3. Hızlı gün seçimi — `/workspace/generated_images/exec-5790be93-5745-479e-a43c-7ad2d35cf73f.png`
+
+Görseller çalışma taslağıdır; Radix'in hazır görünümü veya çalışan bileşen ekran görüntüsü değildir. Kullanıcının seçim/geri bildirimi beklenir; seçim kodlama/yayın yetkisi vermez.
+
+## 28 Kasım 2026 — Kompakt takvim seçimi ve Dialog / Alert Dialog görselleri
+
+Kullanıcı önceki takvim alternatiflerinden ekranda ilk gösterilen Kompakt takvim tasarımını beğendi ve not alınmasını istedi. Seçilen görsel: `/workspace/generated_images/exec-dd6f4438-2111-4291-ae5d-ae6e5f30da10.png`. Tek sütunlu ay takvimi, altında saat, Bugün erişimi ve Uygula eylemi; tetikleyiciye bağlı açılma, karartma/blur olmaması korunacak. Bu bir tasarım seçimidir; kodlama/yayın izni değildir.
+
+Ardından Dialog / Alert Dialog için görsel çalışma istendi. Üç örnek hazırlanır: PDF/CSV indirme seçenekleriyle normal Dialog; kaydedilmemiş değişiklikler için kompakt Alert Dialog; aynı uyarının değişiklik bağlamını daha belirgin gösteren alternatifi. Sade Netlik paleti, ortak ölçüler, hafif karartma ve bulanıklık olmaması temel alınır. Diyalog örnekleri tasarım incelemesidir; yeni dışa aktarma adımı veya onay davranışı kendiliğinden uygulamaya alınmaz. Finansal satır ayrıntısı ve iptali için daha önce kaldırılan modal akışları geri getirilmez. Uygulama kodu, bağımlılık veya sürüm değiştirilmez.
+
+Bu Dialog / Alert Dialog turunda görüntülenme sırası:
+
+1. Normal Dialog, Hareketleri indir — `/workspace/generated_images/exec-02397897-88eb-48b5-bb25-c8ddea490b96.png`
+2. Kompakt Alert Dialog, Değişikliklerden vazgeçilsin mi — `/workspace/generated_images/exec-0403b44d-3575-4c6a-bccf-d7bba21bee8f.png`
+3. Bağlamlı Alert Dialog, Bu taslaktan vazgeçilsin mi — `/workspace/generated_images/exec-cf1fff5a-c0ca-4521-aa78-0114db00e0cc.png`
+
+Bu sıra önceki takvim alternatiflerinden ayrı bir görsel setidir. Henüz bu setten seçim yapılmadı. Güvenli Düzenlemeye dön eylemi ile değişiklikleri kaybettiren Vazgeç eylemi ayrıştırıldı; dönme eylemi kaydetme olarak etiketlenmedi. Görseller prototip imajdır, çalışan Dialog/Alert Dialog entegrasyonu değildir.
+
+## 30 Kasım 2026 — Mobil klavye açılışı ve görünüm kararlılığı
+
+Kullanıcı, Dialog/Alert Dialog üç görselini şimdilik olumlu değerlendirdi; bu set için tek alternatif seçmedi ve uygulama talimatı vermedi. Ardından mobil sorunu göstermek üzere 44,62 saniyelik ekran kaydı paylaştı. Video yerel olarak incelendi; canlı hosting'e bağlanılmadı. Gerçek kullanıcı kayıtları içerebilecek kareler depo/Release'e eklenmez.
+
+Gözlemler:
+
+- Yaklaşık 6–10. saniyelerde yeni işlem açıklamasına odaklanıp klavye açıldığında içerik belirgin biçimde büyüyor/kayıyor, odaktaki alan görünür bölgeden çıkıyor ve büyük boş zemin oluşuyor. Bazı kontroller sağdan kesiliyor. Klavye kapatılınca görünüm geri toparlanıyor.
+- Yaklaşık 43–44. saniyelerde düzenlemedeki ödeme tutarına odaklanınca benzer büyüme/konum değişimi tekrar görülüyor. Hata yalnız bir metin alanına özgü görünmüyor.
+- Dar ekranda hareket listesinin geniş tablo başlıkları görünür kalıyor; Bakiye başlığı ayrı satıra düşüyor ve mobil satır içeriğinde işlem adı tekrarı görülüyor. Bu da ayrı duyarlı sunum kontrolüdür.
+
+Kaynakta incelenecek adaylar: src/ui.jsx useViewport içindeki visualViewport yüksekliği/ofseti, resize/focusin sırasında scrollIntoView(center) çağrısı ve src/styles/app-shell.css içindeki visible-height ile ana kabuğun daraltılması. Tarayıcının otomatik odak kaydırması/yakınlaştırmasıyla uygulama kaydırmasının birlikte çalışması güçlü bir adaydır; videodan kesin kök neden veya Radix hatası ilan edilmez. Kaynakta mobil girişler için 16 px kuralı bulunduğundan, ilgili cihazda gerçekten hesaplanan yazı boyutu ayrıca ölçülmeden font nedeniyle yakınlaştırma kesinleştirilmez. Videodaki yüklü sürüm/tarayıcı motoru sürümü doğrulanmadı.
+
+Hedef davranış önerisi: klavye açılınca form yatay ölçüsü sabit kalmalı; yalnız gerektiği kadar dikey kaydırılarak odaktaki kontrol klavyenin üstünde görünür tutulmalı. Boş alan, çift kaydırma veya sağdan kesilme oluşmamalı. Kapatınca görünüm, taslak, seçim ve odak kararlı kalmalı. Kullanıcının elle yakınlaştırması engellenmemeli. Gerçek iOS/WebKit klavye aç/kapa, metin/nümerik giriş, kaydırılmış sayfada yeni kayıt/düzenleme ve döndürme durumlarıyla tekrar kontrol gerekir; yalnız viewport boyutunu küçülten sentetik test yeterli kabul edilmez.
+
+Bu tur video/kaynak incelemesi ve not alma kapsamındadır. Cihazda yeniden üretim veya düzeltme yapılmadı; uygulama kodu, sürüm, bağımlılık ve yayın değiştirilmedi. Açık kodlama talimatı beklenecek.
+
+## 30 Kasım 2026 — 1.31.0 açık kodlama ve yayın talimatı
+
+Kullanıcı birikmiş notlarla birlikte mobil sorunların giderildiği yeni sürümün kodlanmasını ve yayımlanmasını açıkça istedi. Kapsam: seçilen kompakt tarih/saat popover'ı, ortak Dialog/Alert Dialog altyapısı ve görsel dili, mobil klavye/odak/viewport kararlılığı ve dar hareket listesi sunumu. Üç diyalog örneği farklı görevler için olumlu değerlendirildiğinden normal Dialog için ilk örneğin sade kabuğu, taslak korumasında kompakt güvenli onay düzeni kullanılır; ek bağlam yalnız güvenilir mevcut veri varsa gösterilir. İşlem ayrıntısı/iptali için kaldırılan modal akışlar geri getirilmez. Gerçek cihaz videosu yeniden üretim sınırı olarak korunur; fiziksel cihaz doğrulanmadan fiziksel iOS kabulü iddia edilmez. Finansal model/şema korunur. GitHub Release ve hostinge hazır ZIP kapsam içindedir; canlı hosting/cron kurulumu yapılmaz.
+
+### 1.31.0 uygulama kaydı
+
+30 Kasım 2026 talimatı kapsamında kompakt Radix takvim, ortak Dialog/AlertDialog, mobil klavye/odak ve sıralama sadeleştirmesi uygulandı. Tasarım sözleşmesi 1.31 olarak güncellendi. Detay: SURUM-1.31.0.md ve TEST-RAPORU-1.31.0.md. Yayın sonucu CI ve indirilen paket doğrulaması tamamlandığında publication.json içinde kaydedilir; bu paragraf tek başına yayın başarı beyanı değildir.

@@ -1,9 +1,9 @@
-Finans 1.30.0, tasarım kurallarını tek güncel sözleşmede toplar ve ortak Radix UI + CSS Grid form düzenini uygular.
+Finans 1.31.0, seçilen açılır pencere tasarımlarını uygular ve mobil veri girişini daha kararlı hale getirir.
 
-- Açıklama → Etiket → Tutar hizası; çizgisiz etki özeti ve kompakt mobil görünüm.
-- Ortak seçim menüleri, görünür doğrulama odağı ve korunan taslak davranışı.
-- Hesap/kart/araç formlarında anlamlı alan genişlikleri ve tutarlı kontrol hatları.
-- Daha kısa boş durumlar, metrik sayısına uygun özetler ve Türkçe tarih çipleri.
-- Finansal model, API ve şema 12 korunur.
+- Kompakt Radix takvim; tarih/saat aynı pencerede, tetikleyici tekrar tıklanınca kapanır.
+- Ortak Radix Dialog ve güvenli odaklı AlertDialog; taslak koruması sürer.
+- Mobilde 16 px girişler, klavye açılışında sabit kabuk ve asgari odak kaydırması.
+- Tek satır mobil sıralama ve tekrarsız hareket açıklaması.
+- Finansal hesaplama/API/şema 12 değişmedi.
 
-`-hosting.zip` dosyasını mevcut kurulum klasörüne çıkarabilirsiniz. Gerçek config/veri/yedek pakette bulunmaz. Yüklemeden önce mevcut kurulumun yedeğini alın; update.php kontrol akışını izleyin. Hosting ve cron kurulumu otomatik yapılmaz.
+Fiziksel telefon testi yapılmadı; tarayıcı ve viewport simülasyon kontrolleri uygulandı. `finans-paneli-1.31.0-hosting.zip` yüklemeye hazır pakettir. Gerçek config/veri/yedek içermez. Hosting yüklemesini kullanıcı yapar.

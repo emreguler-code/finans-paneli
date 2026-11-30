@@ -1,38 +1,27 @@
-# Design QA — 1.30.0
+# Design QA — 1.31.0
 
-## Hedef ve kanıt
+## Hedef ve karşılaştırma
 
-Görsel başlangıç kaynağı: docs/evidence/design-audit-2026-11-26/04-supplier-form.png, 14-cards-form.png, 05-supplier-mobile.png. Hedef bunları birebir kopyalamak değildir: kullanıcının onayladığı sonraki görsel yön ve Açıklama → Etiket → Tutar değişikliği, docs/TASARIM-SOZLESMESI.md içinde ölçülebilir sözleşmeye çevrilmiştir. Yeni bir tema veya finansal model hedeflenmez.
+Seçili takvim: /workspace/generated_images/exec-dd6f4438-2111-4291-ae5d-ae6e5f30da10.png (1522 × 1033). Standart Dialog stil referansı: exec-02397897-88eb-48b5-bb25-c8ddea490b96.png (1312 × 1199). Kompakt AlertDialog: exec-0403b44d-3575-4c6a-bccf-d7bba21bee8f.png (1312 × 1199). Kullanıcının ilk takvim seçimi ve üç dialog örneğine verdiği geçici onay uygulanır; yeni bir ihracat akışı eklenmez.
 
-Uygulama: docs/evidence/1.30.0 içindeki aynı numaralı yeni görüntüler. Viewport 1440 × 1000 ve 390 × 844 CSS px; deviceScaleFactor 1. Eski/yeni görüntüler aynı viewport ve aynı Alış/boş tutar veya yeni kart durumundadır. Örnek veriler sentetiktir.
+Derlenmiş uygulama Chromium ekranları docs/evidence/1.31.0 içindedir. Masaüstü 1440 × 1000, mobil 390 × 844 CSS px, deviceScaleFactor 1. Sentetik veri kullanılır. Tam ekranlar radix-calendar.png, radix-dialog-desktop.png, mobile-discard-alert.png ve mobile-keyboard-sequence.png olarak incelendi. Gerçek video kareleri commit edilmedi.
 
-Birlikte açılıp incelenen karşılaştırmalar: docs/evidence/1.30.0/form-comparison.png (2314 × 331), card-comparison.png (2314 × 569), mobile-comparison.png (804 × 874). Masaüstünde yalnız içerik bölgesi aynı koordinatlardan kırpıldı, yeniden ölçeklenmedi. Mobil tam viewport iki yana yerleştirildi. Bunlar görsel karşılaştırma kanıtıdır; üretim arayüzünün parçası değildir.
+Birlikte açılan odak karşılaştırmaları calendar-comparison.jpg, alert-comparison.jpg, dialog-comparison.jpg. Kaynak görseldeki ilgili bileşen kırpıldı; ilk iki kaynak en fazla 520 × 650 boyutuna oransal küçültüldü, uygulama bileşeni CSS piksel ölçeğinde gösterildi. Bunlar piksel eşitliği iddiası taşımaz: kaynak konsept daha büyük ölçekte ve farklı örnek ay/veriyle hazırlanmıştır. Dialog karşılaştırması aynı görev değildir; yalnız ortak yüzey/başlık/eylem düzeni değerlendirilir. Uygulama kendi güvenlik metinlerini korur. Mobil onayda düğmeler dar ekranda üst üste gelir.
 
 ## Bulgu ve düzeltme geçmişi
 
-- P1: başlık aşağıda, tutar bağımsız üstteydi. Başlık seçeneklerle merkezlendi; açıklama/etiket/tutar ortak giriş satırına alındı. Ortak 44 px üst/alt kenarları browser testinde kontrol edildi. Son kanıt form-comparison.png.
-- P2: karttaki uzun etiketler tarih kontrollerini aşağı kaydırıyordu. İlk subgrid denemesinde display:contents mirası grid'i etkisiz bıraktı; açık grid tanımı eklendi. İç satırın bağımsız grid'i de tarih hizasını bozdu; alanlar ana subgrid'e katıldı. Son kanıt card-comparison.png: üç tarih/sayı kontrolü aynı hatta.
-- P2: boş/tekrarlanan mobil önizleme ve büyük kimlik listeyi aşağı itiyordu. Kimlik sadeleştirildi, etiket/tutar aynı satıra alındı, sonuç yokken tekrarlanan mevcut bakiye kaldırıldı; boş koşul grubu yer ayırmıyor. Son kanıt mobile-comparison.png: Kaydet ve hareket listesinin başlangıcı aynı viewport'ta erişilebilir.
-- P2: üç metrikli özet iki satırda boş hücre bırakıyordu. Özet kırılımı yardımcı sütundan ayrıldı; 18-plan.png içinde üç metrik bir satırda.
+- P2: ilk derlemede takvim zaman alanı dikey çok yer kapladığından Uygula düğmesi ekran sınırında kısmen gizleniyordu. Saat etiketi ve giriş aynı satıra alındı, yardım altına taşındı ve alt eylemler sticky yapıldı. Son radix-calendar.png içinde Bugün/Uygula görünür.
+- P2: ilk onayda uyarı ikonunun renk tokenı tanımsızdı; status-warning kullanıldı, veri kaybı düğmesinin çerçevesi status-negative oldu. Son mobile-discard-alert.png bu durumu gösterir.
+- İşlevsel kabul: takvim toggle/Escape/odak dönüşü; normal Dialog temiz kapatma ve kirli taslağı koruma; AlertDialog güvenli başlangıç odağı ve geri dönüş. Mobil visualViewport resize+pan dizisinde hem açıklama hem tutar alanı görünür sınır içinde kalır, kabuk boyu ve değerler korunur. Konsol çalışma hatası yok.
 
-- P2: son ek kontrolde boş grafiğin flex-basis değeri height değerini eziyordu. Boş duruma özel 160 px flex-basis tanımlandı; yüksekliği 180 px altında tutan kabul testi eklendi. Yeni 01-overview.png boş grafik yüksekliğini doğrular.
+## Zorunlu yüzeyler
 
-- P2: metadata form kartı hem kendi alt marjını hem kabuk aralığını alarak çift boşluk üretiyordu. Kendi gap değerini yöneten cari/hesap/kart sütunlarında fazladan kart alt marjı kaldırıldı; normal blok akışındaki araç kartı tek standart aralığını korur. Yeni hesap/kart/araç/cari kabulüne gerçek kartlar arası mesafe ölçümü eklendi. Tüm form yüzeyleri kendi inline-size container'ı üzerinden daralır; 19-profile-wide.png dar yardımcı sütunda alanların okunabilir kaldığını gösterir.
+- Font: mevcut yerel Inter, 16 px bölüm başlığı; mobil giriş en az 16 px. Kaynak konseptteki büyütülmüş yazılar ürünün mevcut ölçeğine uyarlanır.
+- Geometri: 44 px eylemler, 8/12/14 px mevcut köşeler, tek başlık ve sade iki sütunlu saat satırı. Ekran sınırına çarpan popover kayabilir; sayfayı genişletmez.
+- Renk: sözleşme beyaz/porselen/turkuaz; modal karartma var, blur yok. Uyarı ve veri kaybı semantiği ayrı.
+- Görseller: bu bileşenler raster varlık gerektirmez; mevcut Lucide ikonları kullanıldı. Finans logosu/marka varlıkları değiştirilmedi.
+- İçerik: kısa Türkçe başlıklar, veri kaybı açıklaması, anlamlı düğme etiketleri. Takvimde ay/yıl doğrudan seçimi ve sistem saati açıklaması korundu.
 
-## Beş zorunlu yüzey
-
-- Font/tipografi: yerel Inter ve mevcut metin hiyerarşisi korunmuş; tutar/etiketler okunuyor. Mobil giriş ölçüsü sözleşmeye uygun; uzun metin kontrollü sarılıyor.
-- Boşluk/geometri: ortak 12 px alan aralığı, 44 px kontrol, 8 px köşe; başlık, kontrol ve etki hizaları düzeltildi. Görsel hedefteki başlık satırından ayrılan tutar, kullanıcının sonraki tercihi doğrultusunda giriş satırındadır.
-- Renk/tokenlar: mevcut porselen/beyaz/turkuaz ve finansal roller korunmuş. Yeni renk teması, gölge veya dekorasyon eklenmedi.
-- Görsel/ikon kalitesi: mevcut Lucide ve marka varlıkları kullanıldı; yeni raster içerik gerekmedi. CSS ile logo/ikon taklidi üretilmedi.
-- Metin/içerik: kısa işlem etkisi ve ortak Kaydet; teknik tarih yerine Türkçe çip. Veri anlamı korunur; açıklama yerine otomatik uydurma metin eklenmez.
-
-## Etkileşim ve sınırlar
-
-Chromium ve WebKit forms130 kontrolleri: seçenek seçimi, görünür zorunlu alan odağı, Radix Escape ile yalnız menünün kapanması, taslak koruması, düzenleme gerekçesi, profil ve farklı genişlikler. Browser console: bu kabul koşularında runtime hata yok. 320/390/760/1100 genişlikler ve 1440 masaüstü kontrol edildi. Fiziksel telefon testi yapılmadı. Firefox yerel profil açılışı ortamda engellendi; platform kabulü GitHub iş akışında ayrı kapıdır.
-
-## Sonuç
-
-Son görüntülerde uygulanabilir P0/P1/P2 görsel bulgu kalmadı. Kaynakta tarif edilen alanların ve gerçek finansal durumların doğal yüksekliği vardır; tüm işlem türleri tek sabit yüksekliğe zorlanmaz. Görsel kabul, finansal API ve yayın kabulünün yerine geçmez.
+Fiziksel cihaz klavye testi yapılmadı; browser/visualViewport simülasyonu bunun yerine sayılmaz. CI motor/Windows kabulü ayrı yayın kapısıdır. Görsel karşılaştırmada açık P0/P1/P2 kalmadı. Mobil kaynak tasarım bulunmadığından dar görünüm sözleşme ve işlevsel kabul üzerinden değerlendirildi.
 
 final result: passed

@@ -8,7 +8,7 @@ body:has(.layout-shell) {
 
 .layout-shell {
   --sidebar: var(--shell-nav-full);
-  height: min(var(--visible-height, 100dvh), 100dvh);
+  height: 100dvh;
   min-height: 0;
   width: 100%;
   min-width: 0;
@@ -107,7 +107,7 @@ body:has(.layout-shell) {
   position: fixed;
   inset: 0 auto 0 0;
   width: min(280px, calc(100vw - 48px));
-  height: min(var(--visible-height, 100dvh), 100dvh);
+  height: 100dvh;
   z-index: var(--layer-navigation);
 }
 
@@ -247,6 +247,8 @@ body:has(.layout-shell) {
   overflow-x: hidden;
   scrollbar-gutter: stable;
   scroll-padding: 24px;
+  scroll-padding-block: var(--shell-header-height)
+    calc(16px + var(--keyboard-inset, 0px));
   overscroll-behavior: contain;
 }
 
@@ -256,6 +258,7 @@ body:has(.layout-shell) {
   min-width: 0;
   margin: 0 auto;
   padding: 24px var(--shell-gutter);
+  padding-bottom: calc(var(--shell-section-gap) + var(--keyboard-inset, 0px));
   container-type: inline-size;
   container-name: workspace;
 }
@@ -707,7 +710,7 @@ body:has(.layout-shell) {
   display: grid;
   place-items: center;
   padding: 20px;
-  height: min(var(--visible-height, 100dvh), 100dvh);
+  height: 100dvh;
   top: var(--visible-top, 0px);
 }
 

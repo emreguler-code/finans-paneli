@@ -1,59 +1,97 @@
-import { DiscardConfirmation, isolateBackground } from "./OverlayLayer";
-import { useEffect, useRef, useId, useState } from "react";
-import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { DialogSurface } from "./DialogSurface";
+import { viewportMetrics, focusScrollDelta } from "./viewport.mjs";
+import { DiscardConfirmation } from "./OverlayLayer";
+import { useEffect, useRef, useState, useCallback } from "react";
 export function useViewport() {
   useEffect(() => {
-    const v = window.visualViewport;
-    let frame;
-    const update = (followFocus = true) => {
+    const root = document.documentElement;
+    const viewport = window.visualViewport;
+    let frame, followTimer;
+    const measure = () => {
+      const active = document.activeElement;
+      const editing = Boolean(
+        active?.matches(
+          "input:not([type=checkbox]):not([type=radio]),textarea,select",
+        ) && !active.closest("[aria-hidden=true]"),
+      );
+      const height = viewport?.height || innerHeight,
+        top = viewport?.offsetTop || 0;
+      return {
+        active,
+        height,
+        top,
+        ...viewportMetrics({
+          layoutHeight: innerHeight,
+          visualHeight: height,
+          top,
+          scale: viewport?.scale || 1,
+          editing,
+        }),
+      };
+    };
+    const followActive = () => {
+      const { active, height, top, follow } = measure();
+      if (!follow || !active?.isConnected) return;
+      let owner = active.parentElement;
+      while (owner && owner !== document.body) {
+        if (
+          /(auto|scroll)/.test(getComputedStyle(owner).overflowY) &&
+          owner.scrollHeight > owner.clientHeight
+        )
+          break;
+        owner = owner.parentElement;
+      }
+      if (!owner || owner === document.body) return;
+      const headerBottom =
+        document.querySelector(".topbar")?.getBoundingClientRect().bottom ||
+        top;
+      const delta = focusScrollDelta(
+        active.getBoundingClientRect(),
+        Math.max(top, headerBottom),
+        top + height,
+      );
+      if (Math.abs(delta) > 1)
+        owner.scrollBy({ top: delta, behavior: "instant" });
+    };
+    const update = (follow = false) => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty(
-          "--visible-height",
-          `${v?.height || window.innerHeight}px`,
-        );
-        document.documentElement.style.setProperty(
-          "--visible-top",
-          `${v?.offsetTop || 0}px`,
-        );
-        document.documentElement.classList.toggle(
-          "keyboard-open",
-          (v?.height || innerHeight) < innerHeight * 0.77,
-        );
-        const active = document.activeElement;
-        if (
-          followFocus &&
-          active?.matches("input,select,textarea") &&
-          active.closest(".finance-sheet,.auth-panel,.entry-surface")
-        ) {
-          const r = active.getBoundingClientRect();
-          const bottom = (v?.offsetTop || 0) + (v?.height || innerHeight);
-          if (r.bottom > bottom - 90 || r.top < (v?.offsetTop || 0) + 60)
-            active.scrollIntoView({ block: "center", behavior: "instant" });
-        }
+        const { height, top, inset, keyboard } = measure();
+        root.style.setProperty("--visible-height", `${height}px`);
+        root.style.setProperty("--visible-top", `${top}px`);
+        root.style.setProperty("--keyboard-inset", `${inset}px`);
+        root.classList.toggle("keyboard-open", keyboard);
       });
+      if (follow) {
+        clearTimeout(followTimer);
+        followTimer = setTimeout(followActive, 180);
+      }
     };
-    const trackScroll = () => update(false);
+    const resize = () => update(true);
+    const scroll = () => update(false);
+    const blur = () => update(false);
     update();
-    v?.addEventListener("resize", update);
-    v?.addEventListener("scroll", trackScroll);
-    window.addEventListener("resize", update);
-    document.addEventListener("focusin", update);
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", scroll);
+    window.addEventListener("resize", resize);
+    document.addEventListener("focusin", resize);
+    document.addEventListener("focusout", blur);
     return () => {
       cancelAnimationFrame(frame);
-      v?.removeEventListener("resize", update);
-      v?.removeEventListener("scroll", trackScroll);
-      window.removeEventListener("resize", update);
-      document.removeEventListener("focusin", update);
+      clearTimeout(followTimer);
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("focusin", resize);
+      document.removeEventListener("focusout", blur);
+      root.style.removeProperty("--keyboard-inset");
+      root.classList.remove("keyboard-open");
     };
   }, []);
 }
 
 export function Sheet({ title, onClose, children, busy = false }) {
-  const dialogId = useId();
   const ref = useRef(null),
-    close = useRef(onClose),
     baseline = useRef(null);
   const [discard, setDiscard] = useState(false);
   const fingerprint = () =>
@@ -63,138 +101,61 @@ export function Sheet({ title, onClose, children, busy = false }) {
           "form input,form select,form textarea",
         ) || []),
       ]
-        .filter((n) => n.type !== "hidden")
-        .map((n) => [
-          n.name,
-          n.type,
-          n.type === "checkbox" ? n.checked : n.value,
+        .filter(
+          (node) =>
+            node.type !== "hidden" &&
+            (!node.closest(".choice-control") ||
+              node.classList.contains("choice-validation")),
+        )
+        .map((node) => [
+          node.name,
+          node.type,
+          node.type === "checkbox" ? node.checked : node.value,
         ]),
     );
+  const captureContent = useCallback((node) => {
+    ref.current = node;
+    if (node && baseline.current === null) baseline.current = fingerprint();
+  }, []);
   function requestClose() {
     if (busy) return;
-    if (baseline.current !== null && fingerprint() !== baseline.current) {
+    if (baseline.current !== null && fingerprint() !== baseline.current)
       setDiscard(true);
-      return;
-    }
-    onClose();
+    else onClose();
   }
-  close.current = requestClose;
-  useEffect(() => {
-    baseline.current = fingerprint();
-  }, []);
-  useEffect(() => {
-    if (discard) ref.current?.querySelector(".discard-confirm button")?.focus();
-  }, [discard]);
-  useEffect(() => {
-    const prior = document.activeElement,
-      app = document.querySelector(".app");
-    const release = isolateBackground(app ? [app] : []);
-    ref.current?.focus({ preventScroll: true });
-    const key = (e) => {
-      if (e.defaultPrevented) return;
-      if (e.target.closest?.("[data-floating-panel]")) return;
-      if (
-        [...document.querySelectorAll(".finance-sheet")].at(-1) !== ref.current
-      )
-        return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        close.current();
-      }
-      if (e.key === "Tab") {
-        const els = [
-          ...ref.current.querySelectorAll(
-            "button,input,select,textarea,summary,a[href]",
-          ),
-        ].filter(
-          (x) =>
-            !x.disabled && !x.closest("[inert]") && x.getClientRects().length,
-        );
-        if (!els.length) return;
-        if (
-          e.shiftKey &&
-          (document.activeElement === els[0] ||
-            document.activeElement === ref.current)
-        ) {
-          e.preventDefault();
-          els.at(-1).focus();
-        } else if (
-          !e.shiftKey &&
-          (document.activeElement === els.at(-1) ||
-            document.activeElement === ref.current)
-        ) {
-          e.preventDefault();
-          els[0].focus();
-        }
-      }
-    };
-    document.addEventListener("keydown", key);
-    return () => {
-      release();
-      document.removeEventListener("keydown", key);
-      prior?.focus({ preventScroll: true });
-    };
-  }, []);
-  const content = (
-    <div className="drawer-layer">
-      <button
-        className="backdrop"
-        aria-label="Paneli kapat"
-        disabled={busy}
-        onClick={requestClose}
-      />
-      <section
-        className="drawer finance-sheet"
-        ref={ref}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={dialogId}
+  return (
+    <DialogSurface
+      title={title}
+      contentRef={captureContent}
+      onClose={requestClose}
+      busy={busy}
+    >
+      <div
+        className="sheet-body"
+        inert={discard || undefined}
+        onClickCapture={(event) => {
+          if (
+            event.target.closest('.sheet-footer button[type="button"]')
+              ?.textContent === "Vazgeç"
+          ) {
+            event.stopPropagation();
+            event.preventDefault();
+            requestClose();
+          }
+        }}
       >
-        <div className="drawer-heading">
-          <div>
-            <span className="eyebrow">FİNANS</span>
-            <h2 id={dialogId}>{title}</h2>
-          </div>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Paneli kapat"
-            disabled={busy}
-            onClick={requestClose}
-          >
-            <X size={18} />
-          </button>
-        </div>
-        <div
-          className="sheet-body"
-          inert={discard || undefined}
-          onClickCapture={(e) => {
-            if (
-              e.target.closest('.sheet-footer button[type="button"]')
-                ?.textContent === "Vazgeç"
-            ) {
-              e.stopPropagation();
-              e.preventDefault();
-              requestClose();
-            }
-          }}
-        >
-          {children}
-        </div>
-        {discard && (
-          <DiscardConfirmation
-            onContinue={() => setDiscard(false)}
-            onDiscard={onClose}
-          />
-        )}
-      </section>
-    </div>
+        {children}
+      </div>
+      {discard && (
+        <DiscardConfirmation
+          onContinue={() => setDiscard(false)}
+          onDiscard={onClose}
+        />
+      )}
+    </DialogSurface>
   );
-  return typeof document === "undefined"
-    ? content
-    : createPortal(content, document.body);
 }
+
 export const roleName = {
   admin: "Yönetici",
   editor: "Düzenleyici",
