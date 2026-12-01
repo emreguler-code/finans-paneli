@@ -1,3 +1,4 @@
+import { Checkbox, Input } from "./components/ui/controls";
 import { SelectControl } from "./SelectControl";
 import { EntrySurface } from "./EntrySurface";
 import { BankSelect } from "./BankSelect";
@@ -174,7 +175,7 @@ export function EntityDialog({ context, data, onClose, onState, notify }) {
             {...opts}
           />
         ) : (
-          <input
+          <Input
             name={key}
             value={form[key] ?? ""}
             onChange={(e) => change(key, e.currentTarget.value)}
@@ -277,6 +278,7 @@ export function EntityDialog({ context, data, onClose, onState, notify }) {
         }[entity];
   return (
     <EntrySurface
+      draftData={form}
       title={title}
       onClose={close}
       busy={busy}
@@ -396,13 +398,12 @@ export function EntityDialog({ context, data, onClose, onState, notify }) {
                     </p>
                     {POS_PROGRAMS.map((option) => (
                       <label key={option.code} className="check-label">
-                        <input
-                          type="checkbox"
+                        <Checkbox
                           checked={form.pos_programs.includes(option.code)}
-                          onChange={(e) =>
+                          onCheckedChange={(checked) =>
                             change(
                               "pos_programs",
-                              e.target.checked
+                              checked
                                 ? [...form.pos_programs, option.code]
                                 : form.pos_programs.filter(
                                     (code) => code !== option.code,

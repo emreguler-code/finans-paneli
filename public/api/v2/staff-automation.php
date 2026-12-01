@@ -119,6 +119,16 @@ function staffAccrual(PDO $db, ?DateTimeImmutable $clock = null): array
                 $db->commit();
                 continue;
             }
+            if ($item["operation"] === "salary") {
+                $manual = $db->prepare(
+                    "SELECT id FROM fin_events WHERE party_id=? AND operation='staff_credit' AND payment_purpose='Maaş' AND cancelled=0 AND LEFT(event_date,7)=? LIMIT 1",
+                );
+                $manual->execute([$item["party"], $period]);
+                if ($manual->fetchColumn()) {
+                    $db->commit();
+                    continue;
+                }
+            }
             $payload = [
                 "requestId" => $key,
                 "operation" => $item["operation"],

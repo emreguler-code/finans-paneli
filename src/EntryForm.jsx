@@ -1,3 +1,4 @@
+import { AccordionSection } from "./components/ui/controls";
 import { useState, useId } from "react";
 import { createPortal } from "react-dom";
 export function FormSection({
@@ -9,17 +10,9 @@ export function FormSection({
   region,
 }) {
   return optional ? (
-    <details
-      data-region={region}
-      className="entry-section entry-fold"
-      open={open || undefined}
-    >
-      <summary>
-        <span>{title}</span>
-        {summary && <small>{summary}</small>}
-      </summary>
-      <div className="entry-section-fields">{children}</div>
-    </details>
+    <AccordionSection {...{ title, summary, open, region }}>
+      {children}
+    </AccordionSection>
   ) : (
     <section data-region={region} className="entry-section">
       <h3>{title}</h3>
@@ -89,6 +82,8 @@ export function EntryForm({ onSubmit, children, className = "", id }) {
     let parent = node.parentElement;
     while (parent) {
       if (parent.tagName === "DETAILS") parent.open = true;
+      if (parent.matches('.entry-fold[data-state="closed"]'))
+        parent.querySelector(".entry-fold-trigger")?.click();
       parent = parent.parentElement;
     }
     const target = validationTarget(node);

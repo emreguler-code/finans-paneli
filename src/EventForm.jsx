@@ -52,19 +52,35 @@ export function EventForm({ context, data, onClose, onState, notify }) {
                 ? "refund"
                 : "expense";
   const initialForm = () => ({
+    planEnabled: Boolean(e.plan?.definition),
+    partyInstallments: e.plan?.definition?.partyInstallments || 1,
+    partyFirstDate: e.plan?.definition?.partyFirstDate || data.today,
+    paymentInstallments: e.plan?.definition?.paymentInstallments || 1,
+    paymentFirstDate: e.plan?.definition?.paymentFirstDate || data.today,
+    paymentPaid: e.plan?.definition?.paymentPaid ?? true,
     partyId: initialParty,
     operation: e.operation || init.operation || guessed,
-    amount: e.id ? money(e.amount_cents) : formatMoneyInput(init.amount || ""),
-    settled: money(
-      Number(e.settled_cents || 0) + Number(e.excess_payment_cents || 0),
-    ),
-    date: init.date || e.event_date || data.today,
+    amount: e.plan?.definition?.amount
+      ? formatMoneyInput(e.plan.definition.amount)
+      : e.id
+        ? money(e.amount_cents)
+        : formatMoneyInput(init.amount || ""),
+    settled: e.plan?.definition?.settled
+      ? formatMoneyInput(e.plan.definition.settled)
+      : money(
+          Number(e.settled_cents || 0) + Number(e.excess_payment_cents || 0),
+        ),
+    date: e.plan?.definition?.date || init.date || e.event_date || data.today,
     time: e.event_time || "",
     due: e.due_date || "",
-    description: e.description || init.description || "",
+    description:
+      e.plan?.definition?.description ||
+      e.description ||
+      init.description ||
+      "",
     tag: e.tag || (context.inline && !e.id ? "" : "Genel"),
-    account: e.account_id || init.account || "",
-    cardId: e.card_id || init.cardId || "",
+    account: e.plan?.definition?.account || e.account_id || init.account || "",
+    cardId: e.plan?.definition?.cardId || e.card_id || init.cardId || "",
     target:
       e.target_id ||
       data.accounts.find((a) => a.active && a.id !== init.account)?.id ||
@@ -87,6 +103,8 @@ export function EventForm({ context, data, onClose, onState, notify }) {
     version: e.version,
     immediate: Boolean(
       e.settled_cents ||
+      (e.plan?.definition &&
+        (e.plan.definition.account || e.plan.definition.cardId)) ||
       (!e.id && p && isInvoice(guessed) && (init.account || fixedCard)),
     ),
   });
@@ -220,8 +238,14 @@ export function EventForm({ context, data, onClose, onState, notify }) {
     </label>
   );
   const invoice = isInvoice(f.operation),
-    salary = f.operation === "salary",
-    borcland = ["employee_purchase", "employee_expense"].includes(f.operation),
+    salary =
+      f.operation === "salary" ||
+      (f.operation === "staff_credit" && f.paymentPurpose !== "Tahsilat"),
+    borcland = [
+      "employee_purchase",
+      "employee_expense",
+      "employee_advance",
+    ].includes(f.operation),
     transfer = [
       "transfer",
       "card_payment",
@@ -234,10 +258,16 @@ export function EventForm({ context, data, onClose, onState, notify }) {
   const needsAccount =
     (Boolean(f.operation) &&
       !invoice &&
-      !["salary", "meal", "employee_purchase", "opening"].includes(
-        f.operation,
-      )) ||
-    f.immediate;
+      ![
+        "salary",
+        "meal",
+        "employee_purchase",
+        "employee_advance",
+        "staff_credit",
+        "opening",
+      ].includes(f.operation)) ||
+    f.immediate ||
+    (f.operation === "staff_credit" && f.paymentPurpose === "Tahsilat");
   function choose(op) {
     if (
       context.inline &&
@@ -265,6 +295,7 @@ export function EventForm({ context, data, onClose, onState, notify }) {
       scheduled: context.inline && !party ? s.scheduled : false,
       linkedId: "",
       installments: 1,
+      planEnabled: false,
       ...(context.inline
         ? {
             account: init.account || "",
@@ -316,8 +347,29 @@ export function EventForm({ context, data, onClose, onState, notify }) {
       const r = await api("event_save", b);
       onState(r.state);
       notify("İşlem kaydedildi", f.description || operations[f.operation]);
-      if (context.persistent) {
-        setF(initialForm());
+      if ((!e.id && context.inline) || context.persistent) {
+        setF({
+          ...initialForm(),
+          operation: f.operation,
+          paymentPurpose: f.paymentPurpose,
+          amount: "",
+          description: "",
+          tag: "",
+          account: init.account || "",
+          cardId: fixedCard || "",
+          immediate: false,
+          settled: "0",
+          date: data.today,
+          time: "",
+          due: "",
+          document: "",
+          reason: "",
+          requestId: requestId(),
+          installments: 1,
+          planEnabled: false,
+          partyFirstDate: data.today,
+          paymentFirstDate: data.today,
+        });
         setPaymentMode("full");
       } else onClose();
     } catch (err) {
@@ -338,6 +390,19 @@ export function EventForm({ context, data, onClose, onState, notify }) {
       : 0;
   const effect = () => {
     if (!Number.isFinite(total) || total <= 0) return "İşlem tutarını girin.";
+    if (f.planEnabled)
+      return "Cari taksitleri tarihleri geldikçe bakiyeye dahil edilir. İşletme ödemeleri ayrı plana göre izlenir.";
+    if (f.operation === "staff_credit") {
+      if (f.paymentPurpose === "Tahsilat")
+        return "Personelin alacağı artar; seçilen hesaba para girişi olur.";
+      return f.immediate
+        ? "Personel alacağı ve yapılan ödeme birlikte kaydedilir; ödenen kısım açık alacaktan düşer."
+        : "Personelin alacağı artar; kasa/banka hareketi oluşmaz.";
+    }
+    if (f.operation === "employee_advance")
+      return f.account || f.cardId
+        ? "Personelin borcu artar; seçilen kaynaktan avans ödemesi yapılır."
+        : "Personelin avans borcu artar; henüz kasa/banka hareketi oluşmaz.";
     const text = fmt(Math.round(total * 100)) + " TL";
     const account = data.accounts.find(
       (a) => String(a.id) === String(f.account),

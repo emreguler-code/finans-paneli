@@ -183,6 +183,21 @@ function allEvents(PDO $db): array
         ->fetchAll();
     $excess = [];
     foreach ($events as &$event) {
+        $event["plan"] = planInfo($event) ?: null;
+        if ($event["plan"]) {
+            $parent = (int) ($event["plan"]["parent_id"] ?? 0);
+            if ($parent && $parent !== (int) $event["id"]) {
+                $event["managed_parent_id"] = $parent;
+            }
+            if (
+                ($event["plan"]["role"] ?? "") === "party" &&
+                $event["event_date"] > date("Y-m-d")
+            ) {
+                $event["future_party"] = true;
+                $event["scheduled"] = 1;
+            }
+        }
+
         if (str_starts_with($event["request_key"], "settlement-excess-")) {
             $event["managed_parent_id"] = (int) substr(
                 $event["request_key"],
@@ -426,7 +441,7 @@ function v2state(PDO $db): array
             "advances" => $allocation["advances"],
             "users" => $users,
             "tx" => $tx,
-            "schemaVersion" => 12,
+            "schemaVersion" => 13,
         ]);
         $result = trackingState($db, $result);
         $db->commit();

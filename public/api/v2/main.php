@@ -127,6 +127,13 @@ function openingInput(PDO $db, array $b, ?array $old): array
 }
 function saveEvent(PDO $db, array $b): array
 {
+    if (
+        !empty($b["id"]) &&
+        planInfo(row($db, "fin_events", (int) $b["id"])) &&
+        empty($b["operation"])
+    ) {
+        throw new DomainException("Taksit ana işlem formundan düzenlenir.");
+    }
     if (!empty($b["operation"])) {
         return saveOperation($db, $b);
     }
@@ -813,6 +820,7 @@ if ($method === "GET") {
 if (
     !in_array($action, [
         "event_save",
+        "event_realize",
         "event_status",
         "party_save",
         "account_save",
@@ -889,7 +897,9 @@ try {
         $db->rollBack();
         $result["duplicate"] = true;
     } else {
-        if ($action === "event_save") {
+        if ($action === "event_realize") {
+            $result = realizePlanPayment($db, $body);
+        } elseif ($action === "event_save") {
             if (
                 !empty($body["id"]) &&
                 str_starts_with(
@@ -925,6 +935,7 @@ try {
             versionCheck($old, $body);
             $cancelled = (int) (bool) ($body["cancelled"] ?? true);
             $reason = field($body, "reason", 1000, true);
+            validatePlanStatus($db, $old, $cancelled);
             $db->prepare(
                 "UPDATE fin_events SET cancelled=?,version=version+1 WHERE id=?",
             )->execute([$cancelled, $id]);
@@ -937,6 +948,7 @@ try {
                 row($db, "fin_events", $id),
                 $reason,
             );
+            syncPlanStatus($db, $old, $cancelled, $reason);
             $q = $db->prepare("SELECT * FROM fin_events WHERE request_key=?");
             $q->execute(["settlement-excess-" . $id]);
             $child = $q->fetch();

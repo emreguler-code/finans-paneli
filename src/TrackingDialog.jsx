@@ -223,7 +223,30 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
       const r = await api(entity + "_save", body);
       onState(r.state);
       notify("Kayıt tamamlandı", form.name || form.title || "");
-      onClose();
+      if (entity === "vehicle_record" && !editing) {
+        setForm((old) => ({
+          ...old,
+          requestId: requestId(),
+          title: "",
+          company: "",
+          km: String(
+            data.vehicles?.find((v) => v.id === Number(old.vehicle_id))?.km ||
+              0,
+          ),
+          next_km: "0",
+          estimated: false,
+          amount: "0",
+          notes: "",
+          policy_no: "",
+          date: data.today,
+          end_date: "",
+          next_date: "",
+          due_date: "",
+          payment_events: [],
+          installments: [],
+          reason: "",
+        }));
+      } else onClose();
     } catch (e) {
       setError(e.message);
     } finally {
@@ -247,6 +270,7 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
   if (entity === "vehicle_record" && !readOnly)
     return (
       <EntrySurface
+        key={form.requestId}
         variant="inline"
         title={editing ? "Araç işlemini düzenle" : "Yeni araç işlemi"}
         onClose={onClose}
@@ -529,6 +553,7 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
     );
   return (
     <EntrySurface
+      key={form.requestId}
       variant={
         readOnly ? "modal" : entity === "vehicle" && !editing ? "page" : "dock"
       }

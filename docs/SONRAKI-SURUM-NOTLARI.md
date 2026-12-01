@@ -1784,3 +1784,171 @@ Kullanıcının “düzeltmeyi hazırla” talimatıyla başlangıç JS/CSS/boot
 ### 1 Aralık 2026 — 1.32.1 yayımlandı
 
 Kaynak e689a72ec8c8ac1feab118354419db2695c91a97, CI 46621838978 ve tüm yayın kapıları başarılı. Windows iki/Linux üç motor başlangıç ve form kabulü; ZIP içinde ayrıca üç motor başlangıç kontrolü geçti. Dört Release varlığı indirilip checksum/byte eşliği doğrulandı. Hosting kurulumu yapılmadı.
+
+### 1 Aralık 2026 — Kullanıcı ortamında başlangıç düzeltmesi doğrulandı
+
+Kullanıcı 1.32.1 güncellemesini yükledikten sonra Firefox'ta normal site adresinden uygulamanın açıldığını ve sorunun çözüldüğünü bildirdi; özel sorgulu giriş adresini kullanmadı. Öncesinde iPad Safari de normal adresten açılabiliyordu. Bu kullanıcı doğrulaması, sunucu/CDN iç nedenini tek başına kanıtlamaz.
+
+### Sonraki sürüm taslağı — iPad Safari klavye ve tutar girişi
+
+Durum: not alma; henüz kodlama/yayın talimatı yok. Kullanıcının iPad Safari ekran görüntüsünde işaretlediği iki istek:
+
+- Tutar alanına dokunulduğunda metin klavyesi yerine sayısal girişe uygun klavye istenmeli. Para alanlarında ondalık/kuruş ve Türkçe virgül girişi korunmalı; ana tutar, ödeme/tahsilat tutarı ve aynı ortak bileşeni kullanan diğer para alanları birlikte ele alınmalı. iPad'in gösterdiği klavye düzeni cihaz/tarayıcıya bağlı olduğundan fiziksel cihazda doğrulanmalı.
+- Klavye kapandıktan sonra sayfanın altında ekran görüntüsünde işaretlenen geniş boş alan kalıyor. Klavye açılma/kapanma sırasında görünür alan yüksekliği, Safari araç çubukları ve kaydırma ofsetinin yeniden yerleşimi incelenmeli. Kapanışta gereksiz alt boşluk kalkmalı; taslak ve kaydırma konumu korunmalı, sayfa zorla tepeye atılmamalı. Olası neden henüz doğrulanmadı.
+
+Kabul: yatay iPad Safari'de tutara odaklan → tutar gir → klavyeyi kapat → başka alana geç döngüsü; boşluk, odak görünürlüğü, değer korunması ve ondalık giriş kontrolü. Dikey tablet/telefon ve form düzenleme akışında da kontrol edilmeli. Yalnız emüle visualViewport testinin geçmesi fiziksel cihazdaki sorunun çözüldüğü anlamına gelmez.
+
+### Sonraki sürüm taslağı — Kaydet sonrası açık ve temiz yeni işlem formu
+
+1 Aralık 2026. Kullanıcı talebi; not alma aşaması, henüz kodlama/yayın talimatı yok.
+
+- Yeni işlemde Kaydet'e basılınca form kapanmamalı. İstek sürerken düğmede yüklenme animasyonu ve kısa “Kaydediliyor…” durumu görünmeli; form geometrisi korunmalı, ikinci gönderim engellenmeli.
+- Başarılı sunucu yanıtından sonra kayıt listesi ve bakiye güncellenmeli, başarı geri bildirimi verilmeli. Form aynı yerde açık kalıp temiz yeni taslakla girişe hazır olmalı; tutar/açıklama ve önceki kayda özel bilgiler taşınmamalı. Sayfa/cari/hesap bağlamı ve türe uygun varsayılan işlem korunmalı; tarih/saat yeni kayıt kurallarına göre güncel olmalı. Yeni taslak ayrı requestId almalı, önceki işlem yeniden gönderilmemeli.
+- Hata durumunda form sıfırlanmamalı veya kapanmamalı; girilen değerler korunup hata gösterilmeli. Animasyon başarıdan önce başarı izlenimi vermemeli; azaltılmış hareket tercihi gözetilmeli.
+- Ortak yeni işlem formlarına uygulanmalı (cari, hesap, kart, Tahsilat ve Ödeme, araç işlemleri). Bu talep yeni kayıt içindir; mevcut kaydı düzenleme sonrası kapanış davranışını kendiliğinden değiştirmez.
+- Kabul: art arda iki farklı kayıt, yavaş yanıt/çift tıklama, başarısız yanıt ve yeniden deneme; kayıt sayısı, bakiye, temiz taslak ve açık form doğrulanmalı. Mobilde gereksiz otomatik odak/klavye açılışı ve kaydırma sıçraması olmamalı.
+
+### Sonraki sürüm taslağı — İşlemin etkisi bölümünü sadeleştirme
+
+1 Aralık 2026. Not alma aşaması; henüz kodlama/yayın talimatı yok.
+
+- Yeni işlem formundaki “İşlemin etkisi” bölümünden “Mevcut bakiye” satırı kaldırılmalı. Kullanıcı için “Cari etki” ve “Kayıttan sonra” satırları yeterli; hesaplama ve işaret anlamları değişmemeli. Sayfa başlığındaki güncel bakiye bu talebin kapsamında kaldırılmaz.
+- Cari etkiyi açıklayan kısa finansal metin korunmalı. “Önizleme · Kaydedilmedi” durumu bu metinle aynı paragraf/normal metin akışında gösterilmemeli. Ayrı, hafif arka planlı, temayla uyumlu kompakt bir bilgi kutucuğu içinde yer almalı; boşluk ve metin etiketiyle de ayrılmalı, yalnız renge dayanılmamalı.
+- Tutar henüz girilmemişken kısa yönlendirme kalabilir; hesaplanmamış etki/sonuç gerçek değer gibi sunulmamalı. Önizleme kutusu kaydın henüz gerçekleşmediğini açıkça anlatmalı; önceki nottaki Kaydediliyor/başarı/temiz yeni taslak durumlarıyla çelişmemeli.
+- Ortak işlem bileşeninde tutarlı uygulanmalı; mevcut türlere özgü finansal anlamlar korunmalı. Düğmelerin sağ alt hizası ve kompakt düzen bozulmamalı.
+
+### Sonraki sürüm taslağı — Personelde Borç Ekle / Alacak Ekle modeli
+
+1 Aralık 2026. Kullanıcı talebi; not alma aşaması, henüz kodlama/yayın talimatı yok.
+
+- Personel carisindeki ana işlem seçenekleri “Ödeme / Tahsilat / Borç ekle” yerine “Borç Ekle / Alacak Ekle” olmalı. Borç Ekle'nin kullanıcının uygun bulduğu mevcut finansal davranışı korunmalı. Yeni başlıklar yalnız eski işlem adlarını değiştirerek uygulanmamalı; hakediş, fiili ödeme ve tahsilat etkileri ayrı değerlendirilmelidir.
+- Alacak Ekle'de “Borçlanma sebebi” seçimi: Maaş / Avans / Prim / Tahsilat / Diğer. İşlem hesabı sebebe göre zorunlu ya da isteğe bağlı olmalı. Kullanıcı Tahsilat için hesabı açıkça zorunlu istedi; diğer sebeplerde hesap seçimi zorunlu değil.
+- Maaş/prim gibi henüz ödenmemiş personel alacakları hesapsız açık hesaba eklenebilmeli; banka/kasa hareketi oluşmamalı. Mevcut personel girişinin hesap zorunluluğu bu ihtiyacı karşılamıyor. Kaynak seçilirse fiili para hareketiyle hakediş ayrımı, tam/kısmi ödeme ve mükerrer hesap etkisi uygulamadan önce modellenmeli; mevcut bordro/aylık otomatik hakedişle yanlışlıkla ikinci kez yazılmamalı.
+- Borç Ekle'de “Borç ekleme şekli” alanı bulunduğu sütunda sabit kalmalı. “Personel adına ödeme” seçilince zorunlu işlem hesabı onun sağında açılmalı; sebep/şekil alanı sağa kaymamalı. Aynı yerleşim Alacak Ekle'nin sebep ve hesap alanlarında da kullanılmalı. Dar ekranda hesap alanı gerekirse alt satıra geçebilir; sebep alanının başlangıç hizası korunmalı.
+- Finansal anlam netleştirme: Tahsilat yönü aşağıdaki kullanıcı açıklamasıyla doğrulandı. Avans'ın nakit çıkışı/ödeme ile hesapsız personel alacağı arasındaki yönü henüz doğrulanmadı. Hesap seçilmesinin tek başına tüm sebeplerde aynı bakiye işareti anlamına geldiği varsayılmamalı. Bu sebeplerin yönleri açıklığa kavuşturulmadan finansal uygulama yapılmamalı.
+- Kabul: her sebepte hesap var/yok, zorunlu Tahsilat hesabı, hesapsız maaş/primde sıfır nakit etkisi, seçili hesabın hareketi, personel bakiyesi, geçmiş/iptal/düzenleme ve eski kayıt uyumluluğu; sabit alan hizaları ve mobil yeniden akış.
+
+### Sonraki sürüm taslağı — Personel alacağının kaynağı netleşti
+
+1 Aralık 2026. Kullanıcı, Tahsilat'ın personelden işletmeye gelen para olduğunu doğruladı. Ayrıca personelin kendi cebinden şirket adına yaptığı harcamanın da personel carisine alacak yazılabileceğini açıkladı. Not alma aşaması sürüyor.
+
+- Doğrudan para verme / Tahsilat: seçilen işletme hesabına gerçek para girişi oluşur; aynı tutar personelin alacağını artırır (ya da mevcut personel borcunu mahsuplaşarak azaltır). Hesap seçimi zorunludur.
+- Personelin kendi cebinden şirket adına harcaması: personelin alacağı artar; işletmenin kasa/banka hesabında o anda giriş veya çıkış oluşmaz. Personel harcaması, işletme hesabından yapılmış ödeme gibi kaydedilmemelidir. Sonradan personele iade/ödeme yapılırsa bu ayrı gerçek para çıkışıdır; hakediş/alacak ikinci kez oluşturulmamalıdır.
+- Kullanıcının aşağıdaki onayıyla bu ikinci durum için ayrı “Şirket adına harcama” sebebi seçildi; “Diğer” altında gizlenmeyecek.
+- Önceki Tahsilat yönü belirsizliği giderildi. Avans ve hakediş ödemesinin iki ana işlem altındaki sunumu henüz netleştirilmemiştir; mevcut finansal işaretler etiket değişikliğiyle tersine çevrilmemelidir.
+
+### 1 Aralık 2026 — Şirket adına harcama sebebi onaylandı
+
+Kullanıcı “ok öyle yapalım” diyerek Alacak Ekle altında ayrı “Şirket adına harcama” seçeneğini onayladı. Güncel sebep listesi: Maaş / Avans / Prim / Tahsilat / Şirket adına harcama / Diğer. Şirket adına harcamada personelin kendi cebinden yaptığı harcama alacağını artırır; bu kayıtta işletme kasa/banka hesabından hareket oluşmaz. Bu karar not/tasarım onayıdır; henüz toplu kodlama/yayın talimatı verilmedi.
+
+### Sonraki sürüm taslağı — Tablet/telefon dokunma hareketleri
+
+1 Aralık 2026. Kullanıcı hareketle gezinme istedi; paket/kütüphane önerisi ve değerlendirme aşaması, henüz toplu uygulama/yayın talimatı yok.
+
+İstenen örnekler: ekranın soluna yakın iç bölgesinden sağa çekerek geri gitmek; yukarıdan aşağı çekerek yenilemek. Tarayıcının zaten yaptığı hareketleri tekrar çalıştırmadan eksikleri tamamlamak hedefleniyor.
+
+Önerilen aday @use-gesture/react: React içinde sürükleme yönü, mesafesi ve hareket başlangıcı yönetimi sağlar. Geri gezinme, rota geçmişi/taslak koruması ve yenileme davranışı uygulamanın sorumluluğundadır; paket tek başına iOS gezinmesi sağlamaz. Kurulacak sürümün React 19/cihaz uyumluluğu ve bakımı uygulama öncesi doğrulanmalıdır. Mevcut Radix kontrollerinin alternatifi değildir.
+
+Öneri sınırları (henüz onaylı uygulama kararı değil):
+
+- Sağ sürükleme, dokunmatik cihazda belirlenmiş içerik bölgesinde mesafe/yön eşiği aşılınca uygulama içi geri yapar; yalnız yatay baskın niyet kabul edilir. Tarayıcının kenardan geri hareketi sahiplenilmez; iki kez geri oluşmamalıdır.
+- Girdi, metin seçimi, combobox, takvim/dialog, yatay kaydırılan tablo/grafik ve sidebar sürüklemeleri sayfa geri hareketi sayılmaz. Dikey kaydırma ve yakınlaştırma korunur; tek parmak hareketi dışındaki hareketler ayrılır.
+- Kaydedilmemiş taslaklarda mevcut güvenli çıkış onayı kullanılır; doğrudan history.back veya sayfa yenileme ile veri kaybı yaratılmaz. Geri geçmişi yoksa güvenli uygulama hedefi açıkça belirlenir.
+- Aşağı çekme yalnız ilgili kaydırma alanı en üstteyse yenilemeyi başlatabilir. Tarayıcının yerel pull-to-refresh davranışı bulunan bağlamda ikinci yenileme bindirilmemeli. Gerekirse özel yenileme tam sayfa reload yerine mevcut veri çekme işlemini çalıştırır; yüklenme göstergesi ve tek istek koruması gerekir.
+- Safari tarayıcı modu/PWA ve Android davranışları farklıdır; tüm cihazlarda aynı yerel hareket garantisi verilmez. Paket seçimi sonrasında fiziksel iPad/iPhone/Android üzerinde geri, dikey/yatay kaydırma, kirli taslak, klavye ve yenileme birlikte doğrulanmalıdır. Görünür geri/yenile denetimleri hareketlerin tek erişim yolu olmamalıdır; azaltılmış hareket tercihi korunur.
+
+### Sonraki sürüm taslağı — Form satırları arasındaki değişken boşluk incelemesi
+
+1 Aralık 2026. Kullanıcı, işlem formu kapalı ayrıntılarda değer satırı ile hesap/ödeme satırı arasında geniş boşluk; ayrıntılar açıldığında ise bu boşluğun ayrıntı satırına taşındığını bildirdi. Masaüstü/iPad/telefonda ortak düzen incelenecek. Talep inceleme/not alma; henüz kodlama/yayın talimatı yok.
+
+İnceleme sonucu (yerel sentetik 1.32.1): 1440/1024 px genişlikte kapalı ayrıntılarda değerler ile hesap alanı arasındaki gerçek boşluk 52 px, açık durumda 12 px ölçüldü. 390 px ölçümünde bu iki grup arası zaten 12 px; geniş ekrandaki 52 px telefon için genellenmez. Ancak açık ayrıntılarda ortak ok denetimi 44 px yükseklikte ayrı satır kaplar ve altındaki 8 px marjla belge alanını iter. Ekran görüntüleri ve ölçümler .qa/form-gap-audit içinde; kullanıcı görüntülerinden farklı sentetik verilerdir. Fiziksel iPad Safari ölçümü yapılmadı.
+
+CSS dayanağı: inline-editor.css içindeki sheet-scroll min-height:244px (gerekçeli düzenlemede 312px), esneyen ana sütun ve transaction-conditions margin-top:auto alanları aşağı iter; açık details normal akışa giren 44 px summary satırıyla yeni bir boşluk oluşturur. Bu kuralların birlikte etkisi ele alınmalı, yalnız tek ekranda rastgele negatif marjla kapatılmamalı.
+
+Düzenleme önerisi: giriş grupları üstten doğal akışta tutarlı 12–16 px aralıkla dizilmeli; ana alanı alt kenara iterek düğme hizası elde edilmemeli. Üç ana grup sürekli görünür kalırken fazladan esneyen ara boşluk üretilmemeli. Ayrıntı oku mevcut hesap satırının sağında aynı noktada kalmalı, açılışta tek başına tam yükseklikte bir satıra taşınmamalı; ek alanlar hesap satırının altına standart aralıkla gelmeli. 44 px dokunma hedefi ve görünür klavye odağı korunmalı; kompaktlık hedef küçülterek sağlanmamalı. Sağ alt eylem hizası ayrı ortak geometriyle korunmalı. Masaüstü/tablet/telefon ve düzenleme formunun açık-kapalı durumları birlikte kabul edilmeli. Bunlar sonraki uygulama için öneridir; kod değişikliği yapılmadı.
+
+### Sonraki sürüm taslağı — Cari taksitleri / tarihe göre bakiye, cronsuz
+
+1 Aralık 2026. Kullanıcı cari taksit işleminin çalışmadığını bildirdi. Amaç: işletme personel adına bugün ödeme yapar; personelin maaşına/carisine üç taksitte yansıtılır. Tüm taksit kayıtları işlem oluşturulurken kaydedilmeli, henüz tarihi gelmeyenler güncel cari toplamına girmemeli. Kullanıcı cron gerektirmeyen çözümü soruyor. Not alma/teknik öneri aşaması; henüz kodlama/yayın talimatı yok.
+
+Önerilen model: taksitler tek atomik istekle baştan oluşturulur; ayrı cron ile günü gelince kayıt yaratılmaz veya yazma işlemi tetiklenmez. API, Türkiye tarihine göre tarihi bugün veya geçmiş olan, iptal edilmemiş uygun taksitlerin cari etkisini okuma sırasında hesaplar. Gelecek taksitler kayıt olarak vardır fakat güncel bakiyeden hariçtir. Bu öneri mevcut scheduled/planlı kayıt bayrağını körlemesine kaldırmak değildir; diğer planlı ödemelerin onay/gerçekleşme kuralları korunmalı, tarih bazlı cari taksit tipi açıkça ayrılmalıdır.
+
+- Örnek: 9.000 TL, 1 Ocak / 1 Şubat / 1 Mart tarihlerinde 3 × 3.000 TL. Aralıkta cari taksit etkisi 0; Ocakta 3.000, Şubatta toplam 6.000, Martta toplam 9.000 TL (başka hareketler yok varsayımıyla). Gerçek ilk taksit tarihi kullanıcı tarafından seçilir; oluşturma tarihine mecburen ilk taksit yazılmaz.
+- Şirketin bugün personel adına nakit/bankadan gerçekten tek seferde yaptığı 9.000 TL ödeme, bugün tek gerçek kasa/banka çıkışıdır. Kredi kartı veya gelecekte ödenecek nakit/banka taksitlerinde aşağıdaki onaylı bağımsız ödeme planı uygulanır. Taksitler tarihi geldiğinde personel borcuna dahil olur, aynı ödeme tekrar bankadan/kasadan çıkmaz. Ana ödeme ile taksitler bağlantılı olmalı; cari etki ana kayıtta ve taksitlerde iki kez sayılmamalı. Maaş ödeme tutarından otomatik mahsup ayrı bir kuraldır; sırf taksit tarihi geldi diye nakit ödeme yaratılmamalı.
+- Güncel cari bakiye, cari listesi, başlık, aylık özet, rapor/CSV/PDF ve işlem önizlemesi aynı sunucu tarih ve kapsam kuralını kullanmalı. Tarihsel bakiyeler ilgili dönemin kesim tarihine göre hesaplanmalı. Gelecek taksitler ayrı “Yaklaşan / gelecekteki taksitler” görünümünde gösterilebilir; toplam taahhüt ile bugünkü bakiye karıştırılmamalı.
+- Uygulama açıkken gece yarısı/güne dönüşte veya odak/yenilemede durum tekrar çekilmeli. Cron olmadan kapalı tarayıcıda ekran güncellenmez; ilk açılış/okuma doğru bakiyeyi hesaplar. Sunucuda zamanı geldiğinde ayrıca bildirim, banka transferi veya dış işlem yaratılması istenirse bu farklı bir zamanlayıcı ihtiyacıdır.
+- Ay sonu ve Şubat tarihleri, ilk taksit tarihi ve gerekirse taksit başına tarih/tutar önizlemesi desteklenmeli. Kuruşlar tam sayı bölünüp toplam eşitliği korunmalı; son taksitte kalan kuruşlar dengelenebilir. Tekrarlanan kaydetmede taksit serisi çoğalmamalı. Seri/tek taksit düzenleme ve iptal, gerçek ana ödeme bağlantısı, geçmiş ve izin kuralları ayrıca ele alınmalı.
+- Kabul: tarih gelmeden/aynı gün/ertesi gün, Türkiye saat dilimi, çoklu ay sınırı, sayfa kapalıyken geçen tarih ve tekrar açılış, kasa/banka çıkışının bir kez olması, güncel/tarihsel rapor eşliği, planlı diğer kayıtların değişmemesi, atomik kayıt ve mükerrer koruması. Mevcut taksit düğmesinin çalışmama nedeni uygulama öncesi ayrıca yeniden üretilmeli.
+
+### 1 Aralık 2026 — Bağımsız personel ve işletme taksit planları onaylandı
+
+Kullanıcı “evet aynen bunu yapalım” diyerek önerilen iki plan modelini onayladı. Not/tasarım kararı aşaması; henüz toplu kodlama/yayın talimatı verilmedi. Önceki tek nakit çıkışı örneği tüm ödeme kaynaklarına genellenmez.
+
+1. Personele yansıtma planı: tek sefer veya taksitli; taksit tutarları ve tarihleri baştan kaydedilir. Yalnız tarihi gelen taksitler güncel personel cari toplamına dahil edilir. Bu tarih bazlı hesap cron gerektirmez.
+2. İşletmenin ödeme planı: kaynak hesap/kart, tek sefer veya taksitli, ayrı tutar ve tarihler. Personel planıyla taksit sayısı veya tarihleri aynı olmak zorunda değildir. Örnek: personele 3 taksit yansırken işletme kredi kartıyla 6 taksit ya da nakit/bankadan 2 ödeme yapabilir.
+
+Kaynağa göre kurallar:
+
+- Nakit/banka, tek ve yapılmış ödeme: gerçek ödeme tarihinde tutarın tamamı bir kez hesaptan çıkar. İleri tarihli henüz yapılmamış tek ödeme de yalnız plan olarak kalır.
+- Kredi kartı: alış taksitleri ilgili kart/ekstre dönemlerine dağıtılır. Bu kayıtlar kart borcudur; aynı anda banka/kasa çıkışı yaratmaz. Kart borcu bankadan/kasadan gerçekten ödendiğinde ayrı banka/kasa çıkışı oluşur. Kart toplam borcu, ilgili ekstre borcu ve gelecekteki taksitler mevcut kart semantiğiyle ayrı gösterilmelidir.
+- Nakit/banka, taksitli: her parça bir planlı ödemedir. Tarihi gelmesi “Ödenecek” durumunu doğurur; otomatik olarak ödenmiş sayılmaz. “Ödendi” onayı gerçek ödeme tarihi/kaynak/tutarıyla hesap hareketi oluşturur. Tekrar onay aynı ödemeyi çoğaltmamalı; varsa kısmi ödeme ve kalan tutar ilişkisi tutarlı tutulmalıdır.
+- Personel carisinin tarih bazlı yansıtması ile nakit/bankada gerçek ödeme onayı farklı kurallardır. Personel taksidinin günü geldi diye otomatik kasa çıkışı veya nakit taksidinin vadesi geldi diye otomatik gerçekleşme üretilmez.
+
+Formda “Personele yansıtma” ve “İşletmenin ödemesi” olarak iki anlaşılır bölüm önerisi onaylandı. Ana işlem/ödeme/taksitler birbirine bağlı kimliklerle izlenmeli, cari ve nakit/kart etkileri çift sayılmamalı. Seri/taksit düzenleme, iptal, gerçekleşmiş ödemelerin korunması/ters kayıtları ve denetim geçmişi aynı model üzerinden ele alınmalı. Kabul: farklı taksit sayısı/tarihi, hesap/kart türü, vadesi geçmiş ama ödenmemiş nakit, “Ödendi” tekrar denemesi, cari/ekstre/nakit raporları ve bağımsız iki planın toplam mutabakatı.
+
+### Sonraki sürüm taslağı — Hesaplar listesini dikeyde kompaktlaştırma
+
+1 Aralık 2026. Kullanıcı Hesaplar envanteri ekran görüntüsünde üst/alt boşlukların azaltılmasını istedi. Not alma aşaması; henüz kodlama/yayın talimatı yok.
+
+- Hesap satırlarının içerik üstü/altı dolgu ve satırlar arası dikey boşlukları azaltılmalı; kartın ilk/son satır çevresindeki gereksiz boşluklar da birlikte ele alınmalı. Amaç aynı görünür alanda daha fazla hesap ve alt bölüm göstermek.
+- Öncelik boşlukları daraltmak; hesap adı, banka/kasa adı, hesap sahibi ve bakiye yazıları okunabilir kalmalı. Hesap türü, bakiye işaretleri ve KMH limit/kullanılan/kullanılabilir ayrımı korunmalı. KMH'nin bilgi yoğunluğu nedeniyle bütün satırları körlemesine tek sabit yüksekliğe zorlamamak gerekir.
+- Soldaki hesap bilgisi, ortadaki bakiye/KMH ve sağdaki hesap türü hizaları korunmalı. Dikey ayırıcılar yeni içerik yüksekliğine uygun kısalmalı; boşluğu büyüten sabit min-height/padding kuralları ortak bileşende incelenmeli.
+- Sıralama/indirme araçları ile liste başlangıcı, liste sonu ve alt Uyarılar bölümü arasında gereksiz iç boşluklar azaltılmalı; standart kartlar arası boşluk tasarım sözleşmesiyle tutarlı kalmalı.
+- Tablet/telefonda yeniden akış, uzun hesap adı/büyük tutar ve dokunma alanları korunmalı. Bu talep Hesaplar listesine yöneliktir; tüm diğer ekranların boşlukları kendiliğinden değiştirilmez.
+
+### Sonraki sürüm notları — Kart hareketleri ekran görüntüsü
+
+1 Aralık 2026. Kullanıcı Axess Kart / Dönem içi işlemler görünümünü açıklama veya işaretleme eklemeden paylaştı. Aşağıdakiler yalnız ekran görüntüsünden gözlemdir; değişiklik talebi ya da onaylı tasarım kararı sayılmaz. Hedef kullanıcıdan netleştirilmeli; kodlama/yayın talimatı yok.
+
+- Etiket bilgisi hem Açıklama altında rozet olarak hem Etiket sütununda tekrarlanıyor (Genel/Gıda/Otomotiv). Tekrar açıklama alanını ve satır yüksekliğini etkiliyor.
+- “Karttan karta aktarım” işlem rozeti üç satıra bölünüyor; açıklamalar dar sütunda birden fazla satır kaplıyor. Sütun oranları/okunabilirlik ve kompaktlık birlikte değerlendirilebilir.
+- Seçili satırın düzenle/geçmiş/iptal eylemleri sol altta; önceki sağ alt eylem düzeniyle farkı var. Kullanıcının özellikle bu farkı hedeflediği henüz bilinmiyor.
+- Tarih araçları form başlığının altına ayrı satıra geçmiş. Bu, daha önce kaydedilen form kompaktlığı/yeniden akış incelemesiyle birlikte değerlendirilebilir.
+- Görüntüdeki taksit işlem tarihi ve dönem bilgisinin farklı olması tek başına veri/sıralama hatası diye yorumlanmaz; gerçek işlem tarihi ile ekstre dönemi ayrıdır.
+
+### 1 Aralık 2026 — Kart hareketlerinde tekrarları kaldırma ve kompaktlık onayı
+
+Kullanıcı, “tekrarları kaldırıp hareket listesini kompaktlaştırma” sorusuna “evet” diyerek kapsamı onayladı. Önceki ekran görüntüsü gözlemlerinden bu hedef artık onaylı tasarım kararıdır; not alma aşaması sürer, henüz kodlama/yayın talimatı yok.
+
+- Ayrı Etiket sütunu görünürken açıklama altında aynı etiket tekrar gösterilmemeli. Dar görünümde sütun gizleniyorsa etiket tek bir uygun yerde korunmalı; bilgi tümüyle kaybolmamalı.
+- Açıklama ve işlem sütunu oranları yeniden dengelenmeli; rozetlerin gereksiz çok satırlı olması ve aşırı üst/alt dolgular azaltılmalı. Uzun açıklamalar veya finansal tutarlar okunmaz biçimde kırpılmamalı; bütün satırlar zorla tek yüksekliğe sabitlenmemeli.
+- Seçili satır eylemlerinin ortak sağ alt hiza kararına uygunluğu bu inceleme içinde ele alınmalı; erişilebilir dokunma hedefleri korunmalı. İşlem tarihi/dönem ayrımı ve gerçek taksit bilgileri yer kazanmak adına kaldırılmamalı.
+- Masaüstü, iPad ve telefon açık/seçili/normal satır durumlarında aynı ortak hareket listesi düzeniyle doğrulanmalı.
+
+### Sonraki sürüm taslağı — Sekme geçişlerinde sayfa hizasını koruma
+
+1 Aralık 2026. Kullanıcı Ekstre / Dönem içi işlemler / Gelecek Dönem sekmelerinde dolaşırken bildirimler nedeniyle ekranın kaydığını bildirdi. Benzer sekmeli görünümlerde de sayfa hizası korunmalı. Not alma aşaması; kodlama/yayın talimatı yok.
+
+- Sekme geçişinde sekme çubuğunun görünen konumu sabit kalmalı; bildirim/uyarı açılıp kapanması üstte içerik ekleyerek listeyi aşağı-yukarı itmemeli. Gereksiz scrollIntoView, otomatik odak ve kaydırma sıfırlaması tetiklenmemeli. Nedeni henüz kodda yeniden üretilip doğrulanmadı; bildirimler kullanıcının gözlemidir.
+- Geçici bildirimler sayfa akışını büyütmeyen ortak bildirim yüzeyinde gösterilebilir. Kalıcı finansal uyarılar gizlenmemeli; gerekiyorsa sekmelerden bağımsız, yeri kararlı bir bölgede tutulmalı. Boş ve dev bir yer ayırarak kompaktlık bozulmamalı.
+- Hedef sekmenin içeriği daha kısaysa tarayıcının kaydırmayı sınırlandırması ve scrollbar değişimi de incelenmeli; keyfi bir mutlak scrollTop'u körlemesine geri basmak yerine görünür sekme/başlık konumu korunmalı. Sekmeye geri dönüşte uzun liste bağlamının korunması ortak politika olarak değerlendirilmeli.
+- Gerçek sayfa/rota gezinmesi ve bildirimden hedef kayda gitme davranışı ayrı tutulmalı; bilinçli hedefe kaydırma bu kuralla engellenmemeli. Kaydedilmemiş taslak ve erişilebilir klavye odağı korunmalı.
+- Kabul: bildirim varken/yokken art arda üç sekmeye geçiş, uzun/kısa/boş içerik, yüklenme sonrası uyarı görünmesi, masaüstü/iPad/telefon, klavyeyle sekme seçimi ve görünür sekme çubuğu konumunun karşılaştırılması.
+
+### Sonraki sürüm taslağı — Sekme geçiş efekti
+
+1 Aralık 2026. Kullanıcı sekme geçişlerinde de efekt kullanılmasını istedi. Önceki sayfa hizasını koruma talebinin devamıdır; not alma aşaması, kodlama/yayın talimatı yok.
+
+- Ekstre / Dönem içi işlemler / Gelecek Dönem ve benzer ortak sekmelerde kısa, yumuşak içerik geçişi kullanılmalı; uygulamanın mevcut hareket diliyle tutarlı olmalı.
+- Efekt sekme çubuğunu veya sayfanın kaydırma konumunu oynatmamalı. Yükseklik/padding animasyonu yerine içerikte opacity ve gerekirse çok hafif transform tercih edilebilir; kesin süre/easing mevcut tasarım sözleşmesiyle birlikte uygulama sırasında belirlenir. iOS'un sistem animasyonuyla birebir eşlik iddiası yoktur.
+- Hızlı art arda sekme seçimleri animasyon kuyruğu, eski içerik/yanlış seçili sekme veya birden fazla etkin panel oluşturmamalı. Kullanıcının azaltılmış hareket tercihi desteklenmeli; klavye odağı ve seçili sekme erişilebilirliği korunmalı.
+
+### 1 Aralık 2026 — Cari profil düzenleyicisindeki kütüphaneler sorusu
+
+Kullanıcı Durum ve bilgiler bölümünde cari bilgilerini düzenlerken yeni işlemdeki gibi kütüphane kullanılıp kullanılmadığını sordu. Koddan bilgi amaçlı inceleme; yeni değişiklik/onay sayılmaz. PartyContext içindeki RecordHost, EntityDialog/PartyProfileFields ortak form bileşenlerini kullanır. Seçimler SelectControl üzerinden Radix Select; tarih açılır yüzeyi AnchoredPopover üzerinden Radix Popover kullanır. Metin alanları standart input, bölüm/yerleşim EntryForm/FormSection ve proje CSS/Grid düzenidir. Yeni işlem de PartyEntryForm ve aynı alt kontrolleri kullanır; Radix bütün formu veya görsel yerleşimi hazır sunan bir form şablonu değildir.
+
+### 1 Aralık 2026 — 1.33.0 uygulama ve yayın yetkisi
+
+Kullanıcının “sen notlarla birlikte güncelle ve kodu yayınla” talimatı birikmiş kapsamı kodlama, doğrulama, GitHub Release ve hosting ZIP yayını için yetkilendirir. Seçilen yön son shadcn/ui + Tailwind görselidir; mevcut Sade Netlik kimliği ve önceki kompakt hizalama kararlarıyla birlikte uygulanır. Görsel taslak uygulama doğrulamasının yerine geçmez. Personelde Avans sorusuna kullanıcı: “Borç Ekle altında olsun; ödeme yapıldıysa hesap çıkışı oluşsun.” Alacak sebepleri Maaş / Prim / Tahsilat / Şirket adına harcama / Diğer olarak güncellenir.
+
+1.33 uygulama kaydı: Son seçilen shadcn/ui + Tailwind yönü ortak kontrollerle uygulandı; personel, taksit, açık kalan kayıt, etki özeti, mobil klavye/geri/yenileme, sekme hizası ve kompakt liste notları bu sürüm kapsamına alındı. Finansal ve görsel kabulün gerçek sonuçları TEST-RAPORU-1.33.0.md içinde izlenir. Bu kayıt, sonraki taleplere otomatik uygulama izni vermez.

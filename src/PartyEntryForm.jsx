@@ -1,3 +1,5 @@
+import { Button, Input, Alert } from "./components/ui/controls";
+import { InstallmentPlanFields } from "./InstallmentPlanFields";
 import { fmt } from "./ui";
 import { transactionPreview } from "./transaction-preview.mjs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -54,7 +56,9 @@ export function PartyEntryForm({
   const transfer = ["transfer", "card_payment", "cash_advance"].includes(
     f.operation,
   );
-  const salary = f.operation === "salary",
+  const salary =
+      f.operation === "salary" ||
+      (f.operation === "staff_credit" && f.paymentPurpose !== "Tahsilat"),
     staff = party?.type === "Personel",
     hasDue = invoice || salary || f.scheduled || Boolean(f.linkedId),
     accountRequired = needsAccount && !salary;
@@ -143,26 +147,14 @@ export function PartyEntryForm({
       ...s,
       account: value.startsWith("card:") ? "" : value,
       cardId: value.startsWith("card:") ? Number(value.slice(5)) : "",
-      immediate: invoice ? Boolean(value) : s.immediate,
+      immediate: invoice || salary ? Boolean(value) : s.immediate,
       settled: value ? (paymentMode === "full" ? s.amount : s.settled) : "0",
     }));
-  const rank = [
-    "payment",
-    "collection",
-    "employee_purchase",
-    "employee_expense",
-  ];
-  const options = (
-    staff
-      ? [...opts].sort(
-          (a, b) =>
-            (rank.includes(a) ? rank.indexOf(a) : 4) -
-            (rank.includes(b) ? rank.indexOf(b) : 4),
-        )
-      : opts
-  ).filter((op) => op !== "employee_expense");
-  if (borcland && !options.includes("employee_purchase"))
-    options.push("employee_purchase");
+  const options = staff
+    ? ["employee_purchase", "staff_credit"]
+    : opts.filter(
+        (op) => op !== "employee_expense" && op !== "employee_advance",
+      );
   const tagControl = (
     <label className="cari-field">
       <span>Etiket</span>
@@ -244,6 +236,38 @@ export function PartyEntryForm({
   );
   const conditions = (
     <div className="transaction-conditions">
+      {borcland &&
+        control(
+          "Borç ekleme şekli",
+          f.operation,
+          [
+            ["employee_purchase", "İşletmeden alışveriş"],
+            ["employee_expense", "Personel adına ödeme"],
+            ["employee_advance", "Avans"],
+          ],
+          choose,
+        )}
+      {staff &&
+        f.operation === "staff_credit" &&
+        control(
+          "Borçlanma sebebi",
+          f.paymentPurpose,
+          ["Maaş", "Prim", "Tahsilat", "Şirket adına harcama", "Diğer"].map(
+            (v) => [v, v],
+          ),
+          (v) =>
+            setF((old) => ({
+              ...old,
+              paymentPurpose: v,
+              account: "",
+              cardId: "",
+              immediate: false,
+              settled: "0",
+            })),
+          true,
+          "paymentPurpose",
+        )}
+
       {context.lockedCardId && (
         <div className="cari-field">
           <span>Kredi kartı</span>
@@ -257,7 +281,7 @@ export function PartyEntryForm({
       )}
       {salary &&
         control(
-          "Ödeme",
+          "İşlem hesabı",
           f.immediate ? f.account : "",
           [
             ["", "Ödeme yapılmadı"],
@@ -288,11 +312,15 @@ export function PartyEntryForm({
           Boolean(f.immediate),
           !f.immediate,
         )}
-      {(accountRequired || invoice) &&
+      {(accountRequired || invoice || f.operation === "employee_advance") &&
         !context.lockedCardId &&
         !["card_payment", "cash_advance"].includes(f.operation) &&
         control(
-          invoice ? "Ödeme / tahsilat hesabı" : "İşlem hesabı *",
+          invoice
+            ? "Ödeme / tahsilat hesabı"
+            : accountRequired
+              ? "İşlem hesabı *"
+              : "İşlem hesabı (isteğe bağlı)",
           f.cardId ? "card:" + f.cardId : f.account,
           transfer
             ? accountOptions.filter(([v]) => !String(v).startsWith("card:"))
@@ -317,16 +345,6 @@ export function PartyEntryForm({
           },
           partialRequired,
           !f.immediate,
-        )}
-      {borcland &&
-        control(
-          "Borç ekleme şekli",
-          f.operation,
-          [
-            ["employee_purchase", "İşletmeden alışveriş"],
-            ["employee_expense", "Personel adına ödeme"],
-          ],
-          choose,
         )}
       {staff &&
         f.operation === "payment" &&
@@ -405,6 +423,7 @@ export function PartyEntryForm({
   );
   return (
     <EntrySurface
+      key={f.requestId}
       variant="inline"
       externalFormId={formId}
       resetKey={f.requestId + String(ready)}
@@ -432,6 +451,10 @@ export function PartyEntryForm({
                       aria-pressed={
                         f.operation === op ||
                         (op === "employee_purchase" && borcland) ||
+                        (op === "staff_credit" &&
+                          ["salary", "meal", "collection", "payment"].includes(
+                            f.operation,
+                          )) ||
                         (op === "purchase_invoice" &&
                           f.operation === "purchase_no_invoice")
                       }
@@ -517,7 +540,29 @@ export function PartyEntryForm({
                     onClose={() => setInstallmentAnchor(null)}
                     label="Taksitli işlem"
                   >
-                    {f.cardId && !party && !e.id ? (
+                    {party &&
+                    [
+                      "employee_purchase",
+                      "employee_expense",
+                      "employee_advance",
+                      "staff_credit",
+                      "salary",
+                      "meal",
+                      "purchase_invoice",
+                      "sale",
+                      "supplier_return",
+                      "customer_return",
+                    ].includes(f.operation) &&
+                    !(
+                      f.operation === "staff_credit" &&
+                      f.paymentPurpose === "Tahsilat"
+                    ) ? (
+                      <InstallmentPlanFields
+                        form={f}
+                        change={change}
+                        today={data.today}
+                      />
+                    ) : f.cardId && !party && !e.id ? (
                       control(
                         "Taksit sayısı",
                         f.installments,
@@ -549,10 +594,30 @@ export function PartyEntryForm({
               value={f.installments}
               data-draft-value={f.installments}
             />
+            <input
+              type="hidden"
+              name="planDraft"
+              value={JSON.stringify([
+                f.planEnabled,
+                f.partyInstallments,
+                f.partyFirstDate,
+                f.paymentInstallments,
+                f.paymentFirstDate,
+                f.paymentPaid,
+              ])}
+              data-draft-value={JSON.stringify([
+                f.planEnabled,
+                f.partyInstallments,
+                f.partyFirstDate,
+                f.paymentInstallments,
+                f.paymentFirstDate,
+                f.paymentPaid,
+              ])}
+            />
             <div className="transaction-values">
               <label className="cari-field">
                 Açıklama (isteğe bağlı)
-                <input
+                <Input
                   name="description"
                   aria-label="Açıklama (isteğe bağlı)"
                   value={f.description}
@@ -617,9 +682,12 @@ export function PartyEntryForm({
               />
             )}
             <p>{f.operation ? effect() : "Başlamak için işlem seçin."}</p>
-            <small>Önizleme · Kaydedilmedi</small>{" "}
+            <Alert className="preview-notice">
+              Önizleme · Kaydedilmedi
+            </Alert>{" "}
             <div className="sheet-footer">
-              <button
+              <Button
+                variant="outline"
                 type="button"
                 data-entry-cancel
                 className="secondary-button"
@@ -630,8 +698,8 @@ export function PartyEntryForm({
                 onClick={onClose}
               >
                 Vazgeç
-              </button>
-              <button
+              </Button>
+              <Button
                 type="submit"
                 aria-label={e.id ? "Değişiklikleri kaydet" : "İşlemi kaydet"}
                 form={formId}
@@ -648,8 +716,8 @@ export function PartyEntryForm({
                 ) : (
                   <Check size={18} />
                 )}
-                {e.id ? "Güncelle" : "Kaydet"}
-              </button>
+                {busy ? "Kaydediliyor…" : e.id ? "Güncelle" : "Kaydet"}
+              </Button>
             </div>
           </aside>
         </div>
@@ -662,21 +730,13 @@ function BalancePreview({ party, event, form, paymentMode }) {
   return (
     <dl>
       <div>
-        <dt>Mevcut bakiye</dt>
-        <dd>{fmt(party.balance_cents)} TL</dd>
+        <dt>{event.id ? "Değişiklik" : "Cari etki"}</dt>
+        <dd>{result ? fmt(result.delta) + " TL" : "—"}</dd>
       </div>
-      {result && (
-        <>
-          <div>
-            <dt>{event.id ? "Değişiklik" : "Cari etki"}</dt>
-            <dd>{fmt(result.delta)} TL</dd>
-          </div>
-          <div className="preview-result">
-            <dt>Kayıttan sonra</dt>
-            <dd>{fmt(result.balance)} TL</dd>
-          </div>
-        </>
-      )}
+      <div className="preview-result">
+        <dt>Kayıttan sonra</dt>
+        <dd>{result ? fmt(result.balance) + " TL" : "—"}</dd>
+      </div>
     </dl>
   );
 }

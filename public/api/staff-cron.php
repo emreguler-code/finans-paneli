@@ -15,6 +15,7 @@ $action = "cron";
 require __DIR__ . "/v2/fields.php";
 require __DIR__ . "/v2/core.php";
 require __DIR__ . "/v2/finance.php";
+require __DIR__ . "/v2/plans.php";
 require __DIR__ . "/v2/staff-automation.php";
 $db = null;
 try {
@@ -38,7 +39,7 @@ try {
     if (
         (int) $db
             ->query("SELECT schema_version FROM app_meta WHERE id=1")
-            ->fetchColumn() !== 12
+            ->fetchColumn() !== 13
     ) {
         throw new DomainException("Önce şema güncellemesini tamamlayın.");
     }

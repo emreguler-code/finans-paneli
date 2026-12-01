@@ -1,40 +1,43 @@
+@layer theme, base, legacy, components, utilities;
 /* Keep component precedence explicit; responsive refinements follow desktop rules. */
-@import "./tokens.css";
-@import "./theme.css";
-@import "./layout-tokens.css";
-@import "./parties.css";
-@import "./forms.css";
-@import "./base.css";
-@import "./lists.css";
-@import "./calendar.css";
-@import "./accounts-ledger.css";
-@import "./responsive.css";
-@import "./system.css";
-@import "./fonts.css";
+@import "./tokens.css" layer(legacy);
+@import "./theme.css" layer(legacy);
+@import "./layout-tokens.css" layer(legacy);
+@import "./parties.css" layer(legacy);
+@import "./forms.css" layer(legacy);
+@import "./base.css" layer(legacy);
+@import "./lists.css" layer(legacy);
+@import "./calendar.css" layer(legacy);
+@import "./accounts-ledger.css" layer(legacy);
+@import "./responsive.css" layer(legacy);
+@import "./system.css" layer(legacy);
+@import "./fonts.css" layer(legacy);
 
-@import "./page-layout.css";
+@import "./page-layout.css" layer(legacy);
 
-@import "./context.css";
+@import "./context.css" layer(legacy);
 
-@import "./vehicles.css";
-@import "./refinements.css";
+@import "./vehicles.css" layer(legacy);
+@import "./refinements.css" layer(legacy);
 
-@import "./entry-surfaces.css";
+@import "./entry-surfaces.css" layer(legacy);
 
-@import "./app-shell.css";
+@import "./app-shell.css" layer(legacy);
 
-@import "./mobile-components.css";
+@import "./mobile-components.css" layer(legacy);
 
-@import "./party-detail.css";
+@import "./party-detail.css" layer(legacy);
 
-@import "./motion.css";
-@import "./smart-search.css";
-@import "./ledger-interactions.css";
-@import "./directory-interactions.css";
-@import "./composer.css";
-@import "./inline-editor.css";
+@import "./motion.css" layer(legacy);
+@import "./smart-search.css" layer(legacy);
+@import "./ledger-interactions.css" layer(legacy);
+@import "./directory-interactions.css" layer(legacy);
+@import "./composer.css" layer(legacy);
+@import "./inline-editor.css" layer(legacy);
 
-@import "./sorting.css";
+@import "./sorting.css" layer(legacy);
 
-@import "./party-context.css";
-@import "./dialogs.css";
+@import "./party-context.css" layer(legacy);
+@import "./dialogs.css" layer(legacy);
+
+@import "./primitives.css";

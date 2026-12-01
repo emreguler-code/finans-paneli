@@ -122,6 +122,7 @@ export function EntrySurface({
   autoFocus = true,
   resetKey,
   externalFormId,
+  draftData,
 }) {
   const placed = useInlinePlacement();
   if (placed) {
@@ -141,34 +142,38 @@ export function EntrySurface({
     busyRef = useRef(busy);
   busyRef.current = busy;
   const id = useId(),
-    nav = useNavigation();
+    nav = useNavigation(),
+    draftRef = useRef(draftData);
+  draftRef.current = draftData;
   const fingerprint = () =>
     JSON.stringify(
-      [
-        ...(externalFormId
-          ? document.getElementById(externalFormId)?.elements || []
-          : ref.current?.querySelectorAll(
-              "form input,form select,form textarea",
-            ) || []),
-      ]
-        .filter((n) => ["INPUT", "SELECT", "TEXTAREA"].includes(n.tagName))
-        .filter(
-          (n) =>
-            !n.closest(".choice-control") ||
-            n.classList.contains("choice-validation"),
-        )
-        .filter(
-          (n) => n.type !== "hidden" || n.hasAttribute("data-draft-value"),
-        )
-        .map((n) => [
-          n.name ||
-            n.id ||
-            n.getAttribute("aria-label") ||
-            n.closest("label")?.textContent,
-          n.type,
-          n.type === "checkbox" ? n.checked : n.value,
-        ])
-        .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
+      draftRef.current !== undefined
+        ? draftRef.current
+        : [
+            ...(externalFormId
+              ? document.getElementById(externalFormId)?.elements || []
+              : ref.current?.querySelectorAll(
+                  "form input,form select,form textarea",
+                ) || []),
+          ]
+            .filter((n) => ["INPUT", "SELECT", "TEXTAREA"].includes(n.tagName))
+            .filter(
+              (n) =>
+                !n.closest(".choice-control") ||
+                n.classList.contains("choice-validation"),
+            )
+            .filter(
+              (n) => n.type !== "hidden" || n.hasAttribute("data-draft-value"),
+            )
+            .map((n) => [
+              n.name ||
+                n.id ||
+                n.getAttribute("aria-label") ||
+                n.closest("label")?.textContent,
+              n.type,
+              n.type === "checkbox" ? n.checked : n.value,
+            ])
+            .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
     );
   function request(action = onClose) {
     if (busy) return;

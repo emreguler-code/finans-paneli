@@ -10,6 +10,10 @@ function grossPartyEffect(array $e): int
     if (empty($e["party_id"]) || !empty($e["scheduled"])) {
         return 0;
     }
+    $plan = planInfo($e);
+    if (($plan["role"] ?? "") === "party" && $e["event_date"] > date("Y-m-d")) {
+        return 0;
+    }
     $n = (int) $e["amount_cents"];
     return match ($e["kind"]) {
         "Alacak", "Ödeme" => $n,
@@ -189,6 +193,8 @@ function eventInput(PDO $db, array $b, ?array $old): array
         "meal" => "Borç",
         "employee_purchase" => "Alacak",
         "employee_expense" => "Alacak",
+        "employee_advance" => "Alacak",
+        "staff_credit" => "Borç",
         "collection" => "Tahsilat",
         "payment" => "Ödeme",
         "expense" => "Ödeme",
@@ -209,6 +215,21 @@ function eventInput(PDO $db, array $b, ?array $old): array
         throw new DomainException("İade yöntemi geçersiz.");
     }
     $kind = $kinds[$op];
+    $purpose = field($b, "paymentPurpose", 40);
+    if (
+        $op === "staff_credit" &&
+        !in_array(
+            $purpose,
+            ["Maaş", "Prim", "Tahsilat", "Şirket adına harcama", "Diğer"],
+            true,
+        )
+    ) {
+        throw new DomainException("Alacak sebebini seçin.");
+    }
+    if ($op === "staff_credit" && $purpose === "Tahsilat") {
+        $kind = "Tahsilat";
+    }
+
     $pid = !empty($b["partyId"]) ? (int) $b["partyId"] : null;
     $p = $pid ? row($db, "parties", $pid) : null;
     if ($p) {
@@ -222,6 +243,8 @@ function eventInput(PDO $db, array $b, ?array $old): array
                 "opening",
             ],
             "Personel" => [
+                "staff_credit",
+                "employee_advance",
                 "salary",
                 "meal",
                 "employee_purchase",
@@ -249,8 +272,9 @@ function eventInput(PDO $db, array $b, ?array $old): array
             "supplier_return",
             "sale",
             "customer_return",
+            "staff_credit",
+            "employee_advance",
             "salary",
-            "meal",
             "employee_purchase",
             "employee_expense",
             "opening",
@@ -260,6 +284,18 @@ function eventInput(PDO $db, array $b, ?array $old): array
     }
     if (!empty($b["lockedPartyId"]) && (int) $b["lockedPartyId"] !== $pid) {
         throw new DomainException("Bu form başka cariye kaydedilemez.");
+    }
+    if ($op === "staff_credit" && $purpose === "Maaş" && !$old) {
+        $period = substr(field($b, "date", 10, true), 0, 7);
+        $check = $db->prepare(
+            "SELECT id FROM fin_events WHERE request_key=? AND cancelled=0",
+        );
+        $check->execute([staffAccrualKey($period, (int) $pid, "salary")]);
+        if ($check->fetchColumn()) {
+            throw new DomainException(
+                "Bu ayın otomatik maaş hakedişi zaten var. Düzeltme için mevcut kaydı düzenleyin; ek hakediş için uygun sebebi seçin.",
+            );
+        }
     }
     $n = cents($b);
     if ($n <= 0) {
@@ -307,10 +343,18 @@ function eventInput(PDO $db, array $b, ?array $old): array
     if ($op === "employee_purchase") {
         $settled = 0;
     }
-    if ($op === "salary" && $settled > 0 && $card) {
+    if (in_array($op, ["salary", "staff_credit"]) && $card) {
         throw new DomainException(
             "Maaş ödemesi için kasa veya banka hesabı seçin.",
         );
+    }
+    if ($op === "staff_credit" && $purpose === "Tahsilat" && !$account) {
+        throw new DomainException(
+            "Tahsilat için kasa veya banka hesabı seçin.",
+        );
+    }
+    if ($op === "employee_advance" && ($account || $card)) {
+        $kind = "Ödeme";
     }
     if ($op === "employee_expense") {
         $settled = $n;
@@ -570,6 +614,17 @@ function saveOperation(PDO $db, array $b): array
         if ($old["cancelled"]) {
             throw new DomainException("İptal edilen kaydı önce geri açın.");
         }
+    }
+    if ($old && planInfo($old)) {
+        if ((int) (planInfo($old)["parent_id"] ?? 0) !== $id) {
+            throw new DomainException(
+                "Taksit bağlı olduğu ana işlemden düzenlenir.",
+            );
+        }
+        return saveInstallmentPlan($db, $b, $old);
+    }
+    if (!empty($b["planEnabled"])) {
+        return saveInstallmentPlan($db, $b, null);
     }
     $v = eventInput($db, $b, $old);
     $reason = $id ? field($b, "reason", 1000, true) : "";
@@ -943,7 +998,7 @@ function enhanceCardState(PDO $db, array $s): array
         $c["statement_difference_cents"] = $latestDifference;
     }
     unset($c);
-    $s["schemaVersion"] = 12;
+    $s["schemaVersion"] = 13;
     return $s;
 }
 

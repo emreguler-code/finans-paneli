@@ -20,6 +20,17 @@ export function MoneyInput({ value, onValueChange, ...props }) {
     });
   }
   return (
-    <input inputMode="decimal" {...props} value={value} onChange={change} />
+    <input
+      type="text"
+      inputMode="decimal"
+      enterKeyHint="next"
+      autoComplete="off"
+      autoCorrect="off"
+      spellCheck={false}
+      pattern="-?[0-9.,]*"
+      {...props}
+      value={value}
+      onChange={change}
+    />
   );
 }

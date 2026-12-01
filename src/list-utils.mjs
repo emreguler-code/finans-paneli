@@ -53,7 +53,7 @@ export function planItems(data) {
         })),
       ),
     ...(data.events || [])
-      .filter((e) => e.scheduled && !e.cancelled)
+      .filter((e) => e.scheduled && !e.cancelled && !e.future_party)
       .map((e) => ({
         id: "scheduled-" + e.id,
         source: "scheduled",

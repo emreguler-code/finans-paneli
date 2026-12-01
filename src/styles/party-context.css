@@ -485,3 +485,75 @@
   margin: 0;
   padding: 14px;
 }
+
+/* Shared compact profile groups: shadcn selection controls retain the product tokens. */
+.layout-shell
+  .party-context
+  [data-record-inline="true"]
+  .entry-section-fields:has(.pos-options) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 16px;
+}
+.layout-shell
+  .party-context
+  [data-record-inline="true"]
+  .entry-section-fields:has(.pos-options)
+  > fieldset {
+  grid-column: auto;
+  grid-row: auto;
+  align-self: start;
+}
+.party-context .pos-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 8px 16px;
+  padding: 0;
+  border: 0;
+}
+.party-context .pos-options > .cari-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+.party-context .pos-options > legend {
+  margin-bottom: 8px;
+}
+.party-context .profile-fields {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+.party-context .profile-fields > legend {
+  margin-bottom: 8px;
+}
+.party-context .profile-fields > p {
+  width: 100%;
+  margin: 0;
+}
+.party-context .profile-fields > .check-label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.party-context .profile-fields > .check-label:has([data-state="checked"]) {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+@media (max-width: 760px) {
+  .layout-shell
+    .party-context
+    [data-record-inline="true"]
+    .entry-section-fields:has(.pos-options) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

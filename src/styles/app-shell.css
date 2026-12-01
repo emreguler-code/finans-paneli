@@ -892,3 +892,16 @@ body:has(.layout-shell) {
     grid-column: 1 / -1;
   }
 }
+
+.gesture-refresh {
+  position: absolute;
+  top: calc(var(--shell-header-height) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  pointer-events: none;
+}

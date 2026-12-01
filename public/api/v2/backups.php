@@ -141,7 +141,7 @@ function backupShape(PDO $db): array
     if (
         (int) $db
             ->query("SELECT schema_version FROM app_meta WHERE id=1")
-            ->fetchColumn() !== 12
+            ->fetchColumn() !== 13
     ) {
         throw new DomainException(
             "Yedek için uygulama ve veritabanı şeması aynı sürümde olmalı.",
@@ -274,7 +274,7 @@ function backupCreate(
         $db->beginTransaction();
         $write([
             "format" => "finans-backup-2",
-            "schema" => 12,
+            "schema" => 13,
             "created_at" => $stamp,
             "kind" => $kind,
             "tables" => $shape,
@@ -311,7 +311,7 @@ function backupCreate(
                 "id" => $id,
                 "created_at" => $stamp,
                 "kind" => $kind,
-                "schema" => 12,
+                "schema" => 13,
                 "size" => filesize($path),
                 "sha256" => hash_file("sha256", $path),
                 "counts" => $counts,
@@ -357,6 +357,14 @@ function backupValidate(PDO $db, string $path): array
                 throw new DomainException("Yedek içeriği geçersiz.");
             }
             if ($header === null) {
+                if (in_array($row["schema"] ?? 0, [11, 12], true)) {
+                    $shape["fin_events"] = array_values(
+                        array_filter(
+                            $shape["fin_events"],
+                            fn($column) => $column !== "plan_json",
+                        ),
+                    );
+                }
                 if (($row["schema"] ?? 0) === 11) {
                     $shape["cards"] = array_values(
                         array_filter(
@@ -367,7 +375,7 @@ function backupValidate(PDO $db, string $path): array
                 }
                 if (
                     ($row["format"] ?? "") !== "finans-backup-2" ||
-                    !in_array($row["schema"] ?? 0, [11, 12], true) ||
+                    !in_array($row["schema"] ?? 0, [11, 12, 13], true) ||
                     ($row["tables"] ?? []) !== $shape
                 ) {
                     throw new DomainException(
@@ -508,7 +516,7 @@ function backupRestore(PDO $db, string $id, array $admin): array
             throw new DomainException("Yedek şema kaydı geçersiz.");
         }
         if ($valid["header"]["schema"] === 11) {
-            $db->exec("UPDATE app_meta SET schema_version=12 WHERE id=1");
+            $db->exec("UPDATE app_meta SET schema_version=13 WHERE id=1");
         }
         $q = $db->prepare("SELECT id FROM users WHERE username=?");
         $q->execute([$admin["username"]]);

@@ -1,0 +1,7 @@
+{
+  "engine": "Chromium CDP touch",
+  "back": true,
+  "refreshOnce": true,
+  "dirtyGuard": true,
+  "physicalDevice": false
+}

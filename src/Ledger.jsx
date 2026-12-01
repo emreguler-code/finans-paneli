@@ -1,3 +1,4 @@
+import { PlanPaymentButton } from "./PlanPaymentButton";
 import { runningBalances } from "./balances.mjs";
 import { RecordHost } from "./InlineRecords";
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
@@ -162,6 +163,23 @@ export function Ledger({
     setLimit((n) => n + 30);
   }
   function startEditing(e, initial = {}) {
+    if (e.plan) {
+      const parent = data.events.find(
+        (row) => row.id === Number(e.plan.parent_id),
+      );
+      if (parent)
+        e = {
+          ...parent,
+          plan_effect: data.events
+            .filter(
+              (row) =>
+                row.plan?.parent_id === parent.id &&
+                !row.cancelled &&
+                row.party_id === parent.party_id,
+            )
+            .reduce((sum, row) => sum + (row.party_effect || 0), 0),
+        };
+    }
     const action = () => {
       setCreating(false);
       setExpanded(e.id);
@@ -424,15 +442,19 @@ export function Ledger({
                       </td>
                       <td data-label="Açıklama">
                         {party ? (
-                          e.description
+                          <>
+                            {e.description}
+                            {e.future_party && (
+                              <small>
+                                Gelecek taksit · Bakiyeye dahil değil
+                              </small>
+                            )}
+                          </>
                         ) : (
                           <>
                             {e.description || operationLabel(e)}
                             <small>
                               {e.party_name || ""}
-                              {e.tag && (
-                                <span className="expense-tag">{e.tag}</span>
-                              )}
                               {e.period_date &&
                                 e.period_date !== e.event_date && (
                                   <span>
@@ -507,6 +529,29 @@ export function Ledger({
                                 party={party}
                               />
                               <div className="ledger-actions">
+                                {e.plan?.role === "cash" &&
+                                  e.scheduled &&
+                                  !e.cancelled &&
+                                  can(data.user, "edit") && (
+                                    <PlanPaymentButton
+                                      event={e}
+                                      data={data}
+                                      onState={editor.onState}
+                                      notify={editor.notify}
+                                    />
+                                  )}
+                                {e.managed_parent_id &&
+                                  e.plan &&
+                                  !e.cancelled &&
+                                  can(data.user, "edit") && (
+                                    <button
+                                      className="icon-button"
+                                      aria-label="Ana taksit işlemini düzenle"
+                                      onClick={() => startEditing(e)}
+                                    >
+                                      <Pencil size={16} />
+                                    </button>
+                                  )}
                                 {e.synthetic ? (
                                   <span className="muted">
                                     {e.operation === "statement_carry"
@@ -560,7 +605,8 @@ export function Ledger({
                                       <History size={16} />
                                     </button>
                                     {can(data.user, "admin") &&
-                                      !e.managed_parent_id && (
+                                      (!e.managed_parent_id ||
+                                        e.plan?.role === "cash") && (
                                         <button
                                           className="icon-button danger-text"
                                           aria-label={
@@ -734,6 +780,9 @@ function EffectDetails({ event: e, gross, party }) {
             {fmt(e.party_balance)} TL
           </strong>
         </span>
+      )}
+      {e.operation === "staff_credit" && e.payment_purpose && (
+        <span>Alacak sebebi: {e.payment_purpose}</span>
       )}
       {e.document_no && <span>Belge: {e.document_no}</span>}
     </div>

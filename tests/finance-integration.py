@@ -25,7 +25,7 @@ def event(**b):
 call('session')
 code,r=call('login',dict(username=os.environ['API_TEST_USERNAME'],password=os.environ['API_TEST_PASSWORD']));assert code==200,r
 code,r=call('update_apply',{});ok('Schema 11 update succeeds',code==200)
-ok('Schema 12 active',state()['schemaVersion']==12)
+ok('Schema 13 active',state()['schemaVersion']==13)
 code,r=post('demo_seed',profile='compact');assert code==200,r
 ok('Demo seed succeeds',r.get('demoReady'))
 from datetime import datetime
@@ -219,4 +219,5 @@ ok('Bank metadata never creates financial events',bank_before['events']==state()
 Path(os.environ['QA_STATE_PATH']).write_text(json.dumps(state(),ensure_ascii=False))
 exec(compile((Path(__file__).with_name('staff-automation-integration.py')).read_text(),'staff-automation-integration.py','exec'))
 exec(compile((Path(__file__).with_name('excess-payment-integration.py')).read_text(),'excess-payment-integration.py','exec'))
+exec(compile((Path(__file__).with_name('plans-integration.py')).read_text(),'plans-integration.py','exec'))
 print(json.dumps({'passed':len(checks),'failed':0}))

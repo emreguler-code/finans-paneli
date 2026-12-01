@@ -55,3 +55,65 @@ test("Istanbul midnight determines day independently of UTC or demo clock", () =
   assert.equal(istanbulDay(new Date("2026-11-29T20:59:59Z")), "2026-11-29");
   assert.equal(istanbulDay(new Date("2026-11-29T21:00:00Z")), "2026-11-30");
 });
+
+test("Installment preview separates maturity, actual cash and card settlement", () => {
+  const form = {
+    operation: "purchase_invoice",
+    amount: "900",
+    immediate: true,
+    settled: "300",
+    planEnabled: true,
+    partyInstallments: 3,
+    partyFirstDate: "2026-12-01",
+    today: "2026-12-01",
+    date: "2026-12-01",
+    paymentInstallments: 1,
+    paymentFirstDate: "2026-12-01",
+  };
+  assert.equal(transactionPreview(party, {}, form, "partial").delta, -30000);
+  assert.equal(
+    transactionPreview(party, {}, { ...form, paymentPaid: true }, "partial")
+      .delta,
+    0,
+  );
+  assert.equal(
+    transactionPreview(party, {}, { ...form, cardId: "1" }, "partial").delta,
+    0,
+  );
+  assert.equal(
+    transactionPreview(
+      party,
+      {},
+      { ...form, partyFirstDate: "2027-01-01", paymentPaid: true },
+      "partial",
+    ).delta,
+    30000,
+  );
+  assert.equal(
+    transactionPreview(
+      party,
+      { id: 1, plan_effect: -10000 },
+      { ...form, paymentPaid: true },
+      "partial",
+    ).delta,
+    10000,
+  );
+  assert.equal(
+    transactionPreview(
+      party,
+      {},
+      { ...form, operation: "employee_expense", paymentPaid: true },
+      "partial",
+    ).delta,
+    30000,
+  );
+  assert.equal(
+    transactionPreview(
+      party,
+      {},
+      { ...form, partyFirstDate: "2026-01-31", today: "2026-02-28" },
+      "partial",
+    ).delta,
+    -60000,
+  );
+});

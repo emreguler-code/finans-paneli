@@ -11,6 +11,7 @@ export const operationDirection = (
       "supplier_return",
       "employee_purchase",
       "employee_expense",
+      "employee_advance",
       "payment",
       "return_payment",
     ].includes(operation)

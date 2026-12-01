@@ -608,7 +608,9 @@ export function FinancePages({
       (!party || e.party_id === party.id),
   );
   const visibleEvents = [
-    ...events.filter((e) => !e.scheduled || e === targetEvent),
+    ...events.filter(
+      (e) => !e.scheduled || e.future_party || e === targetEvent,
+    ),
     ...(targetEvent && !events.includes(targetEvent) ? [targetEvent] : []),
   ];
   const listScope = party ? (

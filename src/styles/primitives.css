@@ -1,0 +1,38 @@
+/* Tailwind utilities without a global reset; existing product tokens remain authoritative. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@theme {
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --radius-lg: 8px;
+}
+@source "../components/ui";
+@source "../PartyEntryForm.jsx";
+.entry-accordion {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+.entry-accordion h3 {
+  margin: 0;
+  font-size: inherit;
+}
+.entry-fold-trigger {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0;
+  font: inherit;
+  cursor: pointer;
+}
+.entry-fold-trigger small {
+  font-weight: 400;
+}
+.entry-accordion [data-state="open"] > .entry-section-fields {
+  padding-top: 8px;
+}
+
+.entry-accordion .entry-section-fields[data-state="closed"] {
+  display: none;
+}

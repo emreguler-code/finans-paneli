@@ -1,3 +1,4 @@
+import { api } from "./api";
 import { useCurrentDay } from "./useCurrentDay";
 import { SelectControl } from "./SelectControl";
 import { InlineRecord } from "./InlineRecords";
@@ -225,9 +226,33 @@ export function App({ initialData, onLogout }) {
   }, [nav.route.page, nav.route.record, nav.route.tab, nav.route.entry]);
   const [overviewFilters, setOverviewFilters] = useState(false);
   const { accounts, tx, claims, cards, today: TODAY, demo } = fullData;
+  const stateGeneration = useRef(0);
   function applyState(data) {
+    stateGeneration.current++;
     setFullData(data);
   }
+  async function refreshData() {
+    const generation = stateGeneration.current;
+    try {
+      const next = await api("state");
+      if (generation === stateGeneration.current) setFullData(next);
+    } catch (error) {
+      notify("Yenilenemedi", error.message);
+    }
+  }
+  useEffect(() => {
+    const update = () => {
+      if (document.visibilityState !== "hidden") refreshData();
+    };
+    window.addEventListener("focus", update);
+    document.addEventListener("visibilitychange", update);
+    const timer = setInterval(update, 60000);
+    return () => {
+      window.removeEventListener("focus", update);
+      document.removeEventListener("visibilitychange", update);
+      clearInterval(timer);
+    };
+  }, [actualDay]);
   const dateObj = new Date(TODAY + "T12:00:00");
   const fullDate = dateObj.toLocaleDateString("tr-TR", {
     day: "numeric",
@@ -1126,6 +1151,8 @@ export function App({ initialData, onLogout }) {
           <ShellContent
             motionKey={nav.route.page + ":" + nav.route.record}
             direction={nav.direction}
+            onBack={nav.back}
+            onRefresh={refreshData}
           >
             <div id="entry-page-root" />
             {entryPage && (

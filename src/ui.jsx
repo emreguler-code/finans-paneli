@@ -6,7 +6,10 @@ export function useViewport() {
   useEffect(() => {
     const root = document.documentElement;
     const viewport = window.visualViewport;
-    let frame, followTimer;
+    let frame,
+      followTimer,
+      settleTimer,
+      keyboardWasOpen = false;
     const measure = () => {
       const active = document.activeElement;
       const editing = Boolean(
@@ -61,6 +64,15 @@ export function useViewport() {
         root.style.setProperty("--visible-top", `${top}px`);
         root.style.setProperty("--keyboard-inset", `${inset}px`);
         root.classList.toggle("keyboard-open", keyboard);
+        if (
+          keyboardWasOpen &&
+          !keyboard &&
+          Math.abs((viewport?.scale || 1) - 1) < 0.05
+        ) {
+          root.style.setProperty("--keyboard-inset", "0px");
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+        keyboardWasOpen = keyboard;
       });
       if (follow) {
         clearTimeout(followTimer);
@@ -69,7 +81,31 @@ export function useViewport() {
     };
     const resize = () => update(true);
     const scroll = () => update(false);
-    const blur = () => update(false);
+    const blur = () => {
+      clearTimeout(settleTimer);
+      update(false);
+      // iOS closes its keyboard asynchronously; discard stale keyboard padding after it settles.
+      settleTimer = setTimeout(() => {
+        update(false);
+        const active = document.activeElement;
+        if (
+          !active?.matches(
+            "input:not([type=checkbox]):not([type=radio]),textarea,select",
+          )
+        ) {
+          root.style.setProperty("--keyboard-inset", "0px");
+          root.classList.remove("keyboard-open");
+          const owner = document.querySelector(".main-content");
+          if (owner)
+            owner.scrollTop = Math.min(
+              owner.scrollTop,
+              Math.max(0, owner.scrollHeight - owner.clientHeight),
+            );
+          if (!document.querySelector("[role=dialog]"))
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+      }, 350);
+    };
     update();
     viewport?.addEventListener("resize", resize);
     viewport?.addEventListener("scroll", scroll);
@@ -79,6 +115,7 @@ export function useViewport() {
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(followTimer);
+      clearTimeout(settleTimer);
       viewport?.removeEventListener("resize", resize);
       viewport?.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", resize);

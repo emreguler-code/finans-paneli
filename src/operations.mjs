@@ -6,8 +6,10 @@ export const operations = {
   customer_return: "İade",
   salary: "Maaş",
   meal: "Yemek hakedişi",
-  employee_purchase: "Borç ekle",
-  employee_expense: "Borç ekle",
+  employee_purchase: "Borç Ekle",
+  employee_advance: "Borç Ekle",
+  staff_credit: "Alacak Ekle",
+  employee_expense: "Borç Ekle",
   collection: "Tahsilat",
   payment: "Ödeme",
   expense: "Harcama",
@@ -28,7 +30,7 @@ export const partyOptions = (type) =>
   type === "Tedarikçi"
     ? ["purchase_invoice", "supplier_return", "payment"]
     : type === "Personel"
-      ? ["employee_purchase", "collection", "payment"]
+      ? ["employee_purchase", "staff_credit"]
       : ["sale", "collection", "customer_return"];
 export const isInvoice = (op) =>
   [

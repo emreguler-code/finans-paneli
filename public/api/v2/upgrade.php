@@ -677,7 +677,7 @@ function upgradeProfiles(PDO $db): array
         $db->query("SELECT RELEASE_LOCK('finans_update')");
     }
 }
-function upgrade(PDO $db): array
+function upgradeBanks(PDO $db): array
 {
     permit("admin");
     $v = (int) $db
@@ -725,13 +725,59 @@ function upgrade(PDO $db): array
         $db->query("SELECT RELEASE_LOCK('finans_update')");
     }
 }
+function upgrade(PDO $db): array
+{
+    permit("admin");
+    $v = (int) $db
+        ->query("SELECT schema_version FROM app_meta WHERE id=1")
+        ->fetchColumn();
+    if ($v >= 13) {
+        return ["ok" => true, "message" => "Veritabanı güncel."];
+    }
+    if ($v < 12) {
+        upgradeBanks($db);
+    }
+    if (
+        !(int) $db->query("SELECT GET_LOCK('finans_update',0)")->fetchColumn()
+    ) {
+        throw new DomainException("Başka bir güncelleme devam ediyor.");
+    }
+    try {
+        $_SESSION["backup_path"] = backupDatabase($db);
+        $_SESSION["backup_created"] = time();
+        addColumn($db, "fin_events", "plan_json", "LONGTEXT NULL");
+        $db->beginTransaction();
+        $db->query("SELECT id FROM app_meta WHERE id=1 FOR UPDATE")->fetch();
+        audit(
+            $db,
+            "system",
+            "13",
+            "upgrade",
+            ["version" => 12],
+            ["version" => 13],
+            "Bağımsız taksit planları; geçmiş kayıtlar korunur",
+        );
+        $db->exec("UPDATE app_meta SET schema_version=13 WHERE id=1");
+        $db->commit();
+        return [
+            "ok" => true,
+            "backupReady" => true,
+            "message" => "Taksit planı alanı güncellendi.",
+        ];
+    } finally {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+        $db->query("SELECT RELEASE_LOCK('finans_update')");
+    }
+}
 if ($action === "update_status") {
     permit("admin");
     reply([
         "version" => (int) $db
             ->query("SELECT schema_version FROM app_meta WHERE id=1")
             ->fetchColumn(),
-        "target" => 12,
+        "target" => 13,
         "backupReady" =>
             isset($_SESSION["backup_path"]) &&
             is_file($_SESSION["backup_path"]),

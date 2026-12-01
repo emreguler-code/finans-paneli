@@ -1,3 +1,4 @@
+import { useTouchNavigation } from "./useTouchNavigation";
 import {
   Children,
   cloneElement,
@@ -157,14 +158,71 @@ export const HeaderRegion = ({ children }) => (
     <div className="topbar-inner">{children}</div>
   </header>
 );
-export function ShellContent({ children, motionKey, direction = "forward" }) {
+export function ShellContent({
+  children,
+  motionKey,
+  direction = "forward",
+  onBack,
+  onRefresh,
+}) {
   const ref = useRef(null);
   const prior = useRef(motionKey);
+  const refreshing = useTouchNavigation(ref, { onBack, onRefresh });
+  const tabCleanup = useRef(null);
+  const preserveTabs = (event) => {
+    const trigger = event.target.closest?.(".cari-tabs button,[role=tab]");
+    if (!trigger) return;
+    const owner = ref.current,
+      frame = owner.querySelector(".content-frame");
+    const anchor = trigger.closest(".cari-tabs,[role=tablist]");
+    if (!anchor) return;
+    tabCleanup.current?.();
+    const anchorIndex = [
+      ...owner.querySelectorAll(".cari-tabs,[role=tablist]"),
+    ].indexOf(anchor);
+    const top = anchor.getBoundingClientRect().top;
+    frame.style.minHeight = `${Math.max(frame.scrollHeight, owner.scrollTop + owner.clientHeight)}px`;
+    const restore = () => {
+      const currentAnchor = owner.querySelectorAll(".cari-tabs,[role=tablist]")[
+        anchorIndex
+      ];
+      if (currentAnchor)
+        owner.scrollTop += currentAnchor.getBoundingClientRect().top - top;
+    };
+    requestAnimationFrame(() => requestAnimationFrame(restore));
+    const observer = new ResizeObserver(restore);
+    observer.observe(frame);
+    let animation;
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+      requestAnimationFrame(() => {
+        const body = owner.querySelector(
+          ".ledger-table-wrap,.finance-table,.party-month-view",
+        );
+        animation = body?.animate?.([{ opacity: 0.6 }, { opacity: 1 }], {
+          duration: 180,
+          easing: "ease-out",
+        });
+      });
+    const timer = setTimeout(() => observer.disconnect(), 500);
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      animation?.cancel();
+      owner.removeEventListener("wheel", stop);
+      owner.removeEventListener("touchstart", stop);
+    };
+    owner.addEventListener("wheel", stop, { once: true, passive: true });
+    owner.addEventListener("touchstart", stop, { once: true, passive: true });
+    tabCleanup.current = stop;
+  };
+  useEffect(() => () => tabCleanup.current?.(), []);
   useLayoutEffect(() => {
     const changed = prior.current !== motionKey;
     prior.current = motionKey;
-    if (!changed || matchMedia("(prefers-reduced-motion:reduce)").matches)
-      return;
+    if (!changed) return;
+    ref.current.querySelector(".content-frame").style.minHeight = "";
+    tabCleanup.current?.();
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     const offset = direction === "back" ? -20 : 20;
     const animation = ref.current?.querySelector(".content-frame")?.animate?.(
       [
@@ -179,10 +237,17 @@ export function ShellContent({ children, motionKey, direction = "forward" }) {
     <main
       ref={ref}
       className="main-content"
+      onClickCapture={preserveTabs}
+      style={{ touchAction: "pan-y pinch-zoom" }}
       data-region="3"
       tabIndex={-1}
       id="main-content"
     >
+      {refreshing && (
+        <div className="gesture-refresh" role="status">
+          Yenileniyor…
+        </div>
+      )}
       <div className="content-frame">
         <div id="page-filter-host" />
         {children}

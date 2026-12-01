@@ -31,7 +31,12 @@ export function staffStatus(party, data) {
       e.event_date <= data.today,
   );
   const salary = events
-    .filter((e) => e.operation === "salary" && e.event_date.startsWith(month))
+    .filter(
+      (e) =>
+        (e.operation === "salary" ||
+          (e.operation === "staff_credit" && e.payment_purpose === "Maaş")) &&
+        e.event_date.startsWith(month),
+    )
     .reduce((s, e) => s + e.amount_cents, 0);
   const sum = (ids) =>
     p.staff_month === month
@@ -50,7 +55,11 @@ export function staffStatus(party, data) {
       sum(p.salary_payments) +
       events
         .filter(
-          (e) => e.operation === "salary" && e.event_date.startsWith(month),
+          (e) =>
+            (e.operation === "salary" ||
+              (e.operation === "staff_credit" &&
+                e.payment_purpose === "Maaş")) &&
+            e.event_date.startsWith(month),
         )
         .reduce((sum, e) => sum + (e.settled_cents || 0), 0),
     meal:

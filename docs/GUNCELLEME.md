@@ -1,6 +1,6 @@
 # Finans Paneli güncellemesi
 
-Yüklenecek sürüm ZIP dosya adında belirtilir. 1.14.0 sürümü şema 12'yi kullanır. Şema 11'e yalnız kartın banka adı alanı eklenir. Mevcut kayıtlar ve yönetici hesapları korunur. Şema 10 kurulumuna isteğe bağlı cari bilgi alanı eklenir; şema 9 kurulumunda ayrıca kart hesap bağlantısı tamamlanır; daha eski sürümler önce gerekli ara geçişleri tamamlar. Dosyaları yükledikten sonra yöneticiyle update.php üzerinden veritabanını güncelleyin.
+Yüklenecek sürüm ZIP dosya adında belirtilir. **1.33.0 şema 13 kullanır:** taksit planlarını saklayan nullable plan_json alanı eklenir. ZIP içeriğinin tamamını yükledikten sonra yöneticiyle update.php güncellemesini uygulayın; mevcut kayıtlar korunur. Şema 11/12 yedekleri kontrollü olarak içeri alınabilir. 1.14.0 sürümü şema 12'yi kullanır. Şema 11'e yalnız kartın banka adı alanı eklenir. Mevcut kayıtlar ve yönetici hesapları korunur. Şema 10 kurulumuna isteğe bağlı cari bilgi alanı eklenir; şema 9 kurulumunda ayrıca kart hesap bağlantısı tamamlanır; daha eski sürümler önce gerekli ara geçişleri tamamlar. Dosyaları yükledikten sonra yöneticiyle update.php üzerinden veritabanını güncelleyin.
 
 1. Veritabanı ve mevcut dosyaları yedekleyin.
 2. `-hosting.zip` içeriğini doğrudan mevcut web dizinine yükleyin (tam ZIP kullanıyorsanız `hosting/` içeriğini yükleyin). Mevcut `api/config.php` dosyasını koruyun. `api/v2/migrations/` klasörünü de yükleyin.

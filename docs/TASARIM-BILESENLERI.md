@@ -20,3 +20,5 @@ Bu belge kodda hangi parçanın nerede olduğunu gösterir; yeni tasarım kurall
 | Uyarı/son hareket ve boş durum        | ActivityPanels.jsx, context.css                       |
 
 Kodda ortak bileşeni değiştiren karar sözleşmeyle birlikte güncellenir. Yeni sayfa kendi bağımsız ölçü sistemini üretmez. Aynı primitive bütün görevlerin aynı alanlarını taşıması anlamına gelmez.
+
+1.33: shadcn/ui uyarlamaları `src/components/ui/controls.jsx`, Tailwind katmanları `primitives.css`/`index.css`; kaynak ve lisans `src/components/ui/README.md`. Bağımsız plan alanları `InstallmentPlanFields.jsx`, gerçek ödeme onayı `PlanPaymentButton.jsx`, sunucu modeli `api/v2/plans.php`. Dokunmatik hareketler `useTouchNavigation.jsx`, sekme konum koruması `AppShell.jsx` içindedir.

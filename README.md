@@ -1,6 +1,6 @@
-# Finans Paneli 1.32.1
+# Finans Paneli 1.33.0
 
-1.32.1: Gerçek Türkiye tarihi, varsayılan açık ortak işlem formları, tutarlı hareket sütunları ve hesap/kart/araç ekranlarına yayılım. [Kapsam](docs/SURUM-1.32.1.md) · [Doğrulama](docs/TEST-RAPORU-1.32.1.md).
+1.33.0: Kompakt shadcn/ui + Tailwind formlar, açık kalan yeni kayıt alanı, personel Borç Ekle/Alacak Ekle ve bağımsız cari/ödeme taksit planları. [Kapsam](docs/SURUM-1.33.0.md) · [Doğrulama](docs/TEST-RAPORU-1.33.0.md).
 
 1.28.0: Üstte ortak kompakt işlem ekleme/düzenleme formu, yeniden eskiye işlem sırası, kart içinde cari bilgisi düzenleme, gerçek hafta personel takvimi ve yalnız hamburger ile mobil gezinme. [Kapsam](docs/SURUM-1.28.0.md) · [Doğrulama](docs/TEST-RAPORU-1.28.0.md).
 
@@ -31,7 +31,7 @@ npm ci
 npm test
 ```
 
-API için boş yerel veritabanına database/schema.sql yükleyin. public/api/config.example.php dosyasını public/api/config.php olarak kopyalayıp yalnızca yerel test bilgileri, rastgele kurulum anahtarı ve yerel HTTP için require_https=false ayarlayın. Yerel API üzerinden ilk yönetici kurulumunu yapın, ardından update.php akışıyla güncel yerel şemaya (12) geçin. Ayrıntılı güncelleme akışı docs/GUNCELLEME.md dosyasındadır. Üretim config dosyasını kopyalamayın. npm run dev PHP API'yi 8088 portunda başlatır ve Vite geliştirme sunucusunu açar; MySQL ayrıca çalışmalıdır.
+API için boş yerel veritabanına database/schema.sql yükleyin. public/api/config.example.php dosyasını public/api/config.php olarak kopyalayıp yalnızca yerel test bilgileri, rastgele kurulum anahtarı ve yerel HTTP için require_https=false ayarlayın. Yerel API üzerinden ilk yönetici kurulumunu yapın, ardından update.php akışıyla güncel yerel şemaya (13) geçin. Ayrıntılı güncelleme akışı docs/GUNCELLEME.md dosyasındadır. Üretim config dosyasını kopyalamayın. npm run dev PHP API'yi 8088 portunda başlatır ve Vite geliştirme sunucusunu açar; MySQL ayrıca çalışmalıdır.
 
 ```sh
 npm run dev -- --host 127.0.0.1

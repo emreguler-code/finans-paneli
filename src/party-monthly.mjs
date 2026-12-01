@@ -78,7 +78,11 @@ export function partyMonthly(party, data, month) {
     const s = staffStatus(party, { ...data, today: cutoff });
     // No stored entitlement/payment mapping is silently reused for another month.
     const salary = current
-      .filter((e) => e.operation === "salary")
+      .filter(
+        (e) =>
+          e.operation === "salary" ||
+          (e.operation === "staff_credit" && e.payment_purpose === "Maaş"),
+      )
       .reduce((n, e) => n + e.amount_cents, 0);
     const meal = month === cutoff.slice(0, 7) ? s.meal : 0;
     const net = salary + meal,

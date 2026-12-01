@@ -126,7 +126,11 @@ fs.mkdirSync(out, { recursive: true });
         await p
           .getByRole("button", { name: "İşlemi kaydet", exact: true })
           .click();
-        await p.locator(".ledger-composer").waitFor({ state: "hidden" });
+        await p.waitForFunction(
+          () =>
+            document.querySelector(".ledger-composer input[name=amount]")
+              ?.value === "",
+        );
       }
       ok(
         "Customer offers inline creation without a detached dock",
@@ -294,7 +298,11 @@ fs.mkdirSync(out, { recursive: true });
       await p
         .getByRole("button", { name: "İşlemi kaydet", exact: true })
         .click();
-      await draft.waitFor({ state: "hidden" });
+      await p.waitForFunction(
+        () =>
+          document.querySelector(".ledger-composer input[name=amount]")
+            ?.value === "",
+      );
       const createAfter = await state();
       ok(
         "New inline row creates exactly one posted sale with no edit reason",
@@ -339,7 +347,11 @@ fs.mkdirSync(out, { recursive: true });
       await p
         .getByRole("button", { name: "İşlemi kaydet", exact: true })
         .click();
-      await p.locator(".ledger-composer").waitFor({ state: "hidden" });
+      await p.waitForFunction(
+        () =>
+          document.querySelector(".ledger-composer input[name=amount]")
+            ?.value === "",
+      );
       after = await state();
       const posted = after.events.find(
         (e) => e.description === "QA120 banka giriş " + engine,
@@ -412,7 +424,11 @@ fs.mkdirSync(out, { recursive: true });
       await p
         .getByRole("button", { name: "İşlemi kaydet", exact: true })
         .click();
-      await p.locator(".ledger-composer").waitFor({ state: "hidden" });
+      await p.waitForFunction(
+        () =>
+          document.querySelector(".ledger-composer input[name=amount]")
+            ?.value === "",
+      );
       after = await state();
       const cardPost = after.events.find(
         (e) => e.description === "QA120 kart harcaması " + engine,

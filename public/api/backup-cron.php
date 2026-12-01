@@ -36,7 +36,7 @@ try {
     if (
         (int) $db
             ->query("SELECT schema_version FROM app_meta WHERE id=1")
-            ->fetchColumn() !== 12
+            ->fetchColumn() !== 13
     ) {
         throw new DomainException("Önce şema güncellemesini tamamlayın.");
     }

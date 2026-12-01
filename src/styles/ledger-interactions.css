@@ -29,6 +29,7 @@
   font-variant-numeric: tabular-nums;
 }
 .ledger-expanded-bar .ledger-actions {
+  margin-left: auto;
   display: flex;
   flex: 0 0 auto;
   align-items: center;

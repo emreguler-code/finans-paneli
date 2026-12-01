@@ -1,3 +1,4 @@
+import { Checkbox } from "./components/ui/controls";
 import { SelectControl } from "./SelectControl";
 import { istanbulDay } from "./current-day.mjs";
 import { MoneyInput } from "./MoneyInput";
@@ -20,20 +21,20 @@ export function PartyProfileFields({ form, change, data }) {
           Düzenli geliş günlerini seçin. Gerçekleşme takibi yapılmaz.
         </p>
         {weekdays.map((name, i) => (
-          <label className="check-label" key={name}>
-            <input
-              type="checkbox"
+          <label className="check-label" key={name} title={name}>
+            <Checkbox
+              aria-label={name}
               checked={(p.visit_days || []).includes(i + 1)}
-              onChange={(e) =>
+              onCheckedChange={(checked) =>
                 set(
                   "visit_days",
-                  e.target.checked
+                  checked
                     ? [...(p.visit_days || []), i + 1]
                     : (p.visit_days || []).filter((d) => d !== i + 1),
                 )
               }
             />
-            {name}
+            {["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"][i]}
           </label>
         ))}
       </fieldset>

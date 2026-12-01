@@ -35,6 +35,7 @@ for name in filter(None, tracked):
         if name.startswith("database/migrations/"):
             files["hosting/api/v2/migrations/" + source.name] = source
 files["licenses/Inter-OFL.txt"] = ROOT / "src/assets/fonts/OFL.txt"
+files["licenses/SHADCN-LISANS.txt"] = ROOT / "docs/SHADCN-LISANS.txt"
 files["licenses/PDF-LISANSLARI.txt"] = ROOT / "docs/PDF-LISANSLARI.txt"
 def write_archive(path, entries):
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:

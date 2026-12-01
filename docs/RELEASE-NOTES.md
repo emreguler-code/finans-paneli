@@ -1,10 +1,12 @@
-Finans 1.32.1 — Başlangıç dosyası önbellek düzeltmesi.
+Finans 1.33.0 — Kompakt formlar ve bağımsız taksit planları.
 
-- Başlangıç JavaScript, CSS ve boot.js adreslerine sürüm sorgusu otomatik eklenir.
-- Boş yanıt veren sorgusuz adresi kullanmadan yeni sürümün kaynakları istenir.
-- Boş eski yanıt senaryosu Windows/Linux tarayıcı ve gerçek hosting paketi kabulüne eklendi.
-- 1.32 tasarımı, finansal işlemler ve şema 12 korunur.
+- shadcn/ui + Tailwind ortak kontrolleri; kompakt cari profilinde POS ve ziyaret günleri, tutarlı alan ve eylem hizaları.
+- Yeni kayıt yüklenme göstergesiyle kaydedilir; başarıda form temizlenerek açık kalır, hatada taslak korunur. Etki özetinde yalnız cari etki ve sonuç bakiye; önizleme bilgisi ayrı yüzeydedir.
+- Personelde Borç Ekle / Alacak Ekle. Avans borç altında; ödenmeyen maaş, prim ve şirket adına harcama için zorunlu kasa hareketi yok. Tahsilatta hesap zorunludur.
+- Cari taksitleri ve işletme ödeme planı birbirinden bağımsızdır. İleri tarihli cari tutarları günü geldiğinde bakiyeye katılır; cron gerekmez. Kasa/banka planı gerçek ödeme onayıyla işler, kart taksitleri ayrı ekstre dönemlerine dağılır.
+- Mobil para girişine sayısal klavye ipucu, klavye kapanış payı temizliği, korumalı dokunmatik geri/yenileme hareketleri. Sekmelerde hizayı koruyan kısa geçiş efekti.
+- Hesap listesi ve kart hareketleri sadeleştirildi; önceki başlangıç önbellek düzeltmesi korundu.
 
-Hostinge hazır paket finans-paneli-1.32.1-hosting.zip dosyasıdır. ZIP içeriğini mevcut finans klasörüne yükleyin; mevcut api/config.php ve veri/yedek dosyalarınızı koruyun. Sunucu/CDN yönetim ayarı değiştirilmez. Fiziksel telefon testi yapılmadı.
+Hostinge hazır paket finans-paneli-1.33.0-hosting.zip dosyasıdır. Mevcut api/config.php ve özel veri/yedek dosyalarını koruyarak ZIP içeriğinin tamamını yükleyin. Ardından yöneticiyle update.php üzerinden **şema 13** güncellemesini uygulayın. Demo yenileme seçeneğini kullanmayın. İlk açılışta /finans/?v=1.33.0 kullanılabilir.
 
-Yükleme sonrası ilk açılış: /finans/?v=1.32.1. Böylece eski index.html önbelleği de farklı URL ile ayrılabilir. index.html dahil ZIP içeriğinin tamamını yükleyin.
+Fiziksel iPad/telefon testi yapılmadı; gerçek cihaz klavyesi ve Safari hareket davranışı ayrıca kontrol edilmelidir. Hosting kurulumu kullanıcı tarafından yapılır.

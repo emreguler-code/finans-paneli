@@ -66,10 +66,16 @@ export function Popover({
     const previous = document.activeElement;
     ref.current?.querySelector("button")?.focus({ preventScroll: true });
     const pointer = (e) => {
-      if (!ref.current?.contains(e.target) && !anchor?.contains(e.target))
+      if (
+        !ref.current?.contains(e.target) &&
+        !anchor?.contains(e.target) &&
+        !e.target.closest?.("[data-floating-panel]")
+      )
         onClose();
     };
     const key = (e) => {
+      // Nested Radix menus/calendars own their keyboard and dismiss handling.
+      if (e.target.closest?.("[data-floating-panel]")) return;
       if (e.key === "Escape") {
         e.stopPropagation();
         onClose();

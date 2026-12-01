@@ -116,7 +116,7 @@ export function NavigationProvider({ children }) {
     current.current = target;
     setRoute(target);
     if (remount) setRevision((n) => n + 1);
-    if (!restoreList) scrollContent(0);
+    if (!restoreList && remount) scrollContent(0);
   }
   useEffect(() => {
     if (
@@ -189,6 +189,12 @@ export function NavigationProvider({ children }) {
         revision,
         direction,
         navigate,
+        back: () => {
+          if (position.current > 0) history.back();
+          else if (current.current.record)
+            navigate({ page: current.current.page }, { restoreList: true });
+          else navigate({ page: "Genel bakış" });
+        },
         setBlocker,
         guard: (action) =>
           blocker.current ? blocker.current(action) : action(),

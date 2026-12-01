@@ -626,7 +626,8 @@
   background: transparent;
 }
 .layout-shell .transaction-form .sheet-scroll {
-  min-height: 244px;
+  min-height: 0;
+  align-items: start;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
   gap: 20px;
@@ -678,7 +679,7 @@
 .transaction-conditions,
 .transaction-option-fields {
   position: relative;
-  min-height: 68px;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 12px;
@@ -715,6 +716,8 @@
   margin-bottom: 8px;
 }
 .transaction-preview {
+  align-self: stretch;
+  line-height: 1.4;
   display: flex;
   flex-direction: column;
   border-left: 1px solid var(--line);
@@ -723,7 +726,7 @@
   min-width: 0;
 }
 .transaction-preview h3 {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font-size: 14px;
 }
 .transaction-preview dl,
@@ -1119,12 +1122,20 @@
   padding-right: 52px;
 }
 .transaction-conditions > .transaction-more:not([open]) {
-  position: absolute;
-  right: 0;
-  bottom: 0;
+  position: static;
 }
 .transaction-conditions > .transaction-more[open] {
+  display: contents;
+}
+.transaction-conditions > .transaction-more > summary {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  margin: 0;
+}
+.transaction-conditions > .transaction-more > .transaction-option-fields {
   grid-column: 1 / -1;
+  min-height: 0;
 }
 .transaction-conditions .transaction-more[open] > summary svg {
   transform: rotate(180deg);
@@ -1140,9 +1151,32 @@
 }
 
 .layout-shell .transaction-form .sheet-scroll:has(.edit-reason) {
-  min-height: 312px;
+  min-height: 0;
 }
 
 .transaction-main > .transaction-conditions {
-  margin-top: auto;
+  margin-top: 0;
+}
+
+.preview-notice {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.installment-plan-fields {
+  min-width: 280px;
+  display: grid;
+  gap: 12px;
+}
+.installment-plan-fields fieldset {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.transaction-form:has(.installment-plan-fields) {
+  min-width: 0;
 }
