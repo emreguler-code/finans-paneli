@@ -1780,3 +1780,7 @@ Kontrollü deney: 1.32'de yalnız Cloudflare beacon engellendiğinde giriş yine
 ### 1 Aralık 2026 — 1.32.1 düzeltme yetkisi
 
 Kullanıcının “düzeltmeyi hazırla” talimatıyla başlangıç JS/CSS/boot URL'lerine sürüm sorgusu eklenmesi, eski sorgusuz adreste boş yanıt senaryosunun test edilmesi ve 1.32.1 GitHub Release/hosting ZIP yayını yetkilendirildi. Sorgulu URL'de dolu JavaScript görüldü; sunucu/CDN'nin iç nedeni kesinleştirilmiş sayılmaz.
+
+### 1 Aralık 2026 — 1.32.1 yayımlandı
+
+Kaynak e689a72ec8c8ac1feab118354419db2695c91a97, CI 46621838978 ve tüm yayın kapıları başarılı. Windows iki/Linux üç motor başlangıç ve form kabulü; ZIP içinde ayrıca üç motor başlangıç kontrolü geçti. Dört Release varlığı indirilip checksum/byte eşliği doğrulandı. Hosting kurulumu yapılmadı.

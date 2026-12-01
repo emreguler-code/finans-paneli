@@ -6,4 +6,4 @@ Gerçek üretim derlemesi /finans/ altında, sorgusuz JS/CSS adresleri bilerek 2
 
 Mobil giriş alanları, Giriş yap düğmesi ve yerel tipografi okunabilir; yatay taşma veya eksik stil görülmedi. Yerel yeni başlangıç kabulü geçti. Nihai Windows/Linux ve ZIP kabulü yayın kapısıdır; publication.json son durumu kaydeder. Fiziksel cihaz testi yapılmadı.
 
-final result: local startup passed; release CI pending
+final result: passed — Windows/Linux kabulü ve paket içinden üç motor başlangıç testi geçti; indirilen varlık eşliği doğrulandı.

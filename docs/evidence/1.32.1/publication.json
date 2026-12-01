@@ -1,0 +1,69 @@
+{
+  "version": "1.32.1",
+  "source": "e689a72ec8c8ac1feab118354419db2695c91a97",
+  "date": "2026-12-01",
+  "ci": "https://github.com/emreguler-code/finans-paneli/actions/runs/46621838978",
+  "ci_conclusion": "success",
+  "jobs": [
+    {
+      "name": "Windows Firefox and Chromium layout",
+      "conclusion": "success"
+    },
+    {
+      "name": "package",
+      "conclusion": "success"
+    }
+  ],
+  "release": "https://github.com/emreguler-code/finans-paneli/releases/tag/v1.32.1",
+  "assets": {
+    "finans-paneli-1.32.1-hosting.zip": {
+      "sha256": "f7aebf1c2b7a1b4ea8252a7a64af642c8c4a25008ddf1a8fd968b2fabee775b9",
+      "bytes": 1545985,
+      "matches_local": true
+    },
+    "finans-paneli-1.32.1-hosting.zip.sha256": {
+      "sha256": "b34cf74e3db67cb393e617428600310aac47cdaf5e5344280f3c22912e3c9995",
+      "bytes": 99,
+      "matches_local": true
+    },
+    "finans-paneli-1.32.1.zip": {
+      "sha256": "6c3425bd29043665f98b5ceb8d927de6220e40e9f49556bf49a455b714f3c17b",
+      "bytes": 1559460,
+      "matches_local": true
+    },
+    "finans-paneli-1.32.1.zip.sha256": {
+      "sha256": "2e7059fd4aeb9273e8e74dbe015a08f6d113738866cf030ffc68448d01190529",
+      "bytes": 91,
+      "matches_local": true
+    }
+  },
+  "repository_hosting_matches": true,
+  "browser_checks": {
+    "windows": {
+      "firefox": 90,
+      "chromium": 90
+    },
+    "linux": {
+      "chromium": 90,
+      "webkit": 90,
+      "firefox": 90
+    }
+  },
+  "startup_cache_checks": {
+    "windows": {
+      "firefox": "passed",
+      "chromium": "passed"
+    },
+    "linux": {
+      "chromium": "passed",
+      "webkit": "passed",
+      "firefox": "passed"
+    }
+  },
+  "packaged_startup_engines": [
+    "chromium",
+    "webkit",
+    "firefox"
+  ],
+  "physical_device_tested": false
+}

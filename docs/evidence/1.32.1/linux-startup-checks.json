@@ -1,0 +1,73 @@
+[
+  {
+    "engine": "chromium",
+    "version": "1.32.1",
+    "emptyUnversionedReproduced": true,
+    "versionedLogin": true,
+    "stylesheetLoaded": true,
+    "apiRequests": 1,
+    "errors": [],
+    "requests": [
+      "/finans/?legacy=1",
+      "/finans/assets/index-DvXHPtlM.js",
+      "/finans/assets/index-DjACJ3L0.css",
+      "/finans/assets/boot.js?v=1.32.1",
+      "/favicon.ico",
+      "/finans/",
+      "/finans/assets/index-DvXHPtlM.js?v=1.32.1",
+      "/finans/assets/index-DjACJ3L0.css?v=1.32.1",
+      "/finans/assets/boot.js?v=1.32.1",
+      "/finans/api/index.php?action=session&",
+      "/finans/assets/Inter-600-ipl4pJhC.ttf",
+      "/finans/assets/Inter-400-BOoJxjxf.ttf",
+      "/finans/assets/Inter-500-BEYgZTde.ttf"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "version": "1.32.1",
+    "emptyUnversionedReproduced": true,
+    "versionedLogin": true,
+    "stylesheetLoaded": true,
+    "apiRequests": 1,
+    "errors": [],
+    "requests": [
+      "/finans/?legacy=1",
+      "/finans/assets/index-DvXHPtlM.js",
+      "/finans/assets/index-DjACJ3L0.css",
+      "/finans/assets/boot.js?v=1.32.1",
+      "/finans/",
+      "/finans/assets/index-DvXHPtlM.js?v=1.32.1",
+      "/finans/assets/index-DjACJ3L0.css?v=1.32.1",
+      "/finans/assets/boot.js?v=1.32.1",
+      "/finans/assets/Inter-400-BOoJxjxf.ttf",
+      "/finans/assets/Inter-600-ipl4pJhC.ttf",
+      "/finans/api/index.php?action=session&",
+      "/finans/assets/Inter-500-BEYgZTde.ttf"
+    ]
+  },
+  {
+    "engine": "firefox",
+    "version": "1.32.1",
+    "emptyUnversionedReproduced": true,
+    "versionedLogin": true,
+    "stylesheetLoaded": true,
+    "apiRequests": 1,
+    "errors": [],
+    "requests": [
+      "/finans/?legacy=1",
+      "/finans/assets/index-DvXHPtlM.js",
+      "/finans/assets/index-DjACJ3L0.css",
+      "/finans/assets/boot.js?v=1.32.1",
+      "/favicon.ico",
+      "/finans/",
+      "/finans/assets/boot.js?v=1.32.1",
+      "/finans/assets/index-DvXHPtlM.js?v=1.32.1",
+      "/finans/assets/index-DjACJ3L0.css?v=1.32.1",
+      "/finans/assets/Inter-600-ipl4pJhC.ttf",
+      "/finans/assets/Inter-400-BOoJxjxf.ttf",
+      "/finans/api/index.php?action=session&",
+      "/finans/assets/Inter-500-BEYgZTde.ttf"
+    ]
+  }
+]
