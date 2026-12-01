@@ -1762,3 +1762,21 @@ PDF görsel kabulünde ortak sütunların tarihi daralttığı görüldü. Sekiz
 ### 1 Aralık 2026 — 1.32.0 yayın tamamlandı
 
 Kapsam kodlandı; Windows/Linux CI 46615102173 başarılı. Release v1.32.0 kaynak c239c50d40f9b23eee21a522b3cfbe5b325e6415 üzerinden yayımlandı. Hosting ZIP depoda ve Release içinde; dört varlık tekrar indirilerek checksum/byte eşliği doğrulandı. Hosting bağlantısı veya kurulum yapılmadı. Fiziksel cihaz kabulü yapılmadı.
+
+### 1 Aralık 2026 — 1.32.0 başlangıç hatası bildirimi
+
+Kullanıcı güncelleme ardından “Uygulama yüklenemedi” yedek başlangıç ekranını paylaştı. Nedeni henüz doğrulanmadı; paket başlangıç bağımlılıkları ve yerel yükleme akışı incelenecek. Canlı hosting incelemesi yapılmaz. Yeni kodlama/yayın talimatı verilmedi.
+
+İlk yerel teşhis: görseldeki metin React öncesi boot.js yedek ekranına aittir; API hata ekranından farklıdır. Commit edilmiş 1.32.0 ZIP checksum ve index.html içindeki JS/CSS/boot referansları doğrulandı, eksik referans yok. Canlıda eksik dosya/önbellek/MIME/tarayıcı hatası ayrımı için tarayıcı konsolunun ilk hatası gereklidir; neden doğrulanmadan sunucu/PHP hatası denmez.
+
+### 1 Aralık 2026 — 1.31/1.32 karşılaştırmalı hata incelemesi
+
+Kullanıcı aynı sunucuda 1.31 dosyalarıyla açıldığını, 1.32 ile başlangıç hatasının tekrarlandığını doğruladı. Önceki Cloudflare neden yorumu kesin teşhis değildir. İki gerçek ZIP yerelde karşılaştırılıp başlangıç davranışı test edilecek; henüz uygulama/yayın değişikliği talimatı yok.
+
+Karşılaştırmalı yerel sonuçlar: yayımlanmış 1.31 ve 1.32 hosting ZIP'leri doğrudan açıldı, her ikisi sentetik oturumsuz API ile /finans/ altından giriş ekranına ulaştı. 1.32 ZIP kaynaklarıyla güncel 90 Chromium kabul kontrolü yeniden geçti. HTML başlangıç yapısı ve boot.js iki sürümde aynı; ana JS 1.31'de 1.076.910, 1.32'de 1.085.351 bayt. Boyut artışı tek başına arıza kanıtı değil.
+
+Kontrollü deney: 1.32'de yalnız Cloudflare beacon engellendiğinde giriş yine açıldı (API isteği var). Ana modül 200 ve boş gövdeyle sunulduğunda kullanıcının yedek hata ekranı aynen oluştu, API isteği yapılmadı. Bu, teslim edilen boş JS'nin etkisini doğrular; boş yanıtın hangi sunucu/CDN kuralından kaynaklandığını doğrulamaz. Önceki kesin CDN önbelleği yorumu geri alınır. Canlı hosting bağlantısı veya uygulama değişikliği yapılmadı. Yerel ayrıntılar .qa/startup-compare.json ve .qa/zip132-validation/checks.json (sentetik).
+
+### 1 Aralık 2026 — 1.32.1 düzeltme yetkisi
+
+Kullanıcının “düzeltmeyi hazırla” talimatıyla başlangıç JS/CSS/boot URL'lerine sürüm sorgusu eklenmesi, eski sorgusuz adreste boş yanıt senaryosunun test edilmesi ve 1.32.1 GitHub Release/hosting ZIP yayını yetkilendirildi. Sorgulu URL'de dolu JavaScript görüldü; sunucu/CDN'nin iç nedeni kesinleştirilmiş sayılmaz.

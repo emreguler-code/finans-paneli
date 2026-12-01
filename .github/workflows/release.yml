@@ -69,7 +69,9 @@ jobs:
       - name: Prepare WebKit for mobile checks
         run: npx playwright install --with-deps webkit firefox
       - name: Check compact party UI against synthetic API
-        run: npm run test:party-ui
+        run: |
+          npm run test:party-ui
+          npm run test:startup
       - name: Test desktop and mobile workflows
         id: browser
         run: npm run test:browser
@@ -197,7 +199,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx playwright install firefox chromium
-      - run: npm run test:party-ui
+      - run: |
+          npm run test:party-ui
+          npm run test:startup
         env:
           QA_BROWSER_ENGINES: firefox,chromium
       - name: Save Windows layout evidence

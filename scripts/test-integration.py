@@ -56,7 +56,10 @@ def main():
    import re
    html=(upgrade/'index.html').read_text()
    for asset in re.findall(r'(?:src|href)=["\']([^"\']+)["\']',html):
-    assert (upgrade/asset.removeprefix('./')).is_file(), 'Missing startup asset after upgrade: '+asset
+    from urllib.parse import urlsplit,parse_qs
+    parsed=urlsplit(asset)
+    assert (upgrade/parsed.path.removeprefix('./')).is_file(), 'Missing startup asset after upgrade: '+asset
+    if parsed.path.endswith(('.js','.css')):assert parse_qs(parsed.query).get('v')==[version], 'Missing release cache key: '+asset
    assert (upgrade/'assets/boot.js').is_file(), 'Missing classic startup recovery'
    print('PASS 1.25.0 to current ZIP overlay retains config/old assets and resolves every startup reference')
 
@@ -88,6 +91,7 @@ def main():
      response=urllib.request.urlopen(f'http://127.0.0.1:{api_port}'+path)
      assert response.status==200 and response.read(), path
     print('PASS packaged frontend, updater and local font stylesheet')
+    run(['node',str(ROOT/'tests/startup-cache-browser.cjs')],env={**env,'QA_STARTUP_ROOT':str(web),'QA_STARTUP_OUTPUT':str(runtime/'startup-cache')})
     env.update(QA_BASE_URL=f'http://127.0.0.1:{api_port}',QA_USERNAME=env['API_TEST_USERNAME'],QA_PASSWORD=admin,QA_OUTPUT_DIR=str(runtime/'package-demo'))
     run(['python3',str(ROOT/'tests/demo-audit.py')],env=env)
     run(['node',str(ROOT/'tests/demo-updater.cjs')],env=env)

@@ -1,6 +1,6 @@
-# Finans Paneli 1.32.0
+# Finans Paneli 1.32.1
 
-1.32.0: Gerçek Türkiye tarihi, varsayılan açık ortak işlem formları, tutarlı hareket sütunları ve hesap/kart/araç ekranlarına yayılım. [Kapsam](docs/SURUM-1.32.0.md) · [Doğrulama](docs/TEST-RAPORU-1.32.0.md).
+1.32.1: Gerçek Türkiye tarihi, varsayılan açık ortak işlem formları, tutarlı hareket sütunları ve hesap/kart/araç ekranlarına yayılım. [Kapsam](docs/SURUM-1.32.1.md) · [Doğrulama](docs/TEST-RAPORU-1.32.1.md).
 
 1.28.0: Üstte ortak kompakt işlem ekleme/düzenleme formu, yeniden eskiye işlem sırası, kart içinde cari bilgisi düzenleme, gerçek hafta personel takvimi ve yalnız hamburger ile mobil gezinme. [Kapsam](docs/SURUM-1.28.0.md) · [Doğrulama](docs/TEST-RAPORU-1.28.0.md).
 

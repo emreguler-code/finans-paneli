@@ -47,9 +47,20 @@ copyFileSync(
   path.join(assets, "design-tokens.css"),
 );
 
+// Give all startup requests a release-specific cache key, including the classic fallback.
+const version = JSON.parse(
+  readFileSync(path.join(root, "package.json"), "utf8"),
+).version;
+if (!/^\d+\.\d+\.\d+$/.test(version))
+  throw new Error("Invalid release version");
 // The classic recovery script must run even when the module bundle is missing.
 copyFileSync(path.join(root, "src", "boot.js"), path.join(assets, "boot.js"));
 writeFileSync(
   index,
-  readFileSync(index, "utf8").replace("./src/boot.js", "./assets/boot.js"),
+  readFileSync(index, "utf8")
+    .replace("./src/boot.js", "./assets/boot.js")
+    .replace(
+      /\b(src|href)="(\.\/assets\/[^"?#]+\.(?:js|css))"/g,
+      (_, attribute, url) => `${attribute}="${url}?v=${version}"`,
+    ),
 );

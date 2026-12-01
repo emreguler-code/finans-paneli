@@ -1,6 +1,6 @@
 {
   "name": "finans-v1",
-  "version": "1.32.0",
+  "version": "1.32.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -25,7 +25,8 @@
     "test:layout": "node tests/layout121-browser.cjs",
     "format:check": "node scripts/format.mjs --check",
     "format": "node scripts/format.mjs --write",
-    "audit:security": "node scripts/audit.mjs"
+    "audit:security": "node scripts/audit.mjs",
+    "test:startup": "node tests/startup-cache-browser.cjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "1.1.1",
