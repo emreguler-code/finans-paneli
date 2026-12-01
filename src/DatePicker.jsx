@@ -27,14 +27,16 @@ export function Popover({
   className = "",
 }) {
   const ref = useRef(null),
+    close = useRef(onClose),
     [position, setPosition] = useState({
       left: 8,
       top: 8,
       visibility: "hidden",
     });
+  close.current = onClose;
   useLayoutEffect(() => {
     const update = () => {
-      if (!ref.current || !anchor?.isConnected) return onClose();
+      if (!ref.current || !anchor?.isConnected) return close.current();
       const r = anchor.getBoundingClientRect(),
         p = ref.current.getBoundingClientRect(),
         v = window.visualViewport,
@@ -71,14 +73,14 @@ export function Popover({
         !anchor?.contains(e.target) &&
         !e.target.closest?.("[data-floating-panel]")
       )
-        onClose();
+        close.current();
     };
     const key = (e) => {
       // Nested Radix menus/calendars own their keyboard and dismiss handling.
       if (e.target.closest?.("[data-floating-panel]")) return;
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        close.current();
         anchor?.focus();
       }
       if (e.key === "Tab") {
@@ -105,7 +107,7 @@ export function Popover({
       document.removeEventListener("keydown", key, true);
       if (previous?.isConnected) previous.focus({ preventScroll: true });
     };
-  }, [anchor, onClose]);
+  }, [anchor]);
   return createPortal(
     <div
       ref={ref}

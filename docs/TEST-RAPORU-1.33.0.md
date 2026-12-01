@@ -8,6 +8,8 @@ Görsel kabul tests/forms133-browser.cjs içindedir; önceki forms132 testi tari
 
 Fiziksel iPad/telefon testi yapılmadı. Otomasyon, iOS'un gerçekten hangi klavyeyi göstereceğinin veya Safari'nin cihaz üzerindeki native hareketlerinin kanıtı değildir. Hosting kurulumu yapılmadı.
 
-Yerel npm test: lint, tüm desteklenen dosyalarda biçim kontrolü, üretim derlemesi, 99 birim ve 4 worker kontrolü başarılı; güvenlik denetimi temiz. Chromium ortak form kabulü 115 kontrol geçti; dokunmatik CDP denemesi geri/tek yenileme/taslak korumasını doğruladı. Kartın üç sekmesinde görünür çubuk konumu korundu. Geniş tarayıcı ve kapsamlı demo mutabakatı geçti. Fiziksel cihaz testi yapılmadı. Yerelde Firefox çalıştırıcısı profil dizinini açamadı, WebKit sistem kitaplıkları eksikti; bu motorların kabulü ayrı GitHub Linux/Windows ortamlarında zorunlu yayın kapısıdır.
+Yerel npm test: lint, tüm desteklenen dosyalarda biçim kontrolü, üretim derlemesi, 99 birim ve 4 worker kontrolü başarılı; güvenlik denetimi temiz. Chromium ortak form kabulü 117 kontrol geçti; dokunmatik CDP denemesi geri/tek yenileme/taslak korumasını doğruladı. Kartın üç sekmesinde görünür çubuk konumu korundu. Geniş tarayıcı ve kapsamlı demo mutabakatı geçti. Fiziksel cihaz testi yapılmadı. Yerelde Firefox çalıştırıcısı profil dizinini açamadı, WebKit sistem kitaplıkları eksikti; bu motorların kabulü ayrı GitHub Linux/Windows ortamlarında zorunlu yayın kapısıdır.
 
 Gerçek hosting ZIP kurulumu, 34 migrasyon ve 234 API kabulüyle geçti; önceki 1.25 paketinin üstüne güncelleme, config ve yönetici koruması, sürümlü başlangıç kaynakları ve demo yenileme mükerrerlik kontrolleri başarılı. Paket gerçek veri/yedek içermez.
+
+Ödeme onayı gerekçesi karakter karakter yazılarak odak ve metin korunması kontrol edildi; açılır pencere kapanış callback değişimi odağı yeniden başlatmaz.

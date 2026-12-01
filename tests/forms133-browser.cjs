@@ -78,7 +78,7 @@ const scheduled = {
 const data = {
   today: "2026-10-16",
   demo: true,
-  schemaVersion: 12,
+  schemaVersion: 13,
   user,
   users: [
     user,
@@ -175,6 +175,23 @@ data.vehicle_records = [
     version: 1,
   },
 ];
+data.events.push({
+  ...events[1],
+  id: 9001,
+  party_id: null,
+  party_name: "",
+  account_id: 1,
+  account_name: "Merkez Kasa",
+  scheduled: true,
+  event_date: "2027-01-01",
+  due_date: "2027-01-01",
+  amount_cents: 10000,
+  party_effect: 0,
+  cash_effect: 0,
+  description: "QA planlı işletme ödemesi",
+  plan: { role: "cash", parent_id: 1, index: 1, count: 1 },
+  managed_parent_id: 1,
+});
 const results = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
@@ -780,6 +797,27 @@ const server = http.createServer((req, res) => {
         }
         await shot(route.replace("/", "-"));
       }
+      await p.goto(base + "/#/hesaplar/1");
+      await form.waitFor();
+      await p
+        .getByRole("button", { name: "Gelecek dönem hareketleri", exact: true })
+        .click();
+      await p.locator('[data-ledger-id="9001"]').click();
+      await p.getByRole("button", { name: "Ödendi", exact: true }).click();
+      const paymentReason = p.getByRole("textbox", {
+        name: "Gerekçe *",
+        exact: true,
+      });
+      await paymentReason.pressSequentially("Gerçek ödeme", { delay: 20 });
+      ok(
+        "Payment reason keeps focus while typing",
+        await paymentReason.evaluate((n) => document.activeElement === n),
+      );
+      ok(
+        "Payment reason retains every typed character",
+        (await paymentReason.inputValue()) === "Gerçek ödeme",
+      );
+      await paymentReason.press("Escape");
       await p.goto(base + "/#/raporlar");
       await p.getByText("Hesap ve etiket dağılımları", { exact: true }).click();
       await p.locator(".report-distributions").waitFor({ state: "visible" });

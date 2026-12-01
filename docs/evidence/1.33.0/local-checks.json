@@ -106,6 +106,8 @@
       "Card tab preserves visible anchor: Gelecek Dönem",
       "Card tab preserves visible anchor: Ekstre",
       "Card tab preserves visible anchor: Dönem içi işlemler",
+      "Payment reason keeps focus while typing",
+      "Payment reason retains every typed character",
       "Touch navigation preserves native summary activation",
       "Vehicle inventory renders without selected vehicle",
       "Vehicle opens on Maintenance",
