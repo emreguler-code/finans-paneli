@@ -82,10 +82,8 @@ function cents(array $b, string $key = "amount", bool $signed = false): int
 }
 function today(PDO $db): string
 {
-    return $db
-        ->query("SELECT demo_date FROM app_meta WHERE id=1")
-        ->fetchColumn() ?:
-        date("Y-m-d");
+    // Demo membership is independent of the real application clock.
+    return date("Y-m-d");
 }
 function validDate(string $s, bool $future = false): string
 {

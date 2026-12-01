@@ -171,3 +171,20 @@ test("Quoted literal colons remain free text rather than a command", () => {
     errors: [],
   });
 });
+
+test("Same-time latest movement uses newest id and account balance sorting accepts reconciled values", () => {
+  const events = [
+    { id: 1, event_date: "2026-11-30", event_time: "12:00:00" },
+    { id: 2, event_date: "2026-11-30", event_time: "12:00:00" },
+  ];
+  assert.deepEqual(
+    sortLedgerEvents(events, "date-desc").map((e) => e.id),
+    [2, 1],
+  );
+  assert.deepEqual(
+    sortLedgerEvents(events, "balance-desc", {
+      balance: (e) => (e.id === 1 ? 900 : 100),
+    }).map((e) => e.id),
+    [1, 2],
+  );
+});

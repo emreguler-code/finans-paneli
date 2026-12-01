@@ -8,6 +8,7 @@ import {
 } from "./vehicle-display.mjs";
 import { useState } from "react";
 import { api, requestId } from "./api";
+import { ChevronDown } from "lucide-react";
 import { can, fmt } from "./ui";
 import { DatePicker, dateLabel } from "./DatePicker";
 import { MoneyInput } from "./MoneyInput";
@@ -40,7 +41,8 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
     year: "0",
     km: "0",
     notes: "",
-    type: "insurance",
+    type: entity === "vehicle_record" ? "maintenance" : "insurance",
+    reason: "",
     vehicle_id:
       initial.vehicle_id || data.vehicles?.find((v) => v.active)?.id || "",
     company: "",
@@ -242,6 +244,289 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
             ? "Kampanyayı düzenle"
             : "Kampanya ekle"
           : "Kampanya işlemi";
+  if (entity === "vehicle_record" && !readOnly)
+    return (
+      <EntrySurface
+        variant="inline"
+        title={editing ? "Araç işlemini düzenle" : "Yeni araç işlemi"}
+        onClose={onClose}
+        busy={busy}
+        autoFocus={false}
+      >
+        <EntryForm
+          onSubmit={save}
+          className="transaction-form vehicle-transaction-form"
+        >
+          <div className="sheet-scroll">
+            <div className="transaction-main">
+              <div className="transaction-heading">
+                <h2>{editing ? "İşlemi düzenle" : "Yeni işlem"}</h2>
+                <div
+                  className="operation-choices"
+                  role="group"
+                  aria-label="Kayıt türü"
+                >
+                  {Object.entries(vehicleTypes).map(([value, label]) => (
+                    <button
+                      type="button"
+                      key={value}
+                      aria-pressed={form.type === value}
+                      onClick={() => change("type", value)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className="transaction-meta">
+                  <DatePicker
+                    iconOnly
+                    value={form.date}
+                    today={data.today}
+                    label="İşlem tarihi"
+                    required
+                    onChange={(v) => change("date", v)}
+                  />
+                </div>
+              </div>
+              <div className="transaction-values">
+                {field("title", "İşlem / dönem adı *", "text", true)}
+                {field(
+                  "company",
+                  form.type === "maintenance" ? "Servis" : "Şirket / kurum",
+                )}
+                {amountField("amount", "Toplam tutar (TL)")}
+              </div>
+              <div className="transaction-conditions">
+                {context.initial?.vehicle_id ? (
+                  <div className="cari-field">
+                    <span>Araç</span>
+                    <span className="static-control">
+                      {
+                        data.vehicles.find(
+                          (v) => v.id === Number(form.vehicle_id),
+                        )?.plate
+                      }
+                    </span>
+                  </div>
+                ) : (
+                  select(
+                    "vehicle_id",
+                    "Araç",
+                    data.vehicles
+                      .filter((v) => v.active || v.id === item.vehicle_id)
+                      .map((v) => [v.id, v.plate + " · " + v.name]),
+                  )
+                )}
+                {form.type === "maintenance"
+                  ? field("km", "İşlem kilometresi", "number")
+                  : date("end_date", "Geçerlilik sonu")}
+                <label className="check-label">
+                  <input
+                    type="checkbox"
+                    checked={form.estimated}
+                    onChange={(e) => change("estimated", e.target.checked)}
+                  />
+                  Tahmini tutar
+                </label>
+                <details className="transaction-more">
+                  <summary aria-label="Diğer bilgiler" title="Diğer bilgiler">
+                    <ChevronDown size={18} />
+                  </summary>
+                  <div className="transaction-option-fields">
+                    {["insurance", "casco"].includes(form.type) &&
+                      field("policy_no", "Poliçe numarası")}
+                    {date("due_date", "Ödeme son tarihi")}
+                    {form.type === "maintenance" && (
+                      <>
+                        {select(
+                          "maintenance_kind",
+                          "Bakım kalemi",
+                          Object.entries(maintenanceKinds),
+                        )}
+                        {date("next_date", "Sonraki bakım tarihi")}
+                        {field(
+                          "next_km",
+                          "Sonraki bakım kilometresi",
+                          "number",
+                        )}
+                      </>
+                    )}
+                    {field(
+                      "reminder_days",
+                      "Kaç gün önce hatırlatılsın?",
+                      "number",
+                    )}
+                    {field("notes", "Notlar")}
+                    {editing && can(data.user, "admin") && (
+                      <label className="check-label">
+                        <input
+                          type="checkbox"
+                          checked={form.active}
+                          onChange={(e) => change("active", e.target.checked)}
+                        />
+                        Takipte
+                      </label>
+                    )}
+                    <details className="cari-fold">
+                      <summary>Prim / ödeme planı</summary>
+                      <p className="muted">
+                        Taksitlerin toplamı kayıt tutarına eşit olmalı. Gerçek
+                        ödemeler vadesi en eski taksitten düşülür.
+                      </p>
+                      {form.installments.map((row, index) => (
+                        <div className="schedule-row" key={index}>
+                          <DatePicker
+                            label={"Taksit " + (index + 1) + " tarihi"}
+                            value={row.date}
+                            today={data.today}
+                            onChange={(date) =>
+                              change(
+                                "installments",
+                                form.installments.map((r, i) =>
+                                  i === index ? { ...r, date } : r,
+                                ),
+                              )
+                            }
+                          />
+                          <MoneyInput
+                            value={row.amount}
+                            onValueChange={(amount) =>
+                              change(
+                                "installments",
+                                form.installments.map((r, i) =>
+                                  i === index ? { ...r, amount } : r,
+                                ),
+                              )
+                            }
+                          />
+                          <button
+                            type="button"
+                            className="text-button"
+                            onClick={() =>
+                              change(
+                                "installments",
+                                form.installments.filter((_, i) => i !== index),
+                              )
+                            }
+                          >
+                            Kaldır
+                          </button>
+                        </div>
+                      ))}
+                      <button
+                        type="button"
+                        className="secondary-button"
+                        onClick={() =>
+                          change("installments", [
+                            ...form.installments,
+                            { date: form.due_date || data.today, amount: "0" },
+                          ])
+                        }
+                      >
+                        Taksit ekle
+                      </button>
+                    </details>
+                    <details className="cari-fold">
+                      <summary>
+                        Gerçek ödemeleri bağla ({form.payment_events.length})
+                      </summary>
+                      <p className="muted">
+                        Mevcut giderler bağlanır; yeni banka veya kart işlemi
+                        oluşturulmaz.
+                      </p>
+                      <label className="cari-field">
+                        Ödeme ara
+                        <input
+                          value={paymentSearch}
+                          onChange={(e) => setPaymentSearch(e.target.value)}
+                        />
+                      </label>
+                      <div className="tracking-payment-list">
+                        {data.events
+                          .filter(
+                            (e) =>
+                              (paymentAmount(e) > 0 ||
+                                form.payment_events.includes(e.id)) &&
+                              `${e.description} ${e.account_name || ""} ${e.card_name || ""}`
+                                .toLocaleLowerCase("tr")
+                                .includes(
+                                  paymentSearch.toLocaleLowerCase("tr"),
+                                ),
+                          )
+                          .map((e) => (
+                            <label className="check-label" key={e.id}>
+                              <input
+                                type="checkbox"
+                                checked={form.payment_events.includes(e.id)}
+                                onChange={(event) =>
+                                  change(
+                                    "payment_events",
+                                    event.target.checked
+                                      ? [...form.payment_events, e.id]
+                                      : form.payment_events.filter(
+                                          (id) => id !== e.id,
+                                        ),
+                                  )
+                                }
+                              />
+                              <span>
+                                {dateLabel(e.event_date)} ·{" "}
+                                {e.description || e.kind}
+                                <small>
+                                  {e.account_name || e.card_name} ·{" "}
+                                  {fmt(paymentAmount(e))} TL
+                                  {e.cancelled ? " · İptal" : ""}
+                                </small>
+                              </span>
+                            </label>
+                          ))}
+                      </div>
+                    </details>
+                  </div>
+                </details>
+              </div>
+              {editing && (
+                <label className="cari-field edit-reason">
+                  Değişiklik gerekçesi *
+                  <input
+                    name="reason"
+                    required
+                    value={form.reason}
+                    onChange={(e) => change("reason", e.target.value)}
+                  />
+                </label>
+              )}
+              {error && (
+                <p className="cari-error" role="alert">
+                  {error}
+                </p>
+              )}
+            </div>
+            <aside className="transaction-preview">
+              <h3>İşlemin etkisi</h3>
+              <p>
+                {form.estimated
+                  ? "Tahmini kayıt; kesin borç veya ödeme oluşturmaz."
+                  : "Araç kaydı güncellenir. Yalnız bağlanan mevcut ödemeler hesaba katılır; ikinci ödeme oluşturulmaz."}
+              </p>
+              <small>{form.payment_events.length} bağlı ödeme</small>
+              <div className="sheet-footer">
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={onClose}
+                >
+                  Vazgeç
+                </button>
+                <button className="primary-button" disabled={busy}>
+                  {busy ? "Kaydediliyor…" : editing ? "Güncelle" : "Kaydet"}
+                </button>
+              </div>
+            </aside>
+          </div>
+        </EntryForm>
+      </EntrySurface>
+    );
   return (
     <EntrySurface
       variant={

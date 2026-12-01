@@ -643,6 +643,8 @@ export function FinancePages({
     <Ledger
       key={party ? "party-" + party.id : "global"}
       onSort={setSort}
+      autoCreate={settle || Boolean(party)}
+      settlement={settle}
       title={party ? "Cari hareketleri" : undefined}
       scope={
         <>
@@ -703,6 +705,19 @@ export function FinancePages({
           ? (latest.get(b.id) || 0) - (latest.get(a.id) || 0)
           : (sort === "name-desc" ? -1 : 1) *
             a.name.localeCompare(b.name, "tr"),
+  );
+  const cashRows = settle
+    ? events.filter(
+        (e) => !e.cancelled && !e.scheduled && e.operation !== "transfer",
+      )
+    : [];
+  const cashIn = cashRows.reduce(
+    (sum, e) => sum + Math.max(0, Number(e.cash_effect) || 0),
+    0,
+  );
+  const cashOut = cashRows.reduce(
+    (sum, e) => sum + Math.max(0, -Number(e.cash_effect) || 0),
+    0,
   );
   const listSummary = (
     <>
@@ -957,6 +972,28 @@ export function FinancePages({
         <p className="cari-error" role="alert">
           {error}
         </p>
+      )}
+      {settle && (
+        <SummaryBar
+          label="Seçili dönemin banka ve kasa hareketleri"
+          items={[
+            {
+              label: "Banka / kasa girişi",
+              value: fmt(cashIn) + " TL",
+              tone: "positive",
+            },
+            {
+              label: "Banka / kasa çıkışı",
+              value: fmt(cashOut) + " TL",
+              tone: "danger-text",
+            },
+            {
+              label: "Net nakit hareketi",
+              value: fmt(cashIn - cashOut) + " TL",
+              tone: tone(cashIn - cashOut),
+            },
+          ]}
+        />
       )}
       {listSummary}
 

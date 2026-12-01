@@ -1,3 +1,5 @@
+import { TrackingDialog } from "./TrackingDialog";
+import { useLedgerEditing } from "./LedgerEditing";
 import { SelectControl } from "./SelectControl";
 import { RecordHost } from "./InlineRecords";
 import { matchesChoice, selectedValues } from "./search-query.mjs";
@@ -75,12 +77,21 @@ export function VehiclePayment({ record, data }) {
     </span>
   );
 }
-export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
+export function VehiclesPage({
+  data,
+  open,
+  initialRecord,
+  onNotifications,
+  onState,
+  notify,
+}) {
   const nav = useNavigation();
+  const editor = useLedgerEditing();
+  const [newOpen, setNewOpen] = useState(true);
   initialRecord = Number(nav.route.entry) || initialRecord;
   const [selected, setSelected] = useRecordState("Araçlarım");
   const [query, setQuery] = useScopedState("vehicles:query", ""),
-    [view, setView] = useRouteTab("Özet"),
+    [view, setView] = useRouteTab("İşlemler"),
     [type, setType] = useScopedState("vehicles:type", "all"),
     [archive, setArchive] = useScopedState("vehicles:archive", false),
     [filters, setFilters] = useState(false),
@@ -112,6 +123,7 @@ export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
         .toLocaleLowerCase("tr")
         .includes(query.toLocaleLowerCase("tr")),
   );
+  list.sort((a, b) => a.plate.localeCompare(b.plate, "tr", { numeric: true }));
   const records = all
     .filter(
       (r) =>
@@ -140,6 +152,7 @@ export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
   }
   function selectVehicle(id) {
     setSelected(id);
+    setNewOpen(true);
   }
   function targetAlert(alert) {
     const record = data.vehicle_records.find((r) => r.id === alert.recordId);
@@ -447,6 +460,25 @@ export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
       <ContentColumns className="vehicle-workspace">
         <div className="vehicle-main">
           <RecordHost entity="vehicle" id={vehicle?.id || ""} />
+          {view === "İşlemler" &&
+            vehicle?.active &&
+            can(data.user, "create") &&
+            newOpen &&
+            !editor?.externalEditor && (
+              <div className="panel ledger-composer">
+                <TrackingDialog
+                  key={vehicle.id}
+                  context={{
+                    entity: "vehicle_record",
+                    initial: { vehicle_id: vehicle.id, type: "maintenance" },
+                  }}
+                  data={data}
+                  onState={onState}
+                  notify={notify}
+                  onClose={() => setNewOpen(false)}
+                />
+              </div>
+            )}
           <RecordHost entity="vehicle_record" />
 
           {!vehicle ? (
@@ -554,7 +586,7 @@ export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
               <header className="vehicle-records-heading">
                 <div>
                   <h2>İşlemler</h2>
-                  <p>Kayıt tarihi sırasıyla · {records.length} kayıt</p>
+                  <p>İşlem / başlangıç tarihi · {records.length} kayıt</p>
                 </div>
                 <ListActions
                   {...{ sort, setSort, csv }}
@@ -566,8 +598,9 @@ export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
               </header>
               <div className="vehicle-record-column-head">
                 <span>Tarih</span>
-                <span>Kayıt / Tür</span>
-                <span>Tutar / Ödeme</span>
+                <span>İşlem</span>
+                <span>Açıklama</span>
+                <span>Tutar</span>
                 <span />
               </div>
               {records.slice(0, recordLimit).map((record) => {
@@ -580,7 +613,6 @@ export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
                     }
                     key={record.id}
                   >
-                    <RecordHost entity="vehicle_record" id={record.id} />
                     <button
                       className="vehicle-record-row"
                       aria-expanded={isOpen}
@@ -591,10 +623,15 @@ export function VehiclesPage({ data, open, initialRecord, onNotifications }) {
                     >
                       <span>{dateLabel(record.date)}</span>
                       <span>
+                        <Icon size={14} /> {vehicleTypes[record.type]}
+                      </span>
+                      <span>
                         <strong>{record.title}</strong>
                         <small>
-                          <Icon size={14} />
-                          {vehicleTypes[record.type]}
+                          {record.company ||
+                            (record.km
+                              ? record.km.toLocaleString("tr-TR") + " km"
+                              : "")}
                           {!record.active ? " · Takip kapalı" : ""}
                         </small>
                       </span>

@@ -1,3 +1,4 @@
+import { useCurrentDay } from "./useCurrentDay";
 import { SelectControl } from "./SelectControl";
 import { InlineRecord } from "./InlineRecords";
 import { recordTarget } from "./record-target.mjs";
@@ -104,7 +105,9 @@ function Heading({ title, sub, children }) {
 }
 export function App({ initialData, onLogout }) {
   const nav = useNavigation();
-  const [fullData, setFullData] = useState(initialData);
+  const [storedData, setFullData] = useState(initialData);
+  const actualDay = useCurrentDay();
+  const fullData = { ...storedData, today: actualDay };
   const [financeContext, setFinanceContext] = useState(null);
   const [_inlineActive, setInlineActive] = useState(false);
   const [contextKey, setContextKey] = useState(0);
@@ -908,6 +911,9 @@ export function App({ initialData, onLogout }) {
             callback();
           }),
         end: () => setInlineActive(false),
+        externalEditor: Boolean(
+          financeContext && financeContext.entity !== "event",
+        ),
         onState: applyState,
         notify,
         createContext:

@@ -7,6 +7,7 @@ export function movementReport({
   balance = null,
   balanceLabel = "Güncel bakiye",
   party = false,
+  rowBalance,
   period = false,
   scope = "Seçili kayıtlar",
   allEvents = null,
@@ -14,14 +15,17 @@ export function movementReport({
   to = "",
   accountLabel = (e) => e.account_name || e.card_name || "",
 }) {
+  const hasBalance = party || Boolean(rowBalance);
+  const valueBalance = (e) => (party ? e.party_balance : rowBalance?.(e));
   const columns = [
     "Tarih",
     ...(period ? ["Dönem"] : []),
     "İşlem",
     "Açıklama",
     "Etiket",
+    "Ekleyen",
     "Tutar (TL)",
-    ...(party ? ["Bakiye (TL)"] : []),
+    ...(hasBalance ? ["Bakiye (TL)"] : []),
     "Durum",
   ];
   const net = events.reduce(
@@ -38,8 +42,11 @@ export function movementReport({
     operationLabel(e),
     e.description || "",
     e.tag || "Genel",
+    e.creator || "",
     amount(e) / 100,
-    ...(party ? [e.party_balance / 100] : []),
+    ...(hasBalance
+      ? [Number.isFinite(valueBalance(e)) ? valueBalance(e) / 100 : ""]
+      : []),
     e.cancelled ? "İptal" : e.scheduled ? "Planlı" : "Aktif",
   ]);
   let summary = [
@@ -69,27 +76,29 @@ export function movementReport({
   const csvColumns = [
     "Tarih",
     "Saat",
-    ...(period ? ["Dönem"] : []),
-    "Açıklama",
     "İşlem",
-    "Ekleyen",
-    "Hesap",
+    "Açıklama",
     "Etiket",
+    "Ekleyen",
     "Tutar (TL)",
-    ...(party ? ["Bakiye (TL)"] : []),
+    ...(hasBalance ? ["Bakiye (TL)"] : []),
+    "Hesap",
+    ...(period ? ["Dönem"] : []),
     "Durum",
   ];
   const csvRows = events.map((e, index) => [
     e.event_date,
     e.event_time || "",
-    ...(period ? [e.period_date || e.event_date] : []),
-    e.description || "",
     operationLabel(e),
-    e.creator || "",
-    accountLabel(e),
+    e.description || "",
     e.tag || "Genel",
+    e.creator || "",
     amount(e) / 100,
-    ...(party ? [e.party_balance / 100] : []),
+    ...(hasBalance
+      ? [Number.isFinite(valueBalance(e)) ? valueBalance(e) / 100 : ""]
+      : []),
+    accountLabel(e),
+    ...(period ? [e.period_date || e.event_date] : []),
     rows[index].at(-1),
   ]);
   return {

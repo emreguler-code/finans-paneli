@@ -1,3 +1,4 @@
+import { runningBalances } from "./balances.mjs";
 import { SelectControl } from "./SelectControl";
 import {
   movementReport,
@@ -48,7 +49,7 @@ export function AccountPage({
     ),
     [archived, setArchived] = useScopedState(page + ":archived", false),
     [filters, setFilters] = useState(false),
-    [sort, setSort] = useScopedState(page + ":sort", "date-asc"),
+    [historySort, setHistorySort] = useScopedState(page + ":sort", "date-desc"),
     [cancelled, setCancelled] = useScopedState(
       page + ":cancelled",
       Boolean(
@@ -62,6 +63,13 @@ export function AccountPage({
       page + ":statementId",
       nav.route.statement || "",
     );
+  const [futureSort, setFutureSort] = useScopedState(
+    page + ":futureSort",
+    "date-asc",
+  );
+  const sort = isCard && tab === "Gelecek Dönem" ? futureSort : historySort;
+  const setSort =
+    isCard && tab === "Gelecek Dönem" ? setFutureSort : setHistorySort;
   const [inventorySort, setInventorySort] = useScopedState(
       page + ":inventorySort",
       "name-asc",
@@ -267,6 +275,16 @@ export function AccountPage({
             ? e.amount_cents
             : -e.amount_cents
           : e.cash_effect;
+  const balances =
+    !isCard && a
+      ? runningBalances(
+          data.events.filter(
+            (e) => e.account_id === a.id || e.target_id === a.id,
+          ),
+          amount,
+          a.balance_cents,
+        )
+      : null;
   rows = rows.filter(
     (e) =>
       matchesChoice(tag, e.tag || "Genel") &&
@@ -293,6 +311,10 @@ export function AccountPage({
       subject: a?.name || "",
       events: rows,
       period: isCard,
+      rowBalance:
+        balances && tab === "Hesap hareketleri"
+          ? (e) => balances.get(e.id)
+          : undefined,
       amount,
       balance: a ? (isCard ? Math.round(a.debt * 100) : a.balance_cents) : null,
       balanceLabel: isCard ? "Güncel kart borcu" : "Güncel hesap bakiyesi",
@@ -337,12 +359,14 @@ export function AccountPage({
   const revealTarget = targetEvent && !rows.includes(targetEvent);
   if (revealTarget) rows = [...rows, targetEvent];
   rows = sortLedgerEvents(rows, sort, {
+    balance: (e) => balances?.get(e.id),
     amount,
     accountLabel: (e) =>
       e.target_name
         ? `${e.account_name} → ${e.target_name}`
         : e.account_name || e.card_name || a?.name || "",
-    date: (e) => e.period_date || e.event_date,
+    date: (e) =>
+      tab === "Gelecek Dönem" ? e.period_date || e.event_date : e.event_date,
   });
   const inventoryActions = (
     <ListActions
@@ -699,6 +723,7 @@ export function AccountPage({
                 </p>
               )}
               <Ledger
+                autoCreate={Boolean(a.active)}
                 onSort={setSort}
                 sort={sort}
                 balanceMode={

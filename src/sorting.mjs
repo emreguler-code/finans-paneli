@@ -18,6 +18,7 @@ export function sortLedgerEvents(
     amount = (e) => e.amount_cents,
     accountLabel = (e) => e.account_name || e.card_name || "",
     date = (e) => e.event_date,
+    balance = (e) => e.party_balance,
   } = {},
 ) {
   const key = sortKey(sort),
@@ -38,7 +39,7 @@ export function sortLedgerEvents(
                 : key === "amount"
                   ? amount(e)
                   : key === "balance"
-                    ? e.party_balance
+                    ? balance(e)
                     : date(e) + "T" + (e.event_time || "00:00:00");
   return [...events].sort((a, b) => {
     const result = ["amount", "balance"].includes(key)
@@ -48,8 +49,8 @@ export function sortLedgerEvents(
       result * direction ||
       (a.event_date + (a.event_time || "")).localeCompare(
         b.event_date + (b.event_time || ""),
-      ) ||
-      Number(a.id) - Number(b.id)
+      ) * (key === "date" ? direction : 1) ||
+      (Number(a.id) - Number(b.id)) * (key === "date" ? direction : 1)
     );
   });
 }

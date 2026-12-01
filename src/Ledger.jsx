@@ -1,3 +1,4 @@
+import { runningBalances } from "./balances.mjs";
 import { RecordHost } from "./InlineRecords";
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Pencil, History, Trash2, RotateCcw, Plus, Minus } from "lucide-react";
@@ -35,13 +36,20 @@ export function Ledger({
   lockedCardId,
   lockedPartyId,
   currentAccount,
+  autoCreate = true,
+  settlement = false,
 }) {
   const [expanded, setExpanded] = useState(null),
     [bubble, setBubble] = useState(null),
     [limit, setLimit] = useState(30),
     [editing, setEditing] = useState(null),
     [editInitial, setEditInitial] = useState({}),
-    [creating, setCreating] = useState(false),
+    [creating, setCreating] = useState(
+      () =>
+        autoCreate &&
+        can(data.user, "create") &&
+        Boolean(lockedPartyId || lockedCardId || currentAccount || settlement),
+    ),
     [createInitial, setCreateInitial] = useState({}),
     [createKey, setCreateKey] = useState(0);
   const editor = useLedgerEditing(),
@@ -79,6 +87,12 @@ export function Ledger({
   const ascending = sort === "date-asc",
     signature = sort + "|" + events.map((e) => e.id).join(","),
     previous = useRef("");
+  const hasBalance =
+    party || (balanceMode === "account" && Number.isFinite(currentBalance));
+  const accountBalances =
+    balanceMode === "account"
+      ? runningBalances(monthEvents || events, amount, currentBalance)
+      : new Map();
   const columns = 7;
   const realMonths =
     monthEvents && sort.startsWith("date-")
@@ -185,11 +199,10 @@ export function Ledger({
     ["date", "Tarih"],
     ["operation", "İşlem"],
     ["description", "Açıklama"],
-    ...(party ? [["tag", "Etiket"]] : []),
+    ["tag", "Etiket"],
     ["creator", "Ekleyen"],
-    ...(!party ? [["account", "Hesap"]] : []),
     ["amount", "Tutar"],
-    ...(party ? [["balance", "Bakiye"]] : []),
+    ...(hasBalance ? [["balance", "Bakiye"]] : []),
   ];
   function changeSort(next) {
     const action = () => {
@@ -228,13 +241,14 @@ export function Ledger({
       ref={root}
       className={"ledger-workspace " + (party ? "party-ledger-workspace" : "")}
     >
-      {creating || editing ? (
+      {(creating || editing) && !editor?.externalEditor ? (
         <div className="panel ledger-composer">
           <EventForm
             key={(editing ? "edit-" + editing.id : "new") + "-" + createKey}
             context={{
               entity: "event",
               inline: true,
+              settlement,
               mode: editing ? "edit" : "new",
               item: editing || undefined,
               lockedPartyId: editing?.party_id || lockedPartyId,
@@ -301,7 +315,7 @@ export function Ledger({
                 {sortColumns.map(([field, label]) =>
                   header(field, label, ["amount", "balance"].includes(field)),
                 )}
-                {!party && (
+                {!hasBalance && (
                   <th className="inline-status-head">
                     <span className="sr-only">Durum / Eylemler</span>
                   </th>
@@ -430,7 +444,7 @@ export function Ledger({
                           </>
                         )}
                       </td>
-                      {party && (
+                      {
                         <td data-label="Etiket">
                           {
                             <span className="expense-tag">
@@ -438,15 +452,10 @@ export function Ledger({
                             </span>
                           }
                         </td>
-                      )}
+                      }
                       <td data-label="Ekleyen" className="cari-creator">
                         {e.creator || "Önceki kayıt"}
                       </td>
-                      {!party && (
-                        <td data-label="Hesap" className="account-route">
-                          {accountLabel(e)}
-                        </td>
-                      )}
                       <td data-label="Tutar" className="right cari-number">
                         {
                           <SignedAmount
@@ -455,23 +464,31 @@ export function Ledger({
                           />
                         }
                       </td>
-                      {party && (
+                      {hasBalance && (
                         <td
                           data-label="Bakiye"
                           className={
                             "right cari-number party-running-value " +
-                            tone(e.party_balance)
+                            tone(
+                              party
+                                ? e.party_balance
+                                : accountBalances.get(e.id),
+                            )
                           }
                         >
                           {
                             <>
-                              {fmt(e.party_balance)}{" "}
+                              {fmt(
+                                party
+                                  ? e.party_balance
+                                  : accountBalances.get(e.id),
+                              )}{" "}
                               <span className="unit">TL</span>
                             </>
                           }
                         </td>
                       )}
-                      {!party && (
+                      {!hasBalance && (
                         <td
                           className="inline-rail-cell"
                           data-label="Durum"

@@ -626,6 +626,7 @@
   background: transparent;
 }
 .layout-shell .transaction-form .sheet-scroll {
+  min-height: 244px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
   gap: 20px;
@@ -676,12 +677,15 @@
 }
 .transaction-conditions,
 .transaction-option-fields {
+  position: relative;
+  min-height: 68px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 12px;
   align-items: end;
 }
 .transaction-meta {
+  margin-left: auto;
   display: flex;
   align-items: end;
   flex-wrap: wrap;
@@ -698,6 +702,8 @@
   min-width: 0;
 }
 .transaction-more summary {
+  justify-content: center;
+  width: 44px;
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -709,18 +715,20 @@
   margin-bottom: 8px;
 }
 .transaction-preview {
+  display: flex;
+  flex-direction: column;
   border-left: 1px solid var(--line);
   padding-left: 20px;
   font-size: 12px;
   min-width: 0;
 }
 .transaction-preview h3 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 14px;
 }
 .transaction-preview dl,
 .transaction-preview p {
-  margin: 8px 0;
+  margin: 4px 0;
 }
 .transaction-preview dl > div {
   display: flex;
@@ -807,6 +815,7 @@
   flex-basis: 100%;
 }
 .layout-shell .transaction-preview dl {
+  margin: 0;
   display: block;
   width: 100%;
 }
@@ -837,7 +846,7 @@
     flex-direction: column;
   }
   .transaction-main {
-    display: contents;
+    display: flex;
   }
   .transaction-main > .sheet-footer {
     order: 2;
@@ -1026,11 +1035,11 @@
   border: 0;
   padding: 0;
   gap: 8px;
-  margin: 8px 0;
+  margin: 2px 0;
 }
 .layout-shell .transaction-preview .preview-result {
   border: 0;
-  padding-top: 8px;
+  padding-top: 4px;
 }
 .layout-shell .transaction-preview dt {
   margin: 0;
@@ -1045,6 +1054,8 @@
   white-space: nowrap;
 }
 .layout-shell .transaction-preview > .sheet-footer {
+  margin-top: auto;
+  padding-top: 8px;
   gap: 8px;
   justify-content: flex-end;
 }
@@ -1100,5 +1111,38 @@
 }
 
 .transaction-conditions:empty {
-  display: none;
+  min-height: 68px;
+}
+
+/* Stable third row shared by every financial transaction context. */
+.transaction-conditions:has(.transaction-more) {
+  padding-right: 52px;
+}
+.transaction-conditions > .transaction-more:not([open]) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.transaction-conditions > .transaction-more[open] {
+  grid-column: 1 / -1;
+}
+.transaction-conditions .transaction-more[open] > summary svg {
+  transform: rotate(180deg);
+}
+.static-control {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.layout-shell .transaction-form .sheet-scroll:has(.edit-reason) {
+  min-height: 312px;
+}
+
+.transaction-main > .transaction-conditions {
+  margin-top: auto;
 }

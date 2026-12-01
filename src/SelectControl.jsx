@@ -34,6 +34,7 @@ export function SelectControl({ modern = true, children, ...props }) {
         <Select.Trigger
           className="choice-trigger"
           aria-label={props["aria-label"]}
+          aria-required={props.required || undefined}
           aria-invalid={props["aria-invalid"]}
           aria-describedby={props["aria-describedby"]}
           title={props.title}

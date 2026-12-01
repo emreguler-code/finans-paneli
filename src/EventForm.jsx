@@ -53,7 +53,7 @@ export function EventForm({ context, data, onClose, onState, notify }) {
                 : "expense";
   const initialForm = () => ({
     partyId: initialParty,
-    operation: e.operation || init.operation || (context.inline ? "" : guessed),
+    operation: e.operation || init.operation || guessed,
     amount: e.id ? money(e.amount_cents) : formatMoneyInput(init.amount || ""),
     settled: money(
       Number(e.settled_cents || 0) + Number(e.excess_payment_cents || 0),
@@ -63,11 +63,7 @@ export function EventForm({ context, data, onClose, onState, notify }) {
     due: e.due_date || "",
     description: e.description || init.description || "",
     tag: e.tag || (context.inline && !e.id ? "" : "Genel"),
-    account:
-      e.account_id ||
-      init.account ||
-      data.accounts.find((a) => a.active)?.id ||
-      "",
+    account: e.account_id || init.account || "",
     cardId: e.card_id || init.cardId || "",
     target:
       e.target_id ||
@@ -89,7 +85,10 @@ export function EventForm({ context, data, onClose, onState, notify }) {
     requestId: requestId(),
     id: e.id,
     version: e.version,
-    immediate: Boolean(e.settled_cents),
+    immediate: Boolean(
+      e.settled_cents ||
+      (!e.id && p && isInvoice(guessed) && (init.account || fixedCard)),
+    ),
   });
   const [f, setF] = useState(initialForm);
   const [busy, setBusy] = useState(false),
@@ -105,9 +104,17 @@ export function EventForm({ context, data, onClose, onState, notify }) {
   }, [busy]);
   const change = (k, v) => setF((s) => ({ ...s, [k]: v }));
   const party = data.parties.find((p) => p.id === Number(f.partyId));
-  let opts = party
-    ? partyOptions(party.type)
-    : ["expense", "income", "refund", "transfer"];
+  let opts = context.settlement
+    ? party
+      ? party.type === "Müşteri"
+        ? ["collection"]
+        : party.type === "Tedarikçi"
+          ? ["payment"]
+          : ["payment", "collection"]
+      : ["expense", "income", "transfer"]
+    : party
+      ? partyOptions(party.type)
+      : ["expense", "income", "refund", "transfer"];
   if (fixedCard && !party)
     opts = ["expense", "refund", "card_payment", "cash_advance"];
   if (e.operation === "employee_expense")
@@ -117,6 +124,7 @@ export function EventForm({ context, data, onClose, onState, notify }) {
   if (f.operation === "collection" && party?.type === "Tedarikçi" && f.linkedId)
     opts = ["collection"];
   if (e.id && !opts.includes(e.operation)) opts = [e.operation, ...opts];
+  if (!opts.includes(f.operation) && f.operation) opts = [f.operation, ...opts];
   if (f.operation === "return_payment") opts = ["return_payment"];
   if (f.operation === "opening")
     opts = context.inline && party ? ["opening", ...opts] : ["opening"];

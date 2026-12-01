@@ -40,7 +40,10 @@ test("Export net excludes cancelled/planned facts and never sums running balance
     ["Seçili kayıtların net etkisi", 7000],
     ["Güncel bakiye", 24000],
   ]);
-  assert.equal(reportRows(report).at(-1)[5], 240);
+  assert.equal(
+    reportRows(report).at(-1)[report.columns.indexOf("Bakiye (TL)")],
+    240,
+  );
   assert.equal(reportRows(report).length, 5);
   assert.ok(
     ["Saat", "Ekleyen", "Hesap"].every((name) =>
@@ -125,4 +128,29 @@ test("Continuous party period reconciles carry-in; a discontinuous filter cannot
     ["Dönem sonu bakiye", 12500],
   ]);
   assert.equal(movementReport({ ...args, events: [all[1]] }).summary.length, 2);
+});
+
+test("Single-account export uses supplied chronological balances without inventing mixed-account balance", () => {
+  const events = [
+    { id: 2, event_date: "2026-11-30", cash_effect: -200 },
+    { id: 1, event_date: "2026-11-29", cash_effect: 1000 },
+  ];
+  const balances = new Map([
+    [1, 2000],
+    [2, 1800],
+  ]);
+  const report = movementReport({
+    events,
+    amount: (e) => e.cash_effect,
+    rowBalance: (e) => balances.get(e.id),
+    balance: 1800,
+  });
+  assert.equal(report.rows[0][report.columns.indexOf("Bakiye (TL)")], 18);
+  assert.equal(report.rows[1][report.columns.indexOf("Bakiye (TL)")], 20);
+  assert.equal(
+    movementReport({ events, amount: (e) => e.cash_effect }).columns.includes(
+      "Bakiye (TL)",
+    ),
+    false,
+  );
 });

@@ -376,13 +376,27 @@ const fmt = (n) =>
   }
   await shot("card-statements-desktop");
   await nav("Genel bakış");
+  // Demo facts stay historical; the live clock must no longer freeze to the seed day.
+  await p
+    .getByRole("button", { name: "Nakit akışı dönemi", exact: true })
+    .click();
+  const calendar = p.locator(".radix-popover");
+  await calendar
+    .getByRole("combobox", { name: "Yıl", exact: true })
+    .selectOption("2026");
+  await calendar
+    .getByRole("combobox", { name: "Ay", exact: true })
+    .selectOption("9");
+  await calendar.locator('[data-day="2026-10-01"]').first().click();
+  await calendar.locator('[data-day="2026-10-13"]').first().click();
+  await calendar.getByRole("button", { name: "Uygula", exact: true }).click();
   await p.locator(".table-wrap tbody tr").first().waitFor();
   const recent = state.events
     .filter(
       (e) =>
         !e.cancelled &&
         !e.scheduled &&
-        e.event_date <= state.today &&
+        e.event_date <= "2026-10-13" &&
         e.event_date >= "2026-10-01",
     )
     .sort(

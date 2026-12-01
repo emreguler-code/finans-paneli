@@ -28,6 +28,9 @@ code,r=call('update_apply',{});ok('Schema 11 update succeeds',code==200)
 ok('Schema 12 active',state()['schemaVersion']==12)
 code,r=post('demo_seed',profile='compact');assert code==200,r
 ok('Demo seed succeeds',r.get('demoReady'))
+from datetime import datetime
+from zoneinfo import ZoneInfo
+ok('Demo mode keeps real Istanbul day',state()['demo'] and state()['today']==datetime.now(ZoneInfo('Europe/Istanbul')).strftime('%Y-%m-%d'))
 ok('Administrator login survives demo reset',call('login',dict(username=os.environ['API_TEST_USERNAME'],password=os.environ['API_TEST_PASSWORD']))[0]==200)
 s=state();ok('Demo has 4 accounts including KMH and 3 cards',len(s['accounts'])==4 and len(s['cards'])==3)
 supplier=next(p for p in s['parties'] if p['type']=='Tedarikçi')['id'];person=next(p for p in s['parties'] if p['type']=='Personel')['id'];customer=next(p for p in s['parties'] if p['type']=='Müşteri')['id'];card=s['cards'][0]['id'];card2=s['cards'][1]['id']

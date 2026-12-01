@@ -1664,3 +1664,95 @@ Kullanıcı birikmiş notlarla birlikte mobil sorunların giderildiği yeni sür
 ### 1.31.0 yayın sonucu — 30 Kasım 2026
 
 Windows/Linux kabulü başarılı; v1.31.0 GitHub Release yayımlandı. Release varlıkları indirilerek checksum ve depodaki hosting ZIP eşliği doğrulandı. Nihai kaynak/tag b00bb935e762f48d5c3522c4461d363f89a53abd, yayın kaydı evidence/1.31.0/publication.json. Hosting bağlantısı/yükleme yapılmadı. Fiziksel cihaz testi yapılmadı. Yeni talepler için yeniden açık uygulama talimatı gerekir.
+
+## 30 Kasım 2026 — Eski hareketlerin seçili değilken “Bugün” görünmesi
+
+Kullanıcı 1.31.0 ekranlarında eski tarihli hareketlerin satır seçili değilken “Bugün” olarak listelendiğini, seçildiğinde gerçek tarihin (örnek: 13 Ekim 2026) göründüğünü bildirdi. Görsellerde üst tarih de 13 Ekim 2026 olarak kalıyor.
+
+Kaynak incelemesi: Ledger içindeki MovementDate seçili durumda doğrudan event_date/event_time değerini biçimlendiriyor; seçili değilken movementDate işlevine data.today veriliyor. API today() işlevi demo_date tanımlıysa uygulama tarihini bu sabit tarihten alıyor. Demo kurulumu 2026-10-13 değerini kullanıyor. Dolayısıyla 13 Ekim tarihli bir hareket, gerçek gün daha ileri olsa da bu referansa göre “Bugün” oluyor. Canlı veritabanı incelenmedi; görseldeki kurulumun demo_date değeri ayrıca doğrulanmadı.
+
+Düzeltme hedefi: “Bugün / Dün” gibi göreli gösterimler gerçek Türkiye tarihine göre hesaplanmalı; satır seçimi yalnız sunum ayrıntısını değiştirmeli, tarih anlamını değiştirmemeli. Gece yarısı, açık sekmeye geri dönüş ve seçili/seçili olmayan satır tutarlılığı doğrulanmalı. Demo/finansal rapor referans tarihini değiştirmek ayrı kapsamdır; yalnız etiketi düzeltmek için finansal hesaplama tarihi sessizce değiştirilmemeli. Üst başlıktaki tarih de aynı incelemede ele alınmalı.
+
+Durum: hata analizi ve sonraki sürüm notu. Uygulama kodu değiştirilmedi; yeni kodlama/yayın talimatı verilmedi.
+
+### Kapsam teyidi — diğer cariler
+
+Kullanıcı aynı eski tarih / “Bugün” tutarsızlığının diğer carilerde de bulunduğunu bildirdi. Sorun tek tedarikçi kaydına özgü ele alınmayacak; ortak tarih sunumunda müşteri, tedarikçi ve personel cari hareketleri birlikte kapsanacak. Kabulde her üç tür için geçmiş tarih, gerçek bugün/dün, seçili/seçili olmayan satır ve tarih değişiminde güncellenme kontrol edilecek. Bu ek bildirim not kapsamındadır; kodlama veya yayın talimatı değildir.
+
+### Yeni işlem tarihi de 13 Ekim'e sabit — kaynak incelemesi
+
+Kullanıcı yeni işlem takviminin de 13 Ekim 2026'yı bugün kabul ettiğini, sonraki günleri seçtirmediğini gösterdi ve sunucu saati ihtimalinin araştırılmasını istedi. Kaynakta API giriş noktası Europe/Istanbul kullanıyor. today() önce app_meta.demo_date değerini döndürüyor; bu değer varsa PHP/sunucu gününe bakılmıyor. Demo oluşturucu bu alanı 2026-10-13 yapıyor. PartyEntryForm takvimin today ve normal işlem max değerlerini data.today üzerinden alıyor; API validDate de aynı today() ile gelecekte işlem yasağını doğruluyor. Bu nedenle sorun yalnız etiket değil, yeni kayıt tarihi ve doğrulama sınırını da kapsıyor. Saatin gerçek zamandan gelmesi, günün demo referansından gelmesine engel değil.
+
+Canlı hosting/veritabanına bağlanılmadı; gerçek sunucu saati ölçülmedi. Kaynak ve ekrandaki tam 13 Ekim eşleşmesi sabit demo referansını güçlü biçimde işaret ediyor; saat dilimi farkı haftalarca tarih sapmasını açıklamaz. Kullanıcı phpMyAdmin'de salt okunur `SELECT demo_date, NOW() AS veritabani_zamani, UTC_TIMESTAMP() AS utc_zamani FROM app_meta WHERE id = 1;` sorgusuyla veritabanındaki referansı ve veritabanı saatini karşılaştırabilir. NOW() veritabanı oturumunun saat dilimine bağlıdır; PHP saatinin doğrudan ölçümü değildir. demo_date elle silinmemeli: halen demo modu göstergesi ve iş kurallarıyla bağlantılıdır.
+
+Sonraki uygulama kapsamı önerisi: örnek veri modu ile gerçek işlem/gün referansı ayrılmalı; başlık, tüm cari türlerinde yeni kayıt varsayılanı, takvim bugün/max sınırı, API tarih doğrulaması ve göreli satır etiketleri tutarlı olmalı. Diğer tarih tüketicileri (rapor, vade/uyarı, plan, kart dönemi ve personel otomasyonu) etki analiziyle gözden geçirilmeli. Eski kayıt tarihleri değiştirilmemeli ve örnek veri modu yanlışlıkla kapanmamalı. Önceki yalnız etiket düzeltme notu bu genişleyen inceleme kapsamıyla birlikte okunmalıdır. Kod/veri/yayın değiştirilmedi.
+
+## 30 Kasım 2026 — Yeni işlemde cari türüne göre varsayılan seçim
+
+Kullanıcı yeni işlem kutusunun hiçbir işlem seçilmeden açılmasını gereksiz buldu. Yeni kayıt formu tedarikçide Alış, müşteride Satış, personelde mevcut Borçlandır işlemi seçili açılacak; seçime bağlı alanlar başlangıçtan itibaren anlamlı durumda görünecek. Kaydet için tutar ve diğer zorunlu alan doğrulaması sürecek. Düzenlemede mevcut işlem türü korunacak; açıkça farklı işlem başlatan bağlamsal eylemler varsayılan seçimle ezilmeyecek. Yalnız varsayılan seçilmiş olması kullanıcı verisi girilmiş gibi sahte kirli taslak üretmemeli.
+
+Kullanıcı personelde Borçlandır etiketini anlamlı bulmadı ve yeni ad önerisi istedi. Mevcut işlem hem işletmeden alışverişi hem personel adına yapılan ödemeyi kapsıyor. Öneri: “Borç ekle”; hesabına borç yazılmasını kısa ve doğrudan anlatır, yalnız satış veya yalnız harcama anlamına daralmaz. Gerekli yardım metni: “Personelin alışverişini veya onun adına yapılan ödemeyi hesabına borç olarak ekler.” Etiket önerisi henüz kullanıcı tarafından seçilmedi; kesinleşmiş ad değişikliği sayılmaz. Finansal işlem kodları, etki yönü ve kayıt geçmişi adlandırma nedeniyle değiştirilmez.
+
+Durum: sonraki sürüm notu ve adlandırma önerisi. Kodlama/yayın talimatı verilmedi; uygulama kodu değiştirilmedi.
+
+## 30 Kasım 2026 — İşlem formu yerleşimi: işaretli tablet görselleri
+
+Kullanıcı iki işaretli görsel paylaştı. Çizimden okunan yerleşim taslağı: işlem tarihi/vade/taksit ikonları, ana formun başlık satırında etki alanının solundaki üst sağ bölgeye birlikte taşınacak. Ödeme hesabı ve şimdi ödenen alanları mevcut alt satırdan bir satır yukarı alınarak açıklama/etiket/tutar grubunun altına yerleştirilecek. Vazgeç/Kaydet düğmeleri İşlemin etkisi sütununun altına, formun alt giriş hattına yakın hizalanacak. Boş metadata satırının yüksekliği kaldırılarak kart kompaktlaşacak. Giriş alanlarının ortak ızgara hizası ve dokunma hedefleri korunacak.
+
+Görsellerde Ödeme/tahsilat anahtarı ve Diğer bilgiler bağlantısı üstü çizili. Anahtarın kaldırılıp ödeme alanlarının sürekli görünür olması olası yorumdur; kullanıcıdan bu davranışın teyidi beklenir. Ödeme yapılmayan alışta kaynak seçmeden/açık hesap kaydı yapabilme korunmalı; anahtar kaldırılması tek başına zorunlu ödeme anlamına gelmez. Diğer bilgiler bağlantısının kaldırılması, içerdiği alanları/verileri silme yetkisi sayılmaz; kalan ayrıntıların erişim şekli netleştirilmeli. Bunlar kesinleşmemiş davranış yorumlarıdır.
+
+Durum: görselden çıkarılan sonraki sürüm taslağı; uygulama kodu, tasarım sözleşmesi ve yayın değiştirilmedi. Kodlama talimatı yok.
+
+### Yerleşim ve davranış teyidi — sabit üç satırlı ana form
+
+Kullanıcı önceki çizim yorumunu teyit etti. Ödeme/tahsilat anahtarı kaldırılacak; ödeme hesabı ve ödeme tutarı ana formda sürekli görünür olacak. Açık hesap kaydı destekleyen işlemlerde hesap seçilmezse anlık ödeme oluşmayacak; doğrudan ödeme/tahsilat gibi kaynak zorunlu işlemlerde doğrulama korunacak. Kaynak seçilince tam tutarın doldurulması, kısmi/fazla ödeme kuralları korunacak.
+
+Yeni işlem alanının üç satırlık ana düzeni her zaman açık kalacak: (1) başlık/işlem seçenekleri ve sağda üç tarih aracı, (2) açıklama/etiket/ana tutar, (3) ödeme kaynağı/ödeme tutarı veya seçilen işlemin anlamına uygun ilgili alanlar. İşlem değiştirirken kartın boyu alanların eklenip çıkarılması nedeniyle zıplamamalı; aynı ekran genişliğinde ortak satır geometrisi korunmalı. İlgisiz alanlar sırf boşluğu doldurmak için işlem yapılabilir veya zorunlu gösterilmemeli. Bu sabitlik responsive yeniden akışı ve kullanıcı tarafından açılan ek ayrıntıların alan ihtiyacını engellemez.
+
+Diğer bilgiler yazılı bağlantısı yerine kenarda minimal bir aşağı ok tetikleyicisi olacak; ayrıntılar silinmeyecek, bu okla açılacak. Görsel minimal tutulurken erişilebilir ad, açık/kapalı durumu, klavye kullanımı ve yeterli dokunma hedefi korunacak. Vazgeç/Kaydet etki sütununun altında hizalanacak.
+
+Aynı yaklaşım tüm cari türlerine (tedarikçi/müşteri/personel) ve diğer işlem ekleme ekranlarına ortak bileşen mantığıyla taşınacak; düzenleme karşılıkları da tutarlı kalacak. Hesap/kart/araç gibi diğer bağlamlarda alanlar kendi finansal anlamına göre yerleşecek, cari ödeme alanları ilgisiz forma zorla eklenmeyecek. Bu teyit, önceki çizim notundaki anahtar ve Diğer bilgiler davranışına ilişkin belirsizliği giderir.
+
+Durum: tasarım kararı not edildi. Açık kodlama/yayın talimatı verilmedi; uygulama kodu ve geçerli tasarım sözleşmesi henüz değiştirilmedi.
+
+### Düzenleme: dört satır; yeni işlem başlangıçta açık
+
+Kullanıcı düzenleme ekranının aynı hizalama/kompaktlık kriterlerini taşımasını, yeni işlemdeki üç ana satıra bir ek satırla dört satırlı olmasını istedi. Düzenlemenin ek satırı mevcut zorunlu değişiklik gerekçesine ayrılacak; mevcut işlem türü/değerler ve gerekçe doğrulaması korunacak. Vazgeç/Kaydet düğmeleri hem yeni kayıtta hem düzenlemede sağ en altta, formun son satırına hizalı kalacak; etki metninin uzunluğu düğmeleri yukarı taşımayacak. Açılan ek ayrıntılar ve dar ekran yeniden akışında da sağ alt eylem yerleşimi korunacak, alanlarla çakışmayacak.
+
+Yeni sürümde işlem eklemeyi destekleyen sayfanın varsayılan görünümünde yeni işlem formu açık gelecek; yetkili kullanıcı ayrıca Yeni işlem ekle düğmesine basmak zorunda kalmayacak. Cari türüne göre önceki nottaki varsayılan işlem seçili olacak. Düzenleme açıldığında aynı bağlamda iki etkin giriş formu gösterilmeyecek; taslak koruması ve rol izinleri korunacak. Varsayılan açık form kendi başına kaydedilmemiş kullanıcı değişikliği sayılmayacak ve otomatik odakla mobil klavye açtırmayacak.
+
+Bu ek, önceki üç satırlı yeni işlem / tutarlı düzenleme kararını netleştirir. Durum: sonraki sürüm tasarım ve davranış notu; kodlama veya yayın talimatı verilmedi, uygulama değiştirilmedi.
+
+## 30 Kasım 2026 — Hesap/kart/araç ekranlarına yayılım analizi
+
+Kullanıcı cari ekleme/düzenleme ve hareket listesi kararlarının diğer bölümlere uyarlanması için mevcut sıralamalar dahil analiz ve öneri istedi. Kaynak incelemesi ve uygulama planı ISLEM-EKRANLARI-YAYILIM-PLANI-2026-11-30.md içinde. Önemli bulgular: hesap/kart hareketleri date-asc, envanter name-asc; kart sıralama anahtarı dönem tarihini de kullanıyor; araç hareketleri zaten date-desc. Ortak Ledger yeni formu kapalı başlatıyor; cari dışı EventForm ve araç TrackingDialog farklı form gövdeleri taşıyor. Öneriler, yeni varsayılan işlem adları ve Gelecek Dönem sıralama istisnası kesinleşmiş kullanıcı kararı değildir. Bu tur analiz/not belgesi üretildi; uygulama kodu, geçerli sözleşme ve yayın değiştirilmedi.
+
+## 30 Kasım 2026 — Tahsilat ve Ödeme ekranı önerileri
+
+Kullanıcı bu bölüm için de analiz/öneri istedi. Kaynakta FinancePages settle görünümü zaten date-desc kullanıyor; yalnız cash_effect veya card_effect taşıyan hareketleri listeliyor. Dolayısıyla cari borçlandırma/satışın tümü değil gerçekleşmiş hesap/kart etkileri kapsamda. Ortak Ledger kullanılıyor, yeni form kapalı başlıyor; cari dışı EventForm farklı gövde kullanıyor. Cari seçimi mevcut EventForm'da işlemi partyOptions ilk elemanına çevirebiliyor; bu sayfada Tahsilat/Ödeme seçimini sessizce Satış/Alış'a çevirmemeli. Bunlar kaynak bulgusudur, canlı veya yeni görsel kabul değildir.
+
+Öneri: bu sayfa gerçekleşmiş para hareketlerinin merkezi olarak kalsın; vadesi yaklaşan/planlanan işler Ödeme Planı'nda. Yetkili kullanıcı için üstte ayrı kartta varsayılan açık üç mantıksal satır, düzenlemede gerekçe ile dört satır. İlk satır Tahsilat / Ödeme, sağda işlem tarihi ve desteklenen diğer araçlar. Varsayılan Ödeme öneridir, henüz kullanıcı seçimi değildir. Virman ayrı erişilebilir seçenek olabilir; kendi hesapları arası transfer gelir/gider gibi toplanmaz. Vade/taksit desteği sırf ortak görünüm için eklenmez.
+
+İkinci satır Açıklama / Etiket / Tutar; üçüncü satır Cari veya karşı taraf / Hesap ya da desteklenen ödeme kaynağı. Cari seçimi isteğe bağlı bağımsız işlem ve cariyle bağlantılı ödeme ayrımını açık tutmalı. Carisi olmayan Harcama/Tahsilat, cari varsa Ödeme/Tahsilat anlamına doğru bağlanmalı; satış/alış kendiliğinden oluşturulmamalı. Personel ödeme amacı gibi zorunlu bağlamlar görünür kalmalı. Bu sayfada ana tutar zaten yapılan ödeme/tahsilat olduğundan ayrıca ikinci “Şimdi ödenen” tutarı tekrarlanmaz. Kaynak burada zorunlu; cari alış formundaki kaynaksız açık hesap istisnası bu sayfaya taşınmaz. Karttan ödeme gerçek kart borcu artışıysa banka/kasa çıkışıymış gibi etiketlenmez. Müşterinin kartla tahsilatı işletmenin kredi kartı borcu modeliyle karıştırılmaz; desteklenmeyen POS akışı icat edilmez.
+
+Sağ etki önerisi: kaynak hesap/kart, hesap/kart etkisi ve varsa cari etki ayrı kısa satırlar; tek genel bakiye üretilmez. Vazgeç/Kaydet veya Güncelle sağ altta son satır hizasında. Diğer ayrıntılar minimal ok, düzenleme eski etki çıkarılmış doğru önizleme ve zorunlu gerekçeyle. Aynı anda tek form, taslak koruması/rol/aktif kaynak kuralları korunur.
+
+Liste önerisi: Tarih / İşlem / Açıklama / Cari-karşı taraf / Hesap-kart / Tutar. Etiket ve ekleyen seçili satır ayrıntısında erişilir; genişlik yeterliyse etiket ayrıca gösterilebilir. Varsayılan işlem tarihi/saat yeniden eskiye korunur; eşitlikte kararlı id sırası. Farklı hesapları içeren listede “Bakiye” gösterilmez. Filtreler tarih, yön, cari, hesap/kart, etiket ve iptal durumunu kapsar; arama/CSV/PDF aynı seçime dayanır. Liste para tutarı brüt alış/satış yerine bu ekranda gerçekleşmiş ödeme etkisini anlatmalı; kısmi ödemeli alışın tamamı tahsilat/ödeme gibi gösterilmemeli.
+
+Üst özet önerisi: seçili dönem ve filtreye ait banka/kasa tahsilatı, banka/kasa ödemesi, net nakit hareketi. Kart harcamaları ayrı kapsam/özet olarak gösterilir; banka/kasa tutarıyla tek “giden” toplamında kart harcaması ve sonraki kart borcu ödemesi iki kez sayılmaz. Kendi hesapları arası transferler ve iptal kayıtlar net nakit hareketini şişirmez. Bu özet kâr/zarar veya tüm işletme bakiyesi değildir.
+
+Özet/son hareket bağlantıları cari, hesap veya kartın uygun sayfa/sekmesine hedef satır seçili götürür. Bu merkezden yapılan düzenleme aynı asıl kaydı değiştirir; ikinci kayıt oluşturmaz. Kabulde bağımsız ve cari bağlantılı işlem, personel amaçları, virman, kısmi ödeme, kart borcu/ödeme ayrımı, iptal, geçmiş, gerçek gün, mobil klavye ve CSV/PDF kapsamı kontrol edilir.
+
+Durum: analiz ve sonraki sürüm önerisi; varsayılan Ödeme dahil yeni öneriler onaylanmış sayılmaz. Kod/sözleşme/yayın değiştirilmedi.
+
+## 30 Kasım 2026 — Ortak hareket sütun düzeni
+
+Kullanıcı cari hareket sütun düzeninin diğer bölümlere de aktarılmasını istedi. Temel sıra Tarih / İşlem / Açıklama / Etiket / Ekleyen / Tutar / Bakiye olacak; hesap/kart/araç ve Tahsilat ve Ödeme hareketlerinde ortak sıra ve hizalama korunacak. Önceki analizde önerilen farklı sütun sıraları ve etiket/ekleyeni varsayılan olarak ayrıntıya taşıma önerisi bu kararla geçersizdir. Bağlamsal bilgiler ikincil satır/ayrıntıya yerleşir. Anlamlı ve doğru bakiye olmayan çok hesaplı/araç bağlamlarında bakiye uydurulmaz; desteklenmeyen veri alanları icat edilmez. Detaylı güncelleme yayılım planının 7. bölümünde. Durum: not alındı; uygulama kodu ve yayın değiştirilmedi.
+
+## 30 Kasım 2026 — 1.32.0 açık uygulama ve yayın talimatı
+
+Kullanıcı buraya kadar biriken notların kodlanıp yayımlanmasını açıkça istedi. Kapsam: gerçek gün/demo modu ayrımı; tüm cari türlerinde varsayılan işlem ve açık form; yeni işlem üç/düzenleme dört mantıksal satır, sürekli kaynak/ödeme alanları, minimal ayrıntı oku, sağ alt eylemler; hesap/kart/araç ve Tahsilat ve Ödeme bölümlerine ortak form/liste düzeni ve uygun sıralama. Öneri olarak kalan kısa personel etiketi Borç ekle, hesap/kart Harcama, araç Bakım, merkez Ödeme bu toplu uygulama kapsamında kullanılır. Alan/şema destekleri finansal anlam korunarak uygulanır. Gerçek config/veri/yedek silinmez; hosting bağlantısı yapılmaz. Testlerden sonra GitHub Release, depoda hosting ZIP ve indirilen varlık doğrulaması tamamlanır.
+
+### 1 Aralık 2026 — 1.32.0 uygulama kaydı
+
+30 Kasım talimatı kapsamında gerçek gün/demo modu ayrımı, üç/dört gruplu varsayılan açık form, cari türüne uygun işlem seçimi, sürekli ödeme alanları, minimal ayrıntı oku ve sağ alt eylemler uygulandı. Hesap/kart/araç ve Tahsilat ve Ödeme ortak form/sütun düzenini kullanıyor; tek hesap bakiyesi tam kronolojiden hesaplanıyor, desteklenmeyen bakiye/araç alanları üretilmiyor. Güncel tasarım kaynağı TASARIM-SOZLESMESI.md 1.32. Eski analiz planı tarihçedir. 1.32.0 sürüm/test belgeleri hazırlanıyor; yayın yalnız CI ve indirilen varlık doğrulamasından sonra tamamlanmış sayılacak. Fiziksel cihaz testi yapılmadı; hosting bağlantısı yapılmaz.

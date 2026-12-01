@@ -1,7 +1,13 @@
 import { fmt } from "./ui";
 import { transactionPreview } from "./transaction-preview.mjs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Check, LoaderCircle, CalendarClock, CalendarSync } from "lucide-react";
+import {
+  Check,
+  LoaderCircle,
+  CalendarClock,
+  CalendarSync,
+  ChevronDown,
+} from "lucide-react";
 import { EntrySurface } from "./EntrySurface";
 import { EntryForm } from "./EntryForm";
 import { SelectControl } from "./SelectControl";
@@ -64,11 +70,10 @@ export function PartyEntryForm({
     (transfer && (f.operation === "transfer" ? !f.target : !f.account));
   const hasExtras = Boolean(
     f.operation &&
-    (hasDue ||
-      (f.cardId && invoice) ||
-      (f.cardId && !e.id) ||
+    ((f.cardId && invoice) ||
       (!party && !context.lockedCardId) ||
-      !staff),
+      !staff ||
+      (invoiceReturn && !f.immediate)),
   );
   useLayoutEffect(() => {
     const changed = previousOperation.current !== f.operation;
@@ -138,7 +143,8 @@ export function PartyEntryForm({
       ...s,
       account: value.startsWith("card:") ? "" : value,
       cardId: value.startsWith("card:") ? Number(value.slice(5)) : "",
-      settled: paymentMode === "full" ? s.amount : s.settled,
+      immediate: invoice ? Boolean(value) : s.immediate,
+      settled: value ? (paymentMode === "full" ? s.amount : s.settled) : "0",
     }));
   const rank = [
     "payment",
@@ -176,8 +182,79 @@ export function PartyEntryForm({
       />
     </label>
   );
-  const conditions = f.operation && (
+  const extraFields = (
+    <>
+      {hasExtras && (
+        <details
+          className="transaction-more"
+          open={expanded}
+          onToggle={(ev) => setExpanded(ev.currentTarget.open)}
+        >
+          <summary aria-label="Diğer bilgiler" title="Diğer bilgiler">
+            <ChevronDown size={18} />
+          </summary>
+          <div className="transaction-option-fields">
+            {f.cardId && invoice && (
+              <label className="cari-field compact-date">
+                Kart dönem tarihi
+                <DatePicker
+                  value={f.periodDate}
+                  today={data.today}
+                  label="Kart dönem tarihi"
+                  onChange={(v) => change("periodDate", v)}
+                />
+              </label>
+            )}
+            {!party && !context.lockedCardId && (
+              <label className="check-label">
+                <input
+                  type="checkbox"
+                  checked={f.scheduled}
+                  onChange={(e) => change("scheduled", e.target.checked)}
+                />
+                Planlı işlem
+              </label>
+            )}
+            {invoiceReturn &&
+              !f.immediate &&
+              control(
+                "İade yöntemi",
+                f.returnMode,
+                [
+                  ["offset", "Cari hesaptan düş"],
+                  ["later", "Sonra öde / tahsil et"],
+                ],
+                (v) => change("returnMode", v),
+              )}
+            {!staff && (
+              <label className="cari-field">
+                Belge / fatura no
+                <input
+                  name="document"
+                  value={f.document}
+                  maxLength={160}
+                  onChange={(event) => change("document", event.target.value)}
+                />
+              </label>
+            )}
+          </div>
+        </details>
+      )}
+    </>
+  );
+  const conditions = (
     <div className="transaction-conditions">
+      {context.lockedCardId && (
+        <div className="cari-field">
+          <span>Kredi kartı</span>
+          <span className="static-control">
+            {
+              data.cards.find((c) => c.id === Number(context.lockedCardId))
+                ?.name
+            }
+          </span>
+        </div>
+      )}
       {salary &&
         control(
           "Ödeme",
@@ -211,20 +288,23 @@ export function PartyEntryForm({
           Boolean(f.immediate),
           !f.immediate,
         )}
-      {accountRequired &&
+      {(accountRequired || invoice) &&
         !context.lockedCardId &&
         !["card_payment", "cash_advance"].includes(f.operation) &&
         control(
-          "İşlem hesabı *",
+          invoice ? "Ödeme / tahsilat hesabı" : "İşlem hesabı *",
           f.cardId ? "card:" + f.cardId : f.account,
           transfer
             ? accountOptions.filter(([v]) => !String(v).startsWith("card:"))
-            : accountOptions,
+            : accountOptions.map(([v, t]) => [
+                v,
+                !v && invoice ? "Açık hesap · ödeme yok" : t,
+              ]),
           setAccount,
-          true,
+          accountRequired,
           "account",
         )}
-      {partialRequired &&
+      {invoice &&
         money(
           "settled",
           f.operation === "sale" || f.operation === "supplier_return"
@@ -235,11 +315,12 @@ export function PartyEntryForm({
             setPaymentMode("partial");
             change("settled", v);
           },
-          true,
+          partialRequired,
+          !f.immediate,
         )}
       {borcland &&
         control(
-          "Borçlandırma şekli",
+          "Borç ekleme şekli",
           f.operation,
           [
             ["employee_purchase", "İşletmeden alışveriş"],
@@ -290,8 +371,9 @@ export function PartyEntryForm({
           (v) => change(f.operation === "transfer" ? "target" : "account", v),
           true,
         )}
-      {!party &&
+      {!context.lockedPartyId &&
         !context.lockedCardId &&
+        !transfer &&
         control(
           "Cari (isteğe bağlı)",
           f.partyId,
@@ -300,15 +382,25 @@ export function PartyEntryForm({
             ...data.parties.filter((p) => p.active).map((p) => [p.id, p.name]),
           ],
           (v) =>
-            setF((s) => ({
-              ...s,
-              partyId: v,
-              operation: "",
-              immediate: false,
-            })),
+            setF((s) => {
+              const incoming = ["income", "collection"].includes(s.operation);
+              return {
+                ...s,
+                partyId: v,
+                operation: v
+                  ? incoming
+                    ? "collection"
+                    : "payment"
+                  : incoming
+                    ? "income"
+                    : "expense",
+                immediate: false,
+              };
+            }),
           false,
           "partyId",
         )}
+      {extraFields}
     </div>
   );
   return (
@@ -345,16 +437,117 @@ export function PartyEntryForm({
                       }
                       onClick={() => choose(op)}
                     >
-                      {op === "purchase_invoice" ? "Alış" : operations[op]}
+                      {op === "purchase_invoice"
+                        ? "Alış"
+                        : context.settlement && op === "expense"
+                          ? "Ödeme"
+                          : operations[op]}
                     </button>
                   ))}
-              </div>{" "}
+              </div>
+              <div className="transaction-meta">
+                <div className="cari-field compact-date">
+                  <DatePicker
+                    value={f.date}
+                    today={data.today}
+                    max={f.scheduled ? undefined : data.today}
+                    required
+                    label="İşlem tarihi"
+                    iconOnly
+                    textOnly={false}
+                    displayText={
+                      dateSelected
+                        ? new Date(f.date + "T12:00:00Z").toLocaleDateString(
+                            "tr-TR",
+                            { day: "numeric", month: "short", timeZone: "UTC" },
+                          )
+                        : undefined
+                    }
+                    timeValue={f.time}
+                    onTimeChange={(v) => change("time", v)}
+                    onChange={(v) => {
+                      setDateSelected(true);
+                      setF((s) => ({
+                        ...s,
+                        date: v,
+                        periodDate: s.periodDate === s.date ? v : s.periodDate,
+                      }));
+                    }}
+                  />
+                </div>
+                {hasDue && (
+                  <DatePicker
+                    value={f.due}
+                    today={data.today}
+                    label="Vade"
+                    iconOnly
+                    icon={CalendarClock}
+                    onChange={(v) => change("due", v)}
+                  />
+                )}
+                {!hasDue && (
+                  <button
+                    type="button"
+                    className="list-icon"
+                    disabled
+                    aria-label="Vade bu işlemde kullanılmaz"
+                    title="Vade bu işlemde kullanılmaz"
+                  >
+                    <CalendarClock size={18} />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="list-icon"
+                  aria-label="Taksitli işlem"
+                  title="Taksitli işlem"
+                  aria-expanded={Boolean(installmentAnchor)}
+                  data-draft-value={f.installments}
+                  onClick={(ev) =>
+                    setInstallmentAnchor(
+                      installmentAnchor ? null : ev.currentTarget,
+                    )
+                  }
+                >
+                  <CalendarSync size={18} />
+                </button>
+                {installmentAnchor && (
+                  <Popover
+                    anchor={installmentAnchor}
+                    onClose={() => setInstallmentAnchor(null)}
+                    label="Taksitli işlem"
+                  >
+                    {f.cardId && !party && !e.id ? (
+                      control(
+                        "Taksit sayısı",
+                        f.installments,
+                        Array.from({ length: 36 }, (_, i) => [
+                          i + 1,
+                          i ? `${i + 1} taksit` : "Tek çekim",
+                        ]),
+                        (v) => change("installments", Number(v)),
+                      )
+                    ) : (
+                      <p className="cari-hint">
+                        Taksit ayrıntıları yeni kredi kartı harcama/iade
+                        kaydında girilir. Cari ödeme tek kayıttır.
+                      </p>
+                    )}
+                  </Popover>
+                )}
+              </div>
             </div>
             <input
               type="hidden"
               name="operation"
               value={f.operation}
               data-draft-value={f.operation}
+            />
+            <input
+              type="hidden"
+              name="installments"
+              value={f.installments}
+              data-draft-value={f.installments}
             />
             <div className="transaction-values">
               <label className="cari-field">
@@ -377,7 +570,6 @@ export function PartyEntryForm({
                 true,
               )}
             </div>
-            {!invoice && conditions}
             {f.operation === "card_transfer" &&
               control(
                 "Hedef kredi kartı *",
@@ -391,168 +583,7 @@ export function PartyEntryForm({
                 (v) => change("targetCardId", v),
                 true,
               )}
-            <div className="transaction-meta">
-              {invoice && (
-                <label className="settlement-switch">
-                  <input
-                    type="checkbox"
-                    role="switch"
-                    aria-label="Ödeme / tahsilat"
-                    checked={f.immediate}
-                    onChange={(ev) => {
-                      setPaymentMode("full");
-                      setF((v) => ({
-                        ...v,
-                        immediate: ev.target.checked,
-                        settled: v.amount,
-                        account: "",
-                        cardId: context.lockedCardId || "",
-                      }));
-                    }}
-                  />
-                  Ödeme / tahsilat
-                </label>
-              )}
-
-              <div className="cari-field compact-date">
-                <DatePicker
-                  value={f.date}
-                  today={data.today}
-                  max={f.scheduled ? undefined : data.today}
-                  required
-                  label="İşlem tarihi"
-                  iconOnly
-                  textOnly={false}
-                  displayText={
-                    dateSelected
-                      ? new Date(f.date + "T12:00:00Z").toLocaleDateString(
-                          "tr-TR",
-                          { day: "numeric", month: "short", timeZone: "UTC" },
-                        )
-                      : undefined
-                  }
-                  timeValue={f.time}
-                  onTimeChange={(v) => change("time", v)}
-                  onChange={(v) => {
-                    setDateSelected(true);
-                    setF((s) => ({
-                      ...s,
-                      date: v,
-                      periodDate: s.periodDate === s.date ? v : s.periodDate,
-                    }));
-                  }}
-                />
-              </div>
-              {hasDue && (
-                <DatePicker
-                  value={f.due}
-                  today={data.today}
-                  label="Vade"
-                  iconOnly
-                  icon={CalendarClock}
-                  onChange={(v) => change("due", v)}
-                />
-              )}
-              <button
-                type="button"
-                className="list-icon"
-                aria-label="Taksitli işlem"
-                title="Taksitli işlem"
-                aria-expanded={Boolean(installmentAnchor)}
-                data-draft-value={f.installments}
-                onClick={(ev) =>
-                  setInstallmentAnchor(
-                    installmentAnchor ? null : ev.currentTarget,
-                  )
-                }
-              >
-                <CalendarSync size={18} />
-              </button>
-              {installmentAnchor && (
-                <Popover
-                  anchor={installmentAnchor}
-                  onClose={() => setInstallmentAnchor(null)}
-                  label="Taksitli işlem"
-                >
-                  {f.cardId && !party && !e.id ? (
-                    control(
-                      "Taksit sayısı",
-                      f.installments,
-                      Array.from({ length: 36 }, (_, i) => [
-                        i + 1,
-                        i ? `${i + 1} taksit` : "Tek çekim",
-                      ]),
-                      (v) => change("installments", Number(v)),
-                    )
-                  ) : (
-                    <p className="cari-hint">
-                      Taksit ayrıntıları yeni kredi kartı harcama/iade kaydında
-                      girilir. Cari ödeme tek kayıttır.
-                    </p>
-                  )}
-                </Popover>
-              )}
-
-              {hasExtras && (
-                <details
-                  className="transaction-more"
-                  open={expanded}
-                  onToggle={(ev) => setExpanded(ev.currentTarget.open)}
-                >
-                  <summary>Diğer bilgiler</summary>
-                  <div className="transaction-option-fields">
-                    {f.cardId && invoice && (
-                      <label className="cari-field compact-date">
-                        Kart dönem tarihi
-                        <DatePicker
-                          value={f.periodDate}
-                          today={data.today}
-                          label="Kart dönem tarihi"
-                          onChange={(v) => change("periodDate", v)}
-                        />
-                      </label>
-                    )}
-                    {!party && !context.lockedCardId && (
-                      <label className="check-label">
-                        <input
-                          type="checkbox"
-                          checked={f.scheduled}
-                          onChange={(e) =>
-                            change("scheduled", e.target.checked)
-                          }
-                        />
-                        Planlı işlem
-                      </label>
-                    )}
-                    {invoiceReturn &&
-                      !f.immediate &&
-                      control(
-                        "İade yöntemi",
-                        f.returnMode,
-                        [
-                          ["offset", "Cari hesaptan düş"],
-                          ["later", "Sonra öde / tahsil et"],
-                        ],
-                        (v) => change("returnMode", v),
-                      )}
-                    {!staff && (
-                      <label className="cari-field">
-                        Belge / fatura no
-                        <input
-                          name="document"
-                          value={f.document}
-                          maxLength={160}
-                          onChange={(event) =>
-                            change("document", event.target.value)
-                          }
-                        />
-                      </label>
-                    )}
-                  </div>
-                </details>
-              )}
-            </div>
-            {invoice && conditions}
+            {conditions}
             {e.id && (
               <label className="cari-field edit-reason">
                 Değişiklik gerekçesi *

@@ -75,6 +75,12 @@ fs.mkdirSync(out, { recursive: true });
       if (await b.count()) await b.click();
       await p.keyboard.press("Escape");
     };
+    const ensureNew = async () => {
+      if (!(await p.locator(".transaction-form").isVisible()))
+        await p
+          .getByRole("button", { name: "Yeni işlem ekle", exact: true })
+          .click();
+    };
     try {
       await p.goto(process.env.QA_BASE_URL);
       await p.setViewportSize({ width: 320, height: 568 });
@@ -102,9 +108,7 @@ fs.mkdirSync(out, { recursive: true });
       const start = await state(),
         customer = start.parties.find((x) => x.type === "Müşteri" && x.active);
       await p.locator(".party-row").filter({ hasText: customer.name }).click();
-      await p
-        .getByRole("button", { name: "Yeni işlem ekle", exact: true })
-        .waitFor();
+      await p.locator(".transaction-form").waitFor();
       if (
         !(await state()).events.some(
           (e) =>
@@ -113,9 +117,7 @@ fs.mkdirSync(out, { recursive: true });
             !e.cancelled,
         )
       ) {
-        await p
-          .getByRole("button", { name: "Yeni işlem ekle", exact: true })
-          .click();
+        await ensureNew();
         await p
           .locator(".operation-choices")
           .getByRole("button", { name: "Satış", exact: true })
@@ -129,10 +131,7 @@ fs.mkdirSync(out, { recursive: true });
       ok(
         "Customer offers inline creation without a detached dock",
         (await p.locator(".party-heading-actions .primary-button").count()) ===
-          0 &&
-          (await p
-            .getByRole("button", { name: "Yeni işlem ekle", exact: true })
-            .isVisible()),
+          0 && (await p.locator(".transaction-form").isVisible()),
       );
       const headerBalance = await p
           .locator(".party-current-balance")
@@ -260,9 +259,7 @@ fs.mkdirSync(out, { recursive: true });
         ).includes("QA120 işlem yönü düzeltildi"),
       );
       await p.keyboard.press("Escape");
-      await p
-        .getByRole("button", { name: "Yeni işlem ekle", exact: true })
-        .click();
+      await ensureNew();
       await p
         .locator(".ledger-composer input[name=description]")
         .fill("QA125 korunacak taslak");
@@ -284,9 +281,7 @@ fs.mkdirSync(out, { recursive: true });
         .getByRole("button", { name: "Değişikliklerden vazgeç", exact: true })
         .click();
       const createBefore = await state();
-      await p
-        .getByRole("button", { name: "Yeni işlem ekle", exact: true })
-        .click();
+      await ensureNew();
       const draft = p.locator(".ledger-composer");
       await p
         .locator(".operation-choices")
@@ -320,9 +315,7 @@ fs.mkdirSync(out, { recursive: true });
           exact: true,
         })
         .click();
-      await p
-        .getByRole("button", { name: "Yeni işlem ekle", exact: true })
-        .click();
+      await ensureNew();
       await p.locator(".ledger-composer").waitFor();
       ok(
         "Accounts share the default composer and progressive ledger",
@@ -401,9 +394,7 @@ fs.mkdirSync(out, { recursive: true });
       await p
         .getByRole("button", { name: card.name + " hareketleri", exact: true })
         .click();
-      await p
-        .getByRole("button", { name: "Yeni işlem ekle", exact: true })
-        .click();
+      await ensureNew();
       await p.locator(".ledger-composer").waitFor();
       ok(
         "Credit card composer has the displayed card locked",
@@ -509,15 +500,15 @@ fs.mkdirSync(out, { recursive: true });
           .getByRole("button", { name: "Araç kaydı ekle", exact: true })
           .click();
         await p
-          .getByRole("combobox", { name: "Kayıt türü", exact: true })
+          .locator(".vehicle-transaction-form")
+          .getByRole("button", { name: "Bakım", exact: true })
           .click();
-        await p.getByRole("option", { name: "Bakım", exact: true }).click();
         await p.locator("input[name=title]").fill("QA120 bakım kontrolü");
         await p
           .locator(".entry-inline")
           .getByRole("button", { name: "Kaydet", exact: true })
           .click();
-        await p.locator(".entry-inline").waitFor({ state: "hidden" });
+        await p.locator(".vehicle-record").first().waitFor();
       }
       await p.getByRole("button", { name: "İşlemler", exact: true }).click();
       ok(
