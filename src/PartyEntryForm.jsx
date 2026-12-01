@@ -310,7 +310,7 @@ export function PartyEntryForm({
           f.operation === "sale" || f.operation === "supplier_return"
             ? "Şimdi tahsil edilen (TL) *"
             : "Şimdi ödenen (TL) *",
-          paymentMode === "full" ? f.amount : f.settled,
+          f.immediate ? (paymentMode === "full" ? f.amount : f.settled) : "",
           (v) => {
             setPaymentMode("partial");
             change("settled", v);

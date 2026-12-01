@@ -10,7 +10,7 @@ Birim kabulüne tam kronolojiden hesap bakiyesi, iptal/plan dışlama ve giriş 
 
 Fiziksel iOS/Android klavyesi denenmedi. Chromium/WebKit otomasyonu ve visualViewport olay simülasyonu fiziksel cihaz kabulü değildir. Ekranlar sentetiktir; kullanıcının gerçek kayıt içeren video/görselleri depoya eklenmez.
 
-Yerel sonuçlar: 98 birim, 4 worker, 207 API kontrolü; önceki aynı aday çalışmasında 34 migrasyon ve 77 yedek kontrolü geçti. Geniş gerçek API tarayıcı kabulü başarılı; demo 715 mutabakat ve 105 tarayıcı kontrolü geçti. Son Chromium form kabulü 89 kontrol geçti. WebKit önceki adayda 84 kontrol geçti; son ek kontroller ve Windows kabulü CI tarafından yeniden çalıştırılır.
+Yerel sonuçlar: 98 birim, 4 worker, 207 API kontrolü; önceki aynı aday çalışmasında 34 migrasyon ve 77 yedek kontrolü geçti. Geniş gerçek API tarayıcı kabulü başarılı; demo 715 mutabakat ve 105 tarayıcı kontrolü geçti. Son Chromium form kabulü 90 kontrol geçti. WebKit önceki adayda 84 kontrol geçti; son ek kontroller ve Windows kabulü CI tarafından yeniden çalıştırılır.
 
 Güvenlik: cross-spawn 7.0.6 için yeni kritik GHSA-ghv9-86vm-4v8m duyurusu yayını engelledi; yalnız dolaylı geliştirme bağımlılığı 7.1.2’ye güncellendi. Son denetim bilinen açıklık bildirmedi.
 

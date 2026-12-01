@@ -475,6 +475,10 @@ const server = http.createServer((req, res) => {
         .click();
       await form.locator("input[name=reason]").waitFor();
       ok(
+        "Unpaid edit does not suggest an immediate payment",
+        (await form.locator("input[name=settled]").inputValue()) === "",
+      );
+      ok(
         "Edit has fourth reason row and one editor",
         (await p.locator(".transaction-form").count()) === 1,
       );

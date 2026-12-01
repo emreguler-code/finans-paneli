@@ -8,7 +8,7 @@ Güncel kaynak docs/TASARIM-SOZLESMESI.md. Sentetik veriyle derlenmiş uygulama 
 
 390/320 px kabulünde yatay sayfa taşması, kritik eylem kaybı ve 16 px altı giriş yazısı yoktur. Takvim, taslak koruma, düzenleme gerekçesi, ödeme tam/kısmi durumu ve CSV/PDF indirme kontrol edilir. Araçta bulunmayan etiket/ekleyen/bakiye üretilmez; işlem türü ve açıklama ayrı sütunlardır.
 
-Yerel güncel Chromium kabulü 89 kontrol geçti. Motorlar ve Windows kabulü yayın CI kapısıdır; nihai sonuç publication.json içinde kaydedilir. Fiziksel iOS/Android klavye testi yapılmadı; visualViewport simülasyonu fiziksel cihaz testi sayılmaz. Kullanıcı ekran/video verileri depoya alınmaz.
+Yerel güncel Chromium kabulü 90 kontrol geçti. Motorlar ve Windows kabulü yayın CI kapısıdır; nihai sonuç publication.json içinde kaydedilir. Fiziksel iOS/Android klavye testi yapılmadı; visualViewport simülasyonu fiziksel cihaz testi sayılmaz. Kullanıcı ekran/video verileri depoya alınmaz.
 
 final result: local Chromium passed; release CI is a separate gate
 

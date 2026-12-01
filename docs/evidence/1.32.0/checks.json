@@ -70,6 +70,7 @@
       "staff actions stay in form 390",
       "staff fits 320",
       "staff actions stay in form 320",
+      "Unpaid edit does not suggest an immediate payment",
       "Edit has fourth reason row and one editor",
       "Edit preserves operation",
       "Discard starts on safe action",
