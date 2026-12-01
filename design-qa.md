@@ -10,6 +10,6 @@ Güncel kaynak docs/TASARIM-SOZLESMESI.md. Sentetik veriyle derlenmiş uygulama 
 
 Yerel güncel Chromium kabulü 90 kontrol geçti. Motorlar ve Windows kabulü yayın CI kapısıdır; nihai sonuç publication.json içinde kaydedilir. Fiziksel iOS/Android klavye testi yapılmadı; visualViewport simülasyonu fiziksel cihaz testi sayılmaz. Kullanıcı ekran/video verileri depoya alınmaz.
 
-final result: local Chromium passed; release CI is a separate gate
+final result: passed — Windows Firefox/Chromium ve Linux Chromium/WebKit/Firefox 90’ar kontrol; tüm yayın kapıları başarılı.
 
 PDF son görsel kabulü pdf-landscape.png: sekiz sütun A4 yatay, tarihler tek satır, sayılar sağa hizalı, ayırıcılar metnin altında. 76 kayıt dört sayfaya taşar; tüm kayıtları tek sayfaya küçültme uygulanmaz.

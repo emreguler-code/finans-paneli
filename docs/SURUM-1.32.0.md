@@ -13,3 +13,5 @@ Hareket listeleri Tarih / İşlem / Açıklama / Etiket / Ekleyen / Tutar / Baki
 Araç işlemlerinin düzenlemesi üst forma taşındı; ödeme bağlantıları ve tahmini tutar ayrımı korunur. Araç listesi, detay, kayıt türü, bakım/poliçe alanları ve aktiflik yönetimi erişilebilir kalır.
 
 Şema 12 ve finansal işlem kodları değişmedi. Banka/kart/araç hareketleri ikinci kez yaratılmaz. Hosting bağlantısı, kurulum ve canlı veri müdahalesi yapılmaz. Fiziksel telefon testi yapılmadı.
+
+Yayın doğrulandı: [GitHub Release v1.32.0](https://github.com/emreguler-code/finans-paneli/releases/tag/v1.32.0). Windows/Linux kabulü başarılı; dört indirilen varlık ve depodaki hosting ZIP eşliği doğrulandı. Kaynak/CI/checksum kaydı evidence/1.32.0/publication.json içindedir.

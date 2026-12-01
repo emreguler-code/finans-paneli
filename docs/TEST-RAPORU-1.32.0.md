@@ -1,6 +1,6 @@
 # 1.32.0 doğrulama kaydı
 
-1 Aralık 2026. Yayın adayıdır; nihai kaynak/tag, CI ve indirilen varlık eşliği evidence/1.32.0/publication.json içinde kaydedilmeden yayın başarı beyanı sayılmaz.
+1 Aralık 2026. Yayımlandı. Kaynak/tag c239c50d40f9b23eee21a522b3cfbe5b325e6415; Windows/Linux CI 46615102173 başarılı. İndirilen dört varlığın byte/checksum ve depodaki hosting ZIP eşliği evidence/1.32.0/publication.json içinde kayıtlıdır.
 
 Güncel kabul tests/forms132-browser.cjs içinde: varsayılan açık/seçili form, sahte kirli taslak/otomatik klavye olmaması, üç grup/dördüncü gerekçe, kaynak/tam/kısmi ödeme, gerçek Türkiye tarihi, eski kayıtların Bugün olmaması, ortak sütunlar, tek düzenleyici, cari seçerken tahsilatın korunması, hesap/kart/araç varsayılanları, mobil genişlik/odak ve güvenli taslak dönüşü. Önceki tarihsel test dosyası güncel kabul diye sunulmaz.
 
@@ -15,3 +15,7 @@ Yerel sonuçlar: 98 birim, 4 worker, 207 API kontrolü; önceki aynı aday çal�
 Güvenlik: cross-spawn 7.0.6 için yeni kritik GHSA-ghv9-86vm-4v8m duyurusu yayını engelledi; yalnız dolaylı geliştirme bağımlılığı 7.1.2’ye güncellendi. Son denetim bilinen açıklık bildirmedi.
 
 Son tam yerel npm test geçti: ESLint, Stylelint, tüm desteklenen dosyalarda Prettier, üretim derlemesi, 98 birim ve 4 worker kontrolü. Hosting ZIP kurulumu ve eski sürüm üzerine güncelleme kabulü geçti (.qa/7ef878564951).
+
+Nihai CI kabulü: Windows Firefox/Chromium 90’ar; Linux Chromium/WebKit/Firefox 90’ar kontrol. 207 API ve 34 migrasyon kontrolü geçti; yedekleme, geniş gerçek API tarayıcı, çift motor mobil, kapsamlı demo ve paket kurulumu başarılı. Güvenlik denetimi temiz. CI üzerinde üretilen hosting ZIP, commit edilmiş ZIP ile birebir eşleşti. Yayınlanan dört varlık indirilip yerel paketle karşılaştırıldı ve SHA-256 doğrulandı.
+
+[CI](https://github.com/emreguler-code/finans-paneli/actions/runs/46615102173) · [Release](https://github.com/emreguler-code/finans-paneli/releases/tag/v1.32.0). Hosting kurulumu yapılmadı.

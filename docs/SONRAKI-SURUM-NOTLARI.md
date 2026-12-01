@@ -1758,3 +1758,7 @@ Kullanıcı buraya kadar biriken notların kodlanıp yayımlanmasını açıkça
 30 Kasım talimatı kapsamında gerçek gün/demo modu ayrımı, üç/dört gruplu varsayılan açık form, cari türüne uygun işlem seçimi, sürekli ödeme alanları, minimal ayrıntı oku ve sağ alt eylemler uygulandı. Hesap/kart/araç ve Tahsilat ve Ödeme ortak form/sütun düzenini kullanıyor; tek hesap bakiyesi tam kronolojiden hesaplanıyor, desteklenmeyen bakiye/araç alanları üretilmiyor. Güncel tasarım kaynağı TASARIM-SOZLESMESI.md 1.32. Eski analiz planı tarihçedir. 1.32.0 sürüm/test belgeleri hazırlanıyor; yayın yalnız CI ve indirilen varlık doğrulamasından sonra tamamlanmış sayılacak. Fiziksel cihaz testi yapılmadı; hosting bağlantısı yapılmaz.
 
 PDF görsel kabulünde ortak sütunların tarihi daralttığı görüldü. Sekiz ve üzeri sütunda A4 yatay, tarih ve para için asgari genişlik ve metne değmeyen satır ayırıcıları uygulanır.
+
+### 1 Aralık 2026 — 1.32.0 yayın tamamlandı
+
+Kapsam kodlandı; Windows/Linux CI 46615102173 başarılı. Release v1.32.0 kaynak c239c50d40f9b23eee21a522b3cfbe5b325e6415 üzerinden yayımlandı. Hosting ZIP depoda ve Release içinde; dört varlık tekrar indirilerek checksum/byte eşliği doğrulandı. Hosting bağlantısı veya kurulum yapılmadı. Fiziksel cihaz kabulü yapılmadı.
