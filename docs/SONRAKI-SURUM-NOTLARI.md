@@ -1756,3 +1756,5 @@ Kullanıcı buraya kadar biriken notların kodlanıp yayımlanmasını açıkça
 ### 1 Aralık 2026 — 1.32.0 uygulama kaydı
 
 30 Kasım talimatı kapsamında gerçek gün/demo modu ayrımı, üç/dört gruplu varsayılan açık form, cari türüne uygun işlem seçimi, sürekli ödeme alanları, minimal ayrıntı oku ve sağ alt eylemler uygulandı. Hesap/kart/araç ve Tahsilat ve Ödeme ortak form/sütun düzenini kullanıyor; tek hesap bakiyesi tam kronolojiden hesaplanıyor, desteklenmeyen bakiye/araç alanları üretilmiyor. Güncel tasarım kaynağı TASARIM-SOZLESMESI.md 1.32. Eski analiz planı tarihçedir. 1.32.0 sürüm/test belgeleri hazırlanıyor; yayın yalnız CI ve indirilen varlık doğrulamasından sonra tamamlanmış sayılacak. Fiziksel cihaz testi yapılmadı; hosting bağlantısı yapılmaz.
+
+PDF görsel kabulünde ortak sütunların tarihi daralttığı görüldü. Sekiz ve üzeri sütunda A4 yatay, tarih ve para için asgari genişlik ve metne değmeyen satır ayırıcıları uygulanır.

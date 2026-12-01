@@ -17,21 +17,39 @@ export async function reportPdfBytes(report) {
   const ink = rgb(0.125, 0.172, 0.224),
     muted = rgb(0.35, 0.4, 0.47),
     accent = rgb(0.03, 0.5, 0.55);
-  const width = 595,
-    height = 842,
+  // Wide ledgers use landscape A4; dates and financial values keep readable widths.
+  const landscape = report.columns.length >= 8;
+  const width = landscape ? 842 : 595,
+    height = landscape ? 595 : 842,
     margin = 32,
     usable = width - 2 * margin;
-  const weights = report.columns.map((name) =>
-    name === "Açıklama"
-      ? 0.3
-      : name.includes("Tutar") || name.includes("Bakiye")
-        ? 0.15
-        : name === "Etiket"
-          ? 0.1
-          : 0.12,
-  );
-  const total = weights.reduce((a, b) => a + b, 0),
-    sizes = weights.map((w) => (usable * w) / total);
+  const sizes = report.columns.map((name, i) => {
+    if (name === "Açıklama") return 0;
+    const minimum =
+      name === "Tarih" || name === "Dönem"
+        ? 62
+        : name.includes("Tutar") || name.includes("Bakiye")
+          ? 80
+          : name === "İşlem"
+            ? 82
+            : name === "Durum"
+              ? 45
+              : 62;
+    if (!name.includes("Tutar") && !name.includes("Bakiye")) return minimum;
+    return Math.max(
+      minimum,
+      ...report.rows.map(
+        (row) =>
+          font.widthOfTextAtSize(
+            typeof row[i] === "number" ? money(row[i]) : String(row[i] ?? ""),
+            8,
+          ) + 12,
+      ),
+    );
+  });
+  const description = report.columns.indexOf("Açıklama");
+  const remaining = usable - sizes.reduce((sum, size) => sum + size, 0);
+  if (description >= 0) sizes[description] = Math.max(72, remaining);
   let page, y;
   const draw = (text, x, top, size = 9, color = ink) =>
     page.drawText(String(text), { x, y: top, size, font, color });
@@ -115,8 +133,8 @@ export async function reportPdfBytes(report) {
       offset += count;
     }
     page.drawLine({
-      start: { x: margin, y: y + 2 },
-      end: { x: width - margin, y: y + 2 },
+      start: { x: margin, y: y + 14 },
+      end: { x: width - margin, y: y + 14 },
       color: rgb(0.86, 0.89, 0.91),
       thickness: 0.4,
     });
