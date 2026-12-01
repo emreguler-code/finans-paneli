@@ -13,3 +13,5 @@ Personel Borç Ekle/Alacak Ekle kullanır. Avans borçtur. Alacak sebepleri Maa�
 Mobil para alanları decimal inputMode kullanır; klavye kapanınca geçici viewport boşluğu temizlenir. @use-gesture/react ile korumalı dokunmatik geri ve tepede aşağı çekerek yenileme eklenir. Formlar, tablolar, native kenar ve çoklu dokunma kapsam dışında kalır; taslak koruması sürer. Sekmeler kısa opacity efektiyle görünür çubuk konumunu korur; reduced-motion desteklenir. Hesap envanteri dikey dolgusu ve kartın tekrar eden etiketleri azaltılır.
 
 Paket ve yayın durumu [test raporunda](TEST-RAPORU-1.33.0.md) izlenir. Dosyaları yükledikten sonra yönetici update.php üzerinden şema 13'e geçmelidir. Config/veri/yedek paketlenmez. Canlı hosting incelemesi veya yüklemesi yapılmaz. Fiziksel cihaz testi yapılmadı.
+
+Yayın tamamlandı: [GitHub Release](https://github.com/emreguler-code/finans-paneli/releases/tag/v1.33.0), [CI](https://github.com/emreguler-code/finans-paneli/actions/runs/46659512741). Dört varlık indirilip doğrulandı; hosting ZIP depoda ve Release içinde aynıdır.

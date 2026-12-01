@@ -1,0 +1,49 @@
+[
+  {
+    "engine": "firefox",
+    "version": "1.33.0",
+    "emptyUnversionedReproduced": true,
+    "versionedLogin": true,
+    "stylesheetLoaded": true,
+    "apiRequests": 1,
+    "errors": [],
+    "requests": [
+      "/finans/?legacy=1",
+      "/finans/assets/index-B_N_utdx.js",
+      "/finans/assets/index-C4lu4vX6.css",
+      "/finans/assets/boot.js?v=1.33.0",
+      "/favicon.ico",
+      "/finans/",
+      "/finans/assets/boot.js?v=1.33.0",
+      "/finans/assets/index-B_N_utdx.js?v=1.33.0",
+      "/finans/assets/index-C4lu4vX6.css?v=1.33.0",
+      "/finans/assets/Inter-600-ipl4pJhC.ttf",
+      "/finans/assets/Inter-400-BOoJxjxf.ttf",
+      "/finans/api/index.php?action=session&",
+      "/finans/assets/Inter-500-BEYgZTde.ttf"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "version": "1.33.0",
+    "emptyUnversionedReproduced": true,
+    "versionedLogin": true,
+    "stylesheetLoaded": true,
+    "apiRequests": 1,
+    "errors": [],
+    "requests": [
+      "/finans/?legacy=1",
+      "/finans/assets/index-B_N_utdx.js",
+      "/finans/assets/index-C4lu4vX6.css",
+      "/finans/assets/boot.js?v=1.33.0",
+      "/finans/",
+      "/finans/assets/index-B_N_utdx.js?v=1.33.0",
+      "/finans/assets/index-C4lu4vX6.css?v=1.33.0",
+      "/finans/assets/boot.js?v=1.33.0",
+      "/finans/api/index.php?action=session&",
+      "/finans/assets/Inter-600-ipl4pJhC.ttf",
+      "/finans/assets/Inter-400-BOoJxjxf.ttf",
+      "/finans/assets/Inter-500-BEYgZTde.ttf"
+    ]
+  }
+]
