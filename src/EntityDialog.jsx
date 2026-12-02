@@ -1,4 +1,5 @@
-import { Checkbox, Input } from "./components/ui/controls";
+import { PosTags } from "./PosTags";
+import { Input } from "./components/ui/controls";
 import { SelectControl } from "./SelectControl";
 import { EntrySurface } from "./EntrySurface";
 import { BankSelect } from "./BankSelect";
@@ -9,7 +10,7 @@ import { Landmark, History } from "lucide-react";
 import { api, requestId } from "./api";
 import { can, roleName } from "./ui";
 import { DatePicker } from "./DatePicker";
-import { BANKS, PROGRAMS, POS_PROGRAMS } from "./BankCards";
+import { BANKS, PROGRAMS } from "./BankCards";
 import { formatMoneyInput, normalizeMoney } from "./list-utils.mjs";
 import { AuditHistory } from "./AuditHistory";
 import { MoneyInput } from "./MoneyInput";
@@ -396,24 +397,11 @@ export function EntityDialog({ context, data, onClose, onState, notify }) {
                     <p className="cari-hint">
                       Birden fazla banka ve program seçebilirsiniz.
                     </p>
-                    {POS_PROGRAMS.map((option) => (
-                      <label key={option.code} className="check-label">
-                        <Checkbox
-                          checked={form.pos_programs.includes(option.code)}
-                          onCheckedChange={(checked) =>
-                            change(
-                              "pos_programs",
-                              checked
-                                ? [...form.pos_programs, option.code]
-                                : form.pos_programs.filter(
-                                    (code) => code !== option.code,
-                                  ),
-                            )
-                          }
-                        />
-                        {option.label}
-                      </label>
-                    ))}
+                    <PosTags
+                      value={form.pos_programs}
+                      onChange={(v) => change("pos_programs", v)}
+                      parties={data.parties}
+                    />
                   </fieldset>
                   <PartyProfileFields
                     region="aside"

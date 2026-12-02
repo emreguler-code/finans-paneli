@@ -199,6 +199,7 @@ ok('Pre-reset safety snapshot restores all financial data',financial(state())==b
 # Schema 13 roundtrip includes nonempty installment definitions, not only NULL columns.
 code,plan_party=post('party_save',type='Personel',name='QA backup taksit',profile={},opening='0');assert code==200,plan_party
 code,plan=post('event_save',operation='employee_purchase',partyId=plan_party['id'],amount='123,45',settled='0',date=state()['today'],account='',planEnabled=True,partyInstallments=3,partyFirstDate=state()['today'],paymentInstallments=1,paymentFirstDate=state()['today'],paymentPaid=False);assert code==200,plan
+code,pos_party=post('party_save',type='Tedarikçi',name='QA özel POS yedeği',opening='0',pos_programs=['custom:Deniz POS']);assert code==200,pos_party
 plan_baseline=financial(state());code,snapshot=call('backup_create',{});assert code==200,snapshot
 code,plan_blob=call('backup_download',params={'id':snapshot['backup']['id']});assert code==200
 ok('Schema-13 backup contains nonempty installment metadata',any(r.get('table')=='fin_events' and r['row'].get('plan_json') for r in map(json.loads,plan_blob.splitlines())))

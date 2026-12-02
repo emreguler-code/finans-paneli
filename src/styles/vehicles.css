@@ -115,7 +115,7 @@
   display: flex;
   flex-wrap: nowrap;
   overflow: auto;
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .vehicle-records {
   overflow: hidden;
@@ -283,8 +283,8 @@
     gap: 12px;
   }
   .vehicle-record-actions .list-icon {
-    width: 44px;
-    height: 44px;
+    width: var(--control-size);
+    height: var(--control-size);
   }
   .vehicle-records-heading {
     padding: 16px;

@@ -161,7 +161,7 @@
   height: 100%;
   min-height: 250px;
   aspect-ratio: auto;
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   gap: 12px;
   box-sizing: border-box;
 }
@@ -202,8 +202,8 @@
 }
 .account-card-actions .icon-button,
 .summary-band .icon-button {
-  width: 44px;
-  height: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--surface-raised);
@@ -259,19 +259,21 @@
 }
 .plan-period {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px auto;
+  grid-template-columns:
+    var(--control-size) minmax(0, 1fr) var(--control-size)
+    auto;
   gap: 8px;
   min-width: 0;
   align-items: center;
 }
 .plan-period .date-trigger {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .plan-period .text-button {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .plan-views button {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .plan-aside .finance-due {
   min-width: 0;
@@ -313,7 +315,7 @@
   font-size: var(--text-section);
   font-weight: 600;
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .vehicle-summary,
 .vehicle-card,
@@ -343,7 +345,7 @@
 }
 .cari-tabs button {
   flex-shrink: 0;
-  min-height: 44px;
+  min-height: var(--control-size);
   white-space: nowrap;
 }
 .tracking-section-heading,
@@ -459,12 +461,14 @@
     gap: 12px;
   }
   .plan-panel .plan-period {
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-columns: var(--control-size) minmax(0, 1fr) var(
+        --control-size
+      );
     gap: 8px;
     width: 100%;
   }
   .plan-panel .plan-period .date-trigger {
-    min-height: 44px;
+    min-height: var(--control-size);
     font-size: 12px;
     padding: 8px;
     justify-content: center;
@@ -475,14 +479,14 @@
   .plan-panel .plan-period .text-button {
     grid-column: 1/-1;
     justify-self: start;
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .plan-panel .plan-views {
     display: flex;
     width: 100%;
   }
   .plan-panel .plan-views button {
-    min-height: 44px;
+    min-height: var(--control-size);
     flex: 1;
   }
   .plan-summary .summary-value {
@@ -490,7 +494,7 @@
   }
   .cari-tabs button,
   .tracking-section-heading .cari-tabs button {
-    min-height: 44px;
+    min-height: var(--control-size);
     padding: 10px 12px;
     font-size: 14px;
   }
@@ -501,10 +505,10 @@
   .table-footer button,
   .text-button,
   .cari-back {
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .tracking-reminders summary {
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .vehicle-summary,
   .vehicle-card,
@@ -640,6 +644,6 @@
 }
 @media (max-width: 760px) {
   .search-chips > button {
-    min-height: 44px;
+    min-height: var(--control-size);
   }
 }

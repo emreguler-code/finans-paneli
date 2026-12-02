@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 0 4px;
 }
 .ledger-expanded-bar .party-effect-details {
@@ -141,9 +141,9 @@
     margin-left: auto;
   }
   .ledger-expanded-bar .icon-button {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
+    width: var(--control-size);
+    height: var(--control-size);
+    min-height: var(--control-size);
   }
   .layout-shell .ledger-view .ledger-action-row > td {
     padding-top: 0 !important;
@@ -188,7 +188,7 @@
 }
 @media (max-width: 760px) {
   .ledger-load-row button {
-    min-height: 44px;
+    min-height: var(--control-size);
   }
 }
 .vehicle-record-row {
@@ -200,10 +200,10 @@
 }
 @media (max-width: 760px) {
   .layout-shell .ledger-expanded-bar .ledger-actions .icon-button {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-    flex: 0 0 44px;
+    width: var(--control-size);
+    height: var(--control-size);
+    min-height: var(--control-size);
+    flex: 0 0 var(--control-size);
   }
 }
 
@@ -255,7 +255,7 @@
   min-width: 0;
 }
 .status-action-line button {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .status-form .cari-hint {
   margin: 8px 0 0;

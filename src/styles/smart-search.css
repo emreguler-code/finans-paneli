@@ -12,7 +12,7 @@
   grid-template-columns: 18px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control-size);
   width: 100%;
   padding: 0 10px;
   border: 1px solid var(--line);
@@ -118,7 +118,7 @@
   overflow: auto;
 }
 .smart-suggestions [role="listbox"] > button {
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 14px;
@@ -147,7 +147,7 @@
     min-height: 34px;
   }
   .smart-search-controls button {
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .smart-search-controls kbd {
     display: none;

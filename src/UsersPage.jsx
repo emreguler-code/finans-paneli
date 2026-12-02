@@ -22,7 +22,7 @@ export function UsersPage({ data, open }) {
   return (
     <>
       <RecordHost entity="user" />
-      <section className="panel">
+      <section className="panel users-panel">
         <ListTools
           query={query}
           setQuery={setQuery}
@@ -65,8 +65,8 @@ export function UsersPage({ data, open }) {
           </label>
         </ListTools>
         {users.map((u) => (
-          <div className="finance-due" key={u.id}>
-            <div>
+          <div className="user-row" key={u.id}>
+            <div className="user-row-info">
               <strong>{u.short_name}</strong>
               <p>
                 {u.username} · {roleName[u.role]}

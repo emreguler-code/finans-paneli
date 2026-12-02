@@ -21,11 +21,17 @@
   --radius-control: 8px;
   --radius-panel: 12px;
   --radius-dialog: 14px;
-  --control-size: 44px;
+  --control-size: 40px;
+  --control-input: 40px;
+  --control-action: 36px;
+  --panel-inset-y: 12px;
+  --panel-inset-x: 16px;
+  --line-ui: 20px;
+  --line-label: 16px;
   --control-compact: 32px;
   --page-gutter: 32px;
-  --page-gap: 24px;
-  --panel-padding: 24px;
+  --page-gap: 16px;
+  --panel-padding: 16px;
 }
 @media (max-width: 1100px) {
   :root {
@@ -37,5 +43,14 @@
     --page-gutter: 12px;
     --page-gap: 16px;
     --panel-padding: 16px;
+  }
+}
+
+@media (pointer: coarse), (any-pointer: coarse), (max-width: 760px) {
+  :root {
+    --control-size: 44px;
+    --control-action: 44px;
+    --control-input: 44px;
+    --control-compact: 44px;
   }
 }

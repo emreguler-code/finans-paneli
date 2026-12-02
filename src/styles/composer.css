@@ -42,9 +42,9 @@
   right: 16px;
   bottom: 12px;
   z-index: 90;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
+  min-width: var(--control-size);
   background: var(--surface-raised);
   pointer-events: auto;
 }
@@ -81,8 +81,8 @@
 }
 .layout-shell .entry-dock .dock-primary .compact-date,
 .layout-shell .entry-dock .dock-more-field {
-  flex: 0 0 44px;
-  min-width: 44px;
+  flex: 0 0 var(--control-size);
+  min-width: var(--control-size);
 }
 .layout-shell .entry-dock .dock-more {
   margin: 0;
@@ -101,7 +101,7 @@
 }
 .layout-shell .entry-dock .sheet-footer button {
   flex: 0 0 auto;
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .layout-shell .persistent-composer .sheet-footer .secondary-button {
   display: inline-flex;
@@ -166,7 +166,7 @@
   margin-top: 24px;
 }
 .session-skeleton span {
-  height: 44px;
+  height: var(--control-size);
   border-radius: 8px;
   background: var(--line);
 }

@@ -195,6 +195,15 @@ code,r=save_pos(type='Müşteri',pos_programs=[]);ok('Changing supplier type cle
 ok('Non-supplier cannot receive POS metadata',save_pos(pos_programs=['garanti:bonus'])[0]==422)
 ok('POS edits never change balances or create transactions',counts==(len(state()['events']),sum(a['balance_cents'] for a in state()['accounts'])))
 code,r=call('audit',entity='party',id=pos_id);ok('POS changes are recorded in audit history',code==200 and any('pos_programs' in (l['after_json'] or '') for l in r['logs']))
+# Custom POS labels are supplier metadata; canonical names never create financial entities.
+code,r=post('party_save',name='Özel POS',type='Tedarikçi',opening='0',pos_programs=['custom: Deniz   POS ','custom:deniz pos','custom:Garanti Bonus']);assert code==200,r
+custom_pos=entity('parties',r['id'])
+ok('Custom POS normalizes spaces and duplicates and preserves known codes',custom_pos['pos_programs']==['custom:Deniz POS','garanti:bonus'])
+code,r=post('party_save',name='Başka POS',type='Tedarikçi',opening='0',pos_programs=['custom:DENİZ POS']);assert code==200,r
+ok('Previously used POS spelling is reused across suppliers',entity('parties',r['id'])['pos_programs']==['custom:Deniz POS'])
+for invalid in ['custom:', 'custom:'+('a'*81), 'custom:bad:code']:
+ ok('Invalid custom POS is rejected',post('party_save',name='Invalid POS',type='Tedarikçi',opening='0',pos_programs=[invalid])[0]==422)
+ok('POS naming creates no financial movement',counts==(len(state()['events']),sum(a['balance_cents'] for a in state()['accounts'])))
 # Optional link is metadata; setting/clearing it must never move money.
 linked_before=state();test_card=linked_before['cards'][0]
 def save_card_link(value):

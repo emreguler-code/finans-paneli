@@ -52,12 +52,12 @@
   }
   .ledger-mobile-sort .sort-label {
     flex-shrink: 0;
-    min-height: 44px;
+    min-height: var(--control-size);
   }
 }
 
 @media (max-width: 760px) {
   .sort-label {
-    min-height: 44px;
+    min-height: var(--control-size);
   }
 }

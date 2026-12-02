@@ -1,3 +1,4 @@
+import { posLabel } from "./pos-tags.mjs";
 import { RecordHost } from "./InlineRecords";
 import { useState, useId } from "react";
 import { MonitorCheck, ChevronRight, Copy, Check } from "lucide-react";
@@ -6,7 +7,6 @@ import { PartyMonthlySummary } from "./PartyMonthlySummary";
 import { CheckCircle2, Clock, Info, AlertCircle } from "lucide-react";
 import { fmt, can } from "./ui";
 import { dateLabel } from "./DatePicker";
-import { POS_PROGRAMS } from "./BankCards";
 import bonusLogo from "./assets/pos/bonus.png";
 import worldLogo from "./assets/pos/world.webp";
 import axessLogo from "./assets/pos/axess.png";
@@ -70,14 +70,14 @@ export function PartyContext({ party, data, open }) {
                   className={"supplier-pos-logo " + bank}
                   key={code}
                   role="img"
-                  aria-label={
-                    POS_PROGRAMS.find((p) => p.code === code)?.label || code
-                  }
-                  title={
-                    POS_PROGRAMS.find((p) => p.code === code)?.label || code
-                  }
+                  aria-label={posLabel(code)}
+                  title={posLabel(code)}
                 >
-                  <img src={posLogos[program]} alt="" />
+                  {posLogos[program] && bank !== "custom" ? (
+                    <img src={posLogos[program]} alt="" />
+                  ) : (
+                    <span className="pos-custom-name">{posLabel(code)}</span>
+                  )}
                 </span>
               );
             })}

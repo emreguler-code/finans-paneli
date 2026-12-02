@@ -101,7 +101,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 22px;
+  padding: 8px var(--panel-inset-x);
   border-top: 1px solid var(--line);
   width: 100%;
   text-align: left;
@@ -518,7 +518,7 @@ button:disabled {
     max-width: 440px;
     margin: auto;
     min-width: 0;
-    padding: 24px;
+    padding: var(--panel-inset-y) var(--panel-inset-x);
   }
   .auth-panel form {
     min-width: 0;
@@ -565,7 +565,7 @@ button:disabled {
   body .auth-shell .auth-panel {
     width: 100%;
     max-width: 440px;
-    padding: 24px;
+    padding: var(--panel-inset-y) var(--panel-inset-x);
     min-width: 0;
   }
 }
@@ -627,7 +627,7 @@ button:disabled {
   margin-bottom: 12px;
 }
 .pos-options .check-label {
-  min-height: 44px;
+  min-height: var(--control-size);
   margin: 0;
 }
 .pos-options .cari-hint {
@@ -673,7 +673,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
+  min-height: var(--control-size);
   cursor: pointer;
   font-size: var(--text-body);
   font-weight: 500;
@@ -745,7 +745,7 @@ button:disabled {
   z-index: 5;
 }
 .discard-confirm button {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .finance-sheet .entry-section .cari-hint {
   margin: 8px 0 16px;
@@ -753,10 +753,10 @@ button:disabled {
 .finance-sheet .entry-section input:not([type="checkbox"]),
 .finance-sheet .entry-section select {
   font-size: var(--text-body);
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .entry-form .sheet-scroll {
-  scroll-padding: 20px;
+  scroll-padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .entry-form .cari-fold > summary {
   font-size: var(--text-body);
@@ -780,7 +780,7 @@ button:disabled {
     padding: 12px 16px;
   }
   .discard-confirm {
-    padding: 24px;
+    padding: var(--panel-inset-y) var(--panel-inset-x);
   }
 }
 

@@ -7,7 +7,7 @@ import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 export const cn = (...values) => twMerge(clsx(values));
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-[var(--control-size)] items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -29,7 +29,7 @@ export function Input({ className, ...props }) {
     <input
       data-slot="input"
       className={cn(
-        "h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 text-base md:text-sm text-[var(--ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50",
+        "h-[var(--control-size)] w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 text-base md:text-sm text-[var(--ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50",
         className,
       )}
       {...props}
@@ -80,7 +80,7 @@ export function AccordionSection({ title, summary, open, region, children }) {
         className="entry-section entry-fold"
       >
         <AccordionPrimitive.Header>
-          <AccordionPrimitive.Trigger className="entry-fold-trigger group flex min-h-11 w-full items-center gap-2 text-left text-sm font-medium">
+          <AccordionPrimitive.Trigger className="entry-fold-trigger group flex min-h-[var(--control-size)] w-full items-center gap-2 text-left text-sm font-medium">
             <span>{title}</span>
             {summary && (
               <small className="ml-auto text-xs text-[var(--muted)]">

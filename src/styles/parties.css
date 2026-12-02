@@ -156,7 +156,7 @@
   text-align: right;
 }
 .cari-table td {
-  padding: 18px 22px;
+  padding: 8px var(--panel-inset-x);
   border-top: 1px solid var(--palette-eaf0f2);
   font-size: var(--text-body);
   vertical-align: middle;
@@ -250,7 +250,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding: 18px 22px;
+  padding: 8px var(--panel-inset-x);
   border-top: 1px solid var(--line);
   font-size: var(--text-small);
   color: var(--muted);
@@ -318,7 +318,7 @@
   font-size: var(--text-body);
 }
 .cari-info {
-  padding: 24px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .cari-info dl {
   margin-top: 20px;

@@ -1,6 +1,6 @@
-# Finans Paneli 1.33.0
+# Finans Paneli 1.34.0
 
-1.33.0: Kompakt shadcn/ui + Tailwind formlar, açık kalan yeni kayıt alanı, personel Borç Ekle/Alacak Ekle ve bağımsız cari/ödeme taksit planları. [Kapsam](docs/SURUM-1.33.0.md) · [Doğrulama](docs/TEST-RAPORU-1.33.0.md).
+1.34.0: Kaynak temelli ortak kompakt ölçüler, tablet form/liste düzeni, önizleme-hata-başarı akışı, POS etiketleri ve kullanıcı listesi düzeltmesi. [Kapsam](docs/SURUM-1.34.0.md) · [Doğrulama](docs/TEST-RAPORU-1.34.0.md).
 
 1.28.0: Üstte ortak kompakt işlem ekleme/düzenleme formu, yeniden eskiye işlem sırası, kart içinde cari bilgisi düzenleme, gerçek hafta personel takvimi ve yalnız hamburger ile mobil gezinme. [Kapsam](docs/SURUM-1.28.0.md) · [Doğrulama](docs/TEST-RAPORU-1.28.0.md).
 

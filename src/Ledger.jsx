@@ -322,6 +322,12 @@ export function Ledger({
           />
         )}
         <div className="cari-table-scroll">
+          <div className="mobile-ledger-head" aria-hidden="true">
+            <span>Tarih</span>
+            <span>İşlem / Açıklama / Etiket</span>
+            <span>Ekleyen</span>
+            <span>Tutar{hasBalance ? " / Bakiye" : ""}</span>
+          </div>
           <table
             role="table"
             className={
@@ -368,50 +374,74 @@ export function Ledger({
                       }}
                     >
                       <td className="mobile-ledger-cell" colSpan={columns}>
-                        <div className="mobile-txn-top">
-                          <div>
-                            <span className="mobile-txn-kind">
-                              <Badge
-                                kind={operationLabel(e)}
-                                effect={amount(e)}
-                                neutral={Boolean(e.cancelled)}
-                              />
-                            </span>
+                        <div className="mobile-movement">
+                          <div className="mobile-movement-date">
                             <MovementDate
                               event={e}
                               today={data.today}
                               active={active}
                             />
                           </div>
-                          <strong className="money-nowrap">
-                            <SignedAmount
-                              value={amount(e)}
-                              inactive={e.cancelled}
-                            />
-                          </strong>
-                        </div>
-                        {e.description && (
-                          <p className="mobile-txn-description">
-                            {e.description}
-                          </p>
-                        )}
-                        {active && (
-                          <div className="mobile-txn-details">
-                            <span>
-                              {e.tag || "Genel"} · {e.creator || "Önceki kayıt"}
-                              {!party && (
-                                <small>
-                                  {accountLabel(e)}
-                                  {e.party_name ? " · " + e.party_name : ""}
-                                  {e.period_date &&
-                                  e.period_date !== e.event_date
-                                    ? " · Dönem " + dateLabel(e.period_date)
-                                    : ""}
-                                </small>
-                              )}
-                            </span>
+                          <div className="mobile-movement-info">
+                            <div className="mobile-movement-labels">
+                              <Badge
+                                kind={
+                                  operationLabel(e) === "Alacak Ekle"
+                                    ? "Alacak"
+                                    : operationLabel(e) === "Borç Ekle"
+                                      ? "Borç"
+                                      : operationLabel(e)
+                                }
+                                effect={amount(e)}
+                                neutral={Boolean(e.cancelled)}
+                              />
+                              <span className="expense-tag">
+                                {e.tag || "Genel"}
+                              </span>
+                            </div>
+                            <p className="mobile-txn-description">
+                              {e.description ||
+                                (!party ? operationLabel(e) : "")}
+                            </p>
+                            {!party && (
+                              <small>
+                                {accountLabel(e)}
+                                {e.party_name ? " · " + e.party_name : ""}
+                                {e.period_date && e.period_date !== e.event_date
+                                  ? " · Dönem " + dateLabel(e.period_date)
+                                  : ""}
+                              </small>
+                            )}
                           </div>
-                        )}
+                          <span className="mobile-movement-creator">
+                            {e.creator || "Önceki kayıt"}
+                          </span>
+                          <div className="mobile-movement-money">
+                            <strong className="money-nowrap">
+                              <SignedAmount
+                                value={amount(e)}
+                                inactive={e.cancelled}
+                              />
+                            </strong>
+                            {hasBalance && (
+                              <small
+                                className={tone(
+                                  party
+                                    ? e.party_balance
+                                    : accountBalances.get(e.id),
+                                )}
+                              >
+                                Bakiye:{" "}
+                                {fmt(
+                                  party
+                                    ? e.party_balance
+                                    : accountBalances.get(e.id),
+                                )}{" "}
+                                TL
+                              </small>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td data-label="Tarih" className="cari-date">
                         {
@@ -425,7 +455,13 @@ export function Ledger({
                       <td data-label="İşlem">
                         {
                           <Badge
-                            kind={operationLabel(e)}
+                            kind={
+                              operationLabel(e) === "Alacak Ekle"
+                                ? "Alacak"
+                                : operationLabel(e) === "Borç Ekle"
+                                  ? "Borç"
+                                  : operationLabel(e)
+                            }
                             effect={amount(e)}
                             neutral={Boolean(
                               e.cancelled ||

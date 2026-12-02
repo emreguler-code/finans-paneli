@@ -66,7 +66,7 @@ body:has(.layout-shell) {
 }
 
 .layout-shell .sidebar button {
-  min-height: 44px;
+  min-height: var(--control-size);
   flex-shrink: 0;
 }
 
@@ -186,9 +186,9 @@ body:has(.layout-shell) {
 
 .layout-shell .page-search-row button {
   flex-shrink: 0;
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
+  width: var(--control-size);
+  min-width: var(--control-size);
+  height: var(--control-size);
 }
 
 .layout-shell .topbar .date-label {
@@ -197,9 +197,9 @@ body:has(.layout-shell) {
 }
 
 .layout-shell .shell-menu-button {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
+  min-width: var(--control-size);
   flex-shrink: 0;
 }
 
@@ -212,7 +212,7 @@ body:has(.layout-shell) {
   display: flex;
   gap: 12px;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--control-size);
   text-align: left;
   padding: 10px;
   border-radius: var(--radius-control);
@@ -246,7 +246,7 @@ body:has(.layout-shell) {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-gutter: stable;
-  scroll-padding: 24px;
+  scroll-padding: var(--panel-inset-y) var(--panel-inset-x);
   scroll-padding-block: var(--shell-header-height)
     calc(16px + var(--keyboard-inset, 0px));
   overscroll-behavior: contain;
@@ -386,8 +386,8 @@ body:has(.layout-shell) {
 
 .layout-shell .entry-dock .dock-primary .compact-date,
 .layout-shell .entry-dock .dock-more-field {
-  flex: 0 0 44px;
-  min-width: 44px;
+  flex: 0 0 var(--control-size);
+  min-width: var(--control-size);
 }
 
 .layout-shell .entry-dock .sheet-footer {
@@ -709,7 +709,7 @@ body:has(.layout-shell) {
   z-index: var(--layer-confirmation, 300);
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   height: 100dvh;
   top: var(--visible-top, 0px);
 }
@@ -734,7 +734,7 @@ body:has(.layout-shell) {
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius-dialog);
-  padding: 24px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   box-shadow: 0 12px 32px var(--palette-202c3918);
 }
 
@@ -755,7 +755,7 @@ body:has(.layout-shell) {
 }
 
 .confirmation-actions button {
-  min-height: 44px;
+  min-height: var(--control-size);
   flex: 1 1 160px;
   white-space: normal;
 }

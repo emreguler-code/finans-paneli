@@ -286,7 +286,7 @@
     padding: 16px;
   }
   .layout-shell .party-heading-row {
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: var(--control-size) minmax(0, 1fr);
     gap: 8px 12px;
   }
   .layout-shell .party-balance-and-actions {

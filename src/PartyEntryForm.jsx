@@ -1,4 +1,5 @@
-import { Button, Input, Alert } from "./components/ui/controls";
+import { SaveNotice } from "./SaveNotice";
+import { Button, Input } from "./components/ui/controls";
 import { InstallmentPlanFields } from "./InstallmentPlanFields";
 import { fmt } from "./ui";
 import { transactionPreview } from "./transaction-preview.mjs";
@@ -34,6 +35,8 @@ export function PartyEntryForm({
   onClose,
   busy,
   error,
+  feedback,
+  clearError,
   invoice,
   invoiceReturn,
   borcland,
@@ -41,6 +44,8 @@ export function PartyEntryForm({
   opts,
   effect,
 }) {
+  const [validation, setValidation] = useState("");
+  const mainRef = useRef(null);
   const [expanded, setExpanded] = useState(false),
     [attention, setAttention] = useState(false),
     [dateSelected, setDateSelected] = useState(
@@ -49,6 +54,7 @@ export function PartyEntryForm({
   const previousOperation = useRef(null);
   const [installmentAnchor, setInstallmentAnchor] = useState(null);
   useEffect(() => {
+    setValidation("");
     setDateSelected(Boolean(e.id || context.initial?.date));
     setExpanded(false);
     previousOperation.current = null;
@@ -82,7 +88,17 @@ export function PartyEntryForm({
   useLayoutEffect(() => {
     const changed = previousOperation.current !== f.operation;
     previousOperation.current = f.operation;
-    if (changed) setExpanded(false);
+    if (changed) {
+      setExpanded(false);
+      if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+        const node = mainRef.current?.querySelector(".transaction-conditions");
+        node?.getAnimations().forEach((a) => a.cancel());
+        node?.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+          duration: 180,
+          easing: "ease-out",
+        });
+      }
+    }
     setAttention(Boolean(missing));
     const timer = setTimeout(() => setAttention(false), 750);
     return () => clearTimeout(timer);
@@ -432,9 +448,22 @@ export function PartyEntryForm({
       busy={busy}
       autoFocus={false}
     >
-      <EntryForm id={formId} onSubmit={save} className="transaction-form">
+      <EntryForm
+        id={formId}
+        onSubmit={save}
+        className="transaction-form"
+        data-save-phase={feedback.phase}
+        aria-busy={busy}
+        onValidation={setValidation}
+        onEdit={clearError}
+        hideSummary
+      >
         <div className="sheet-scroll">
-          <div className="transaction-main">
+          <div
+            className="transaction-main"
+            ref={mainRef}
+            inert={busy ? true : undefined}
+          >
             <div className="transaction-heading">
               <h2>{e.id ? "İşlemi düzenle" : "Yeni işlem"}</h2>
               <div
@@ -661,17 +690,8 @@ export function PartyEntryForm({
                 />
               </label>
             )}
-            {error && (
-              <p className="cari-error" role="alert">
-                {error}
-              </p>
-            )}{" "}
           </div>
-          <aside
-            className="transaction-preview"
-            aria-label="İşlemin etkisi"
-            role="status"
-          >
+          <aside className="transaction-preview" aria-label="İşlemin etkisi">
             <h3>İşlemin etkisi</h3>
             {party && (
               <BalancePreview
@@ -682,9 +702,7 @@ export function PartyEntryForm({
               />
             )}
             <p>{f.operation ? effect() : "Başlamak için işlem seçin."}</p>
-            <Alert className="preview-notice">
-              Önizleme · Kaydedilmedi
-            </Alert>{" "}
+            <SaveNotice phase={feedback.phase} error={validation || error} />
             <div className="sheet-footer">
               <Button
                 variant="outline"
@@ -704,12 +722,7 @@ export function PartyEntryForm({
                 aria-label={e.id ? "Değişiklikleri kaydet" : "İşlemi kaydet"}
                 form={formId}
                 className="primary-button"
-                disabled={
-                  busy ||
-                  !f.operation ||
-                  !f.amount ||
-                  Number(f.amount.replaceAll(".", "").replace(",", ".")) <= 0
-                }
+                disabled={busy || !f.operation}
               >
                 {busy ? (
                   <LoaderCircle className="loading-spinner" size={16} />

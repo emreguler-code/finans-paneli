@@ -407,23 +407,7 @@ function saveEntity(PDO $db, string $entity, array $b): array
             : ($v["type"] === "Tedarikçi"
                 ? json_decode($old["pos_programs"] ?? "[]", true)
                 : []);
-        if (!is_array($pos) || !array_is_list($pos) || count($pos) > 3) {
-            throw new DomainException("POS cihazı seçimlerini kontrol edin.");
-        }
-        foreach ($pos as $program) {
-            if (
-                !is_string($program) ||
-                !in_array(
-                    $program,
-                    ["garanti:bonus", "akbank:axess", "yapikredi:world"],
-                    true,
-                )
-            ) {
-                throw new DomainException(
-                    "Geçersiz POS banka / program seçimi.",
-                );
-            }
-        }
+        $pos = normalizePosTags($db, $pos);
         if ($v["type"] !== "Tedarikçi" && $pos) {
             throw new DomainException(
                 "POS cihazı bilgileri yalnız tedarikçiler içindir.",

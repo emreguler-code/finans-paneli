@@ -136,7 +136,7 @@ form select,
   border: 1px solid var(--control-border);
   border-radius: 8px;
   background: var(--surface-raised);
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 0 12px;
   display: flex;
   align-items: center;
@@ -178,9 +178,9 @@ form select,
   overflow-wrap: anywhere;
 }
 .page-title > .primary-button.icon-only {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
+  min-width: var(--control-size);
   padding: 0;
   flex-shrink: 0;
 }
@@ -309,7 +309,7 @@ form select,
     font-size: 16px;
   }
   .page-search-row .search-submit {
-    min-width: 44px;
+    min-width: var(--control-size);
     padding: 0 8px;
   }
   .search-chips > button {
@@ -456,7 +456,7 @@ form select,
   align-items: center;
   gap: 12px;
   padding: 0;
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .topbar .date-label {
   display: block;
@@ -471,8 +471,8 @@ form select,
   display: block;
 }
 .page-search-row .cari-search {
-  height: 44px;
-  min-height: 44px;
+  height: var(--control-size);
+  min-height: var(--control-size);
   margin: 0;
 }
 .page-search-row .cari-search input {
@@ -494,8 +494,8 @@ form select,
 }
 .page-search-row > .list-icon,
 .page-search-row > .search-submit {
-  height: 44px;
-  min-height: 44px;
+  height: var(--control-size);
+  min-height: var(--control-size);
   margin: 0;
 }
 .content-tools {
@@ -517,9 +517,9 @@ form select,
   padding: 0;
 }
 .content-tools .list-icon {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
+  min-height: var(--control-size);
 }
 .account-title-actions .content-tools {
   width: auto;
@@ -544,7 +544,7 @@ form select,
   }
   .topbar .top-actions {
     flex: 0 0 auto;
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .page-search-row kbd {
     display: none;
@@ -754,7 +754,7 @@ form select,
   padding: 0 6px;
 }
 .tracking-options .check-label {
-  min-height: 44px;
+  min-height: var(--control-size);
   margin: 0;
 }
 .tracking-payment-list {
@@ -789,7 +789,7 @@ form select,
   gap: 20px;
 }
 .vehicle-card {
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .vehicle-card header,
 .vehicle-summary > div:first-child,
@@ -820,7 +820,7 @@ form select,
   color: var(--muted);
 }
 .vehicle-summary {
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   position: relative;
 }
 .vehicle-summary > .card-local-actions {
@@ -863,7 +863,7 @@ form select,
   align-self: flex-start;
 }
 .vehicle-record {
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -910,7 +910,7 @@ form select,
   margin-top: 5px;
 }
 .campaign-details {
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .campaign-details h2 {
   font-size: 20px;
@@ -934,7 +934,7 @@ form select,
   flex-shrink: 0;
 }
 .tracking-recommendations {
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .tracking-recommendation-fields {
   display: grid;

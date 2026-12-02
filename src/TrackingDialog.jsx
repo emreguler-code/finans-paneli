@@ -1,3 +1,5 @@
+import { SaveNotice } from "./SaveNotice";
+import { useSaveFeedback } from "./useSaveFeedback";
 import { SelectControl } from "./SelectControl";
 import { EntrySurface } from "./EntrySurface";
 import { EntryForm, FormSection } from "./EntryForm";
@@ -105,6 +107,8 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
     [busy, setBusy] = useState(false),
     [paymentSearch, setPaymentSearch] = useState(""),
     [tagText, setTagText] = useState((item.tags || []).join(", "));
+  const feedback = useSaveFeedback();
+  const [validation, setValidation] = useState("");
   const change = (key, value) => setForm((f) => ({ ...f, [key]: value }));
   const field = (key, label, type = "text", required = false) => (
     <label
@@ -197,6 +201,7 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
     e.preventDefault();
     if (busy || readOnly) return;
     setBusy(true);
+    feedback.setPhase("saving");
     setError("");
     try {
       const body = {
@@ -224,33 +229,37 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
       onState(r.state);
       notify("Kayıt tamamlandı", form.name || form.title || "");
       if (entity === "vehicle_record" && !editing) {
-        setForm((old) => ({
-          ...old,
-          requestId: requestId(),
-          title: "",
-          company: "",
-          km: String(
-            data.vehicles?.find((v) => v.id === Number(old.vehicle_id))?.km ||
-              0,
-          ),
-          next_km: "0",
-          estimated: false,
-          amount: "0",
-          notes: "",
-          policy_no: "",
-          date: data.today,
-          end_date: "",
-          next_date: "",
-          due_date: "",
-          payment_events: [],
-          installments: [],
-          reason: "",
-        }));
+        await feedback.complete(() => {
+          setForm((old) => ({
+            ...old,
+            requestId: requestId(),
+            title: "",
+            company: "",
+            km: String(
+              data.vehicles?.find((v) => v.id === Number(old.vehicle_id))?.km ||
+                0,
+            ),
+            next_km: "0",
+            estimated: false,
+            amount: "0",
+            notes: "",
+            policy_no: "",
+            date: data.today,
+            end_date: "",
+            next_date: "",
+            due_date: "",
+            payment_events: [],
+            installments: [],
+            reason: "",
+          }));
+          setValidation("");
+        });
       } else onClose();
     } catch (e) {
       setError(e.message);
     } finally {
       setBusy(false);
+      feedback.setPhase((p) => (p === "saving" ? "preview" : p));
     }
   }
   const title =
@@ -280,9 +289,13 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
         <EntryForm
           onSubmit={save}
           className="transaction-form vehicle-transaction-form"
+          data-save-phase={feedback.phase}
+          onValidation={setValidation}
+          onEdit={() => setError("")}
+          hideSummary
         >
           <div className="sheet-scroll">
-            <div className="transaction-main">
+            <div className="transaction-main" inert={busy ? true : undefined}>
               <div className="transaction-heading">
                 <h2>{editing ? "İşlemi düzenle" : "Yeni işlem"}</h2>
                 <div
@@ -520,11 +533,6 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
                   />
                 </label>
               )}
-              {error && (
-                <p className="cari-error" role="alert">
-                  {error}
-                </p>
-              )}
             </div>
             <aside className="transaction-preview">
               <h3>İşlemin etkisi</h3>
@@ -534,10 +542,12 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
                   : "Araç kaydı güncellenir. Yalnız bağlanan mevcut ödemeler hesaba katılır; ikinci ödeme oluşturulmaz."}
               </p>
               <small>{form.payment_events.length} bağlı ödeme</small>
+              <SaveNotice phase={feedback.phase} error={validation || error} />
               <div className="sheet-footer">
                 <button
                   type="button"
                   className="secondary-button"
+                  disabled={busy}
                   onClick={onClose}
                 >
                   Vazgeç

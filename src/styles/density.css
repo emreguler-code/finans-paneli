@@ -1,0 +1,554 @@
+/* Shared content-derived density roles. 4px grid, semantic 4/8/16 spacing. */
+button {
+  --control-size: var(--control-action);
+}
+.list-icon,
+.icon-button,
+.operation-choices button,
+.entry-fold-trigger {
+  --control-size: var(--control-compact);
+}
+h2,
+h3 {
+  line-height: var(--line-ui);
+}
+.layout-shell .primary-button,
+.layout-shell .secondary-button {
+  min-height: var(--control-action);
+  padding: 4px 12px;
+  line-height: 20px;
+}
+.layout-shell .list-icon,
+.layout-shell .icon-button {
+  width: var(--control-compact);
+  height: var(--control-compact);
+  min-height: var(--control-compact);
+  min-width: var(--control-compact);
+  padding: 6px;
+}
+.layout-shell .cari-field {
+  line-height: var(--line-label);
+  gap: 4px;
+}
+.layout-shell .operation-choices button {
+  min-height: var(--control-compact);
+  padding: 4px 10px;
+  line-height: 20px;
+}
+.layout-shell .entry-fold-trigger {
+  min-height: var(--control-compact);
+}
+.layout-shell .main-content {
+  scroll-padding: 16px;
+}
+.layout-shell .content-frame {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.layout-shell .party-identity-summary {
+  padding: 12px 16px;
+}
+.layout-shell .party-heading-name h1 {
+  line-height: 32px;
+  margin: 0;
+}
+.layout-shell .party-heading-name {
+  gap: 4px;
+}
+.layout-shell .context-block {
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.layout-shell .context-block h3 {
+  margin-bottom: 8px;
+}
+.layout-shell .context-card,
+.layout-shell .party-monthly {
+  padding: 12px 16px;
+}
+.layout-shell .context-card h2,
+.layout-shell .party-monthly h2 {
+  margin-bottom: 8px;
+}
+.layout-shell .context-card h3 {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.layout-shell .topbar-inner {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.layout-shell .shell-nav-link {
+  min-height: var(--control-action);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.layout-shell .shell-brand {
+  margin-bottom: 16px;
+}
+.layout-shell .choice-trigger {
+  min-height: var(--control-size);
+  height: var(--control-size);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  line-height: 20px;
+}
+.layout-shell .choice-option {
+  min-height: var(--control-compact);
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.layout-shell .copy-value {
+  padding: 6px;
+}
+.layout-shell .party-context .entry-section-fields:has(.pos-options) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.layout-shell
+  .party-context
+  .entry-section-fields:has(.pos-options)
+  > fieldset {
+  grid-column: 1/-1;
+}
+.pos-tag-field {
+  width: 100%;
+  min-width: 0;
+}
+.pos-tag-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--control-size);
+  padding: 4px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+}
+.pos-tag-control:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pos-tag-control input {
+  flex: 1 1 180px;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  min-height: var(--control-compact);
+  outline: none;
+}
+.pos-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  padding: 0 4px 0 8px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 12px;
+}
+.pos-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-compact);
+  min-height: var(--control-compact);
+}
+.pos-custom-name {
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.user-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+}
+.user-row-info {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.user-row-info p {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.user-row > .record-inline-host:empty {
+  display: none;
+}
+.user-row > .record-inline-host:not(:empty) {
+  flex: 1 0 100%;
+  width: 100%;
+}
+.layout-shell .transaction-form .sheet-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 16px;
+  align-items: stretch;
+}
+.layout-shell .transaction-form .transaction-main {
+  gap: 8px;
+}
+.layout-shell .transaction-form .transaction-values {
+  column-gap: 8px;
+  row-gap: 4px;
+}
+.layout-shell .transaction-values > .cari-field {
+  gap: 4px;
+  line-height: 16px;
+}
+.layout-shell .transaction-heading {
+  gap: 8px;
+  align-items: center;
+}
+.layout-shell .transaction-heading h2 {
+  line-height: 20px;
+}
+.layout-shell .transaction-conditions {
+  gap: 4px 8px;
+  align-content: start;
+  min-height: calc(20px + var(--control-size));
+}
+.layout-shell .transaction-conditions:has(.transaction-more) {
+  padding: 0;
+}
+.layout-shell .transaction-conditions > .transaction-more {
+  display: block;
+  position: static;
+  grid-column: 1/-1;
+}
+.layout-shell .transaction-conditions > .transaction-more > summary {
+  position: static;
+  transform: none;
+  width: var(--control-compact);
+  min-height: 24px;
+  height: 24px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.layout-shell .transaction-option-fields {
+  margin-top: 4px;
+  gap: 8px;
+}
+.layout-shell .transaction-preview {
+  display: flex;
+  order: initial;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+  padding: 0 0 0 16px;
+  gap: 4px;
+  line-height: 16px;
+}
+.layout-shell .transaction-preview h3 {
+  line-height: 20px;
+  margin: 0;
+}
+.layout-shell .transaction-preview dl {
+  display: block;
+  margin: 0;
+}
+.layout-shell .transaction-preview dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin: 0;
+  min-height: 20px;
+  line-height: 20px;
+}
+.layout-shell .transaction-preview .preview-result {
+  padding: 0;
+  min-height: 24px;
+  line-height: 24px;
+}
+.layout-shell .transaction-preview p {
+  line-height: 16px;
+  margin: 0;
+}
+.layout-shell .transaction-preview > .sheet-footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.preview-notice {
+  min-height: 28px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.preview-notice[data-state="preview"] {
+  color: var(--status-warning);
+  background: var(--palette-fbf0db);
+}
+.preview-notice[data-state="error"] {
+  color: var(--red);
+  background: var(--palette-faecec);
+}
+.preview-notice[data-state="saved"] {
+  color: var(--green);
+  background: var(--palette-e5f3ed);
+}
+.preview-notice[data-state="saving"],
+.preview-notice[data-state="resetting"] {
+  color: var(--muted);
+  background: var(--surface-page);
+}
+.transaction-form[data-save-phase="resetting"] .transaction-main {
+  animation: form-reset 160ms ease-out;
+}
+@keyframes form-reset {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+.mobile-ledger-head {
+  display: none;
+}
+@container (width < 900px) {
+  .layout-shell .transaction-form .transaction-values {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .layout-shell .transaction-values > .cari-field:first-child {
+    grid-column: 1/-1;
+  }
+}
+@container (width < 640px) {
+  .layout-shell .transaction-form .sheet-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .layout-shell .transaction-preview {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 8px 0 0;
+  }
+  .layout-shell .transaction-preview > .sheet-footer {
+    margin-top: 0;
+  }
+}
+@media (pointer: coarse), (any-pointer: coarse), (max-width: 760px) {
+  .layout-shell .transaction-conditions > .transaction-more > summary {
+    min-height: 44px;
+    height: 44px;
+  }
+  .layout-shell .date-days button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transaction-form[data-save-phase="resetting"] .transaction-main {
+    animation: none;
+  }
+}
+@container ledger (width < 880px) {
+  .mobile-ledger-head {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 80px minmax(120px, auto);
+    gap: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface-page);
+  }
+  .mobile-ledger-head > span:last-child {
+    text-align: right;
+  }
+  .layout-shell .ledger-view .mobile-movement {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 80px minmax(120px, auto);
+    gap: 4px 12px;
+    align-items: center;
+  }
+  .mobile-movement-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .mobile-movement-info,
+  .mobile-movement-creator {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .layout-shell .mobile-movement-info .mobile-txn-description {
+    margin: 4px 0 0;
+    line-height: 20px;
+  }
+  .mobile-movement-creator {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .mobile-movement-money {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mobile-movement-money small {
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  .layout-shell .ledger-view .finance-table td.mobile-ledger-cell {
+    padding: 8px 12px;
+  }
+}
+@container ledger (width < 540px) {
+  .mobile-ledger-head {
+    display: none;
+  }
+  .layout-shell .ledger-view .mobile-movement {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .mobile-movement-date {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    font-size: 12px;
+  }
+  .mobile-movement-info {
+    grid-column: 2;
+  }
+  .mobile-movement-creator {
+    grid-column: 2;
+  }
+  .mobile-movement-money {
+    grid-column: 2;
+    align-items: flex-end;
+  }
+}
+
+.layout-shell .ledger-composer {
+  padding: 12px 16px;
+}
+
+.layout-shell .choice-trigger {
+  --control-size: var(--control-input);
+}
+.layout-shell .transaction-form .cari-field {
+  line-height: 16px;
+  gap: 4px;
+}
+.layout-shell .date-trigger {
+  min-height: var(--control-compact);
+  height: var(--control-compact);
+  padding: 4px;
+}
+.layout-shell .party-context-stack {
+  gap: 16px;
+}
+.layout-shell .party-month-card {
+  padding: 12px 16px;
+}
+.layout-shell .summary-band {
+  padding: 12px 16px;
+}
+.layout-shell .summary-field {
+  padding-top: 0;
+  padding-bottom: 0;
+  gap: 4px;
+}
+.layout-shell .transaction-preview .sheet-footer button {
+  height: var(--control-action);
+  min-height: var(--control-action);
+  padding: 4px 10px;
+  line-height: 20px;
+}
+.layout-shell .summary-value {
+  margin: 4px 0;
+  line-height: 28px;
+}
+.layout-shell .summary-primary .summary-value {
+  line-height: 36px;
+}
+.layout-shell .party-current-balance > span,
+.layout-shell .party-current-balance > small,
+.layout-shell .summary-field > span,
+.layout-shell .summary-field > small {
+  line-height: 16px;
+}
+
+.layout-shell .party-monthly h3 {
+  margin: 8px 0;
+}
+.layout-shell .sidebar .brand {
+  margin-bottom: 16px;
+}
+.layout-shell .sidebar nav button,
+.layout-shell .sidebar-bottom button {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.floating-panel {
+  padding: 12px 16px;
+}
+.floating-heading {
+  margin-bottom: 8px;
+}
+.layout-shell .empty {
+  padding: 16px;
+  gap: 8px;
+}
+.layout-shell .monthly-empty {
+  padding: 12px 0;
+}
+.layout-shell .sidebar button {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.layout-shell .summary-value small {
+  line-height: 16px;
+}
+.layout-shell .cari-type {
+  line-height: 16px;
+  padding: 2px 8px;
+  min-height: 20px;
+}
+
+.layout-shell .summary-field .summary-value:last-child {
+  margin-bottom: 0;
+}
+.layout-shell
+  .entry-form
+  .cari-field
+  > input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(
+    .date-validation
+  ) {
+  height: var(--control-input);
+  min-height: var(--control-input);
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.layout-shell [data-record-inline="true"] .entry-section > h3 {
+  margin-bottom: 8px;
+}
+.layout-shell [data-record-inline="true"] .entry-section-fields {
+  gap: 8px;
+}
+.layout-shell [data-record-inline="true"] .entry-section-fields > label {
+  gap: 4px;
+  line-height: 16px;
+}
+.choice-panel [role="option"] {
+  min-height: var(--control-compact);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  line-height: 20px;
+}

@@ -29,7 +29,16 @@ function validationTarget(node) {
     ? node.previousElementSibling
     : node;
 }
-export function EntryForm({ onSubmit, children, className = "", id }) {
+export function EntryForm({
+  onSubmit,
+  children,
+  className = "",
+  id,
+  onValidation,
+  onEdit,
+  hideSummary = false,
+  ...props
+}) {
   const [issues, setIssues] = useState([]),
     issueId = useId();
   function clear() {
@@ -39,6 +48,7 @@ export function EntryForm({ onSubmit, children, className = "", id }) {
       else control.removeAttribute("aria-describedby");
     });
     setIssues([]);
+    onValidation?.("");
   }
   function submit(event) {
     event.preventDefault();
@@ -73,6 +83,11 @@ export function EntryForm({ onSubmit, children, className = "", id }) {
         return { node, control, label, message, key, previous };
       });
       setIssues(next);
+      onValidation?.(
+        invalid.some((n) => n.validity.valueMissing)
+          ? "Gerekli alanlar"
+          : "İşaretli alanları kontrol edin.",
+      );
       focus(next[0].node);
       return;
     }
@@ -97,15 +112,18 @@ export function EntryForm({ onSubmit, children, className = "", id }) {
       id={id}
       className={"finance-form entry-form " + className}
       noValidate
+      {...props}
       onSubmit={submit}
       onInput={() => {
         if (issues.length) clear();
+        onEdit?.();
       }}
       onChange={() => {
         if (issues.length) clear();
+        onEdit?.();
       }}
     >
-      {issues.length > 0 && (
+      {issues.length > 0 && !hideSummary && (
         <div className="entry-errors" role="alert">
           <strong>Kaydetmek için işaretli alanları kontrol edin.</strong>
           {issues.map((issue) => (

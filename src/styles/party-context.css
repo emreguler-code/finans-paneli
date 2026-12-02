@@ -179,7 +179,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 44px;
+  min-height: var(--control-size);
   width: 80%;
 }
 .supplier-pos-logo > svg {
@@ -218,7 +218,7 @@
   flex-shrink: 0;
 }
 .party-monthly {
-  padding: 24px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .party-monthly > header {
   display: flex;
@@ -389,7 +389,7 @@
   .party-context-tabs button {
     flex: 1;
     padding: 12px 6px;
-    min-height: 44px;
+    min-height: var(--control-size);
     border: 0;
     border-bottom: 2px solid transparent;
     color: var(--muted);
@@ -440,9 +440,9 @@
 }
 @media (max-width: 760px) {
   .month-navigation .icon-button {
-    width: 44px;
-    min-width: 44px;
-    min-height: 44px;
+    width: var(--control-size);
+    min-width: var(--control-size);
+    min-height: var(--control-size);
   }
 }
 
@@ -459,8 +459,8 @@
   border: 0;
   background: transparent;
   box-shadow: none;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--control-size);
+  min-height: var(--control-size);
 }
 
 .party-compact-info > div {
@@ -480,8 +480,8 @@
   right: -8px;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
   margin: 0;
   padding: 14px;
 }
@@ -492,7 +492,7 @@
   [data-record-inline="true"]
   .entry-section-fields:has(.pos-options) {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 16px;
 }
@@ -540,7 +540,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;

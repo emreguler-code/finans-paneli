@@ -17,7 +17,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--control-size);
   border: 1px solid var(--control-border);
   border-radius: 8px;
   padding: 10px 12px;
@@ -29,7 +29,7 @@
   display: none;
 }
 .entry-surface .date-trigger {
-  min-height: 44px;
+  min-height: var(--control-size);
   max-width: 100%;
 }
 .entry-surface .cari-hint,
@@ -57,7 +57,7 @@
 .entry-main,
 .entry-secondary,
 .entry-preview {
-  padding: 24px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   min-width: 0;
 }
 .entry-aside {
@@ -122,7 +122,7 @@
   border-radius: 12px;
   background: var(--surface-raised);
   box-shadow: 0 -3px 16px var(--palette-202c3908);
-  scroll-padding: 20px;
+  scroll-padding: var(--panel-inset-y) var(--panel-inset-x);
   animation: composer-enter 0.15s ease-out;
 }
 .dock-heading {
@@ -138,9 +138,9 @@
   overflow-wrap: anywhere;
 }
 .dock-heading .list-icon {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
+  min-width: var(--control-size);
   border: 0;
 }
 .entry-dock .entry-form {
@@ -161,7 +161,7 @@
   display: none;
 }
 .entry-dock .sheet-footer .primary-button {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .dock-primary {
   display: grid;
@@ -216,7 +216,7 @@
 }
 .dock-options > summary {
   font-size: 14px;
-  min-height: 44px;
+  min-height: var(--control-size);
   cursor: pointer;
 }
 .dock-options > .entry-section,
@@ -261,7 +261,7 @@
 }
 .bank-options input {
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--control-size);
   width: 100%;
   border: 1px solid var(--control-border);
   border-radius: 8px;
@@ -276,7 +276,7 @@
   display: block;
   text-align: left;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 10px;
   border-bottom: 1px solid var(--line);
 }
@@ -287,7 +287,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control-size);
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -310,7 +310,7 @@
   .entry-main,
   .entry-secondary,
   .entry-preview {
-    padding: 20px;
+    padding: var(--panel-inset-y) var(--panel-inset-x);
   }
 }
 @media (max-width: 760px) {
@@ -323,7 +323,7 @@
   }
   .mobile-nav button {
     min-width: 0;
-    min-height: 44px;
+    min-height: var(--control-size);
     padding: 5px 4px;
     gap: 2px;
     font-size: 11px;
@@ -358,7 +358,7 @@
     justify-content: flex-end;
   }
   .entry-page .page-title .cari-actions button {
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .entry-page .entry-row {
     grid-template-columns: minmax(0, 1fr);
@@ -429,8 +429,8 @@
   pointer-events: none;
 }
 .entry-dock .dock-more {
-  width: 44px;
-  min-width: 44px;
+  width: var(--control-size);
+  min-width: var(--control-size);
   justify-self: end;
 }
 .entry-dock .entry-form .sheet-scroll {
@@ -528,8 +528,8 @@
     font-size: 12px;
   }
   .entry-dock .dock-heading .list-icon {
-    height: 44px;
-    min-height: 44px;
+    height: var(--control-size);
+    min-height: var(--control-size);
   }
 }
 .entry-dock .entry-row {
@@ -630,11 +630,11 @@
   align-items: end;
 }
 .entry-dock .compact-date {
-  width: 44px;
+  width: var(--control-size);
   justify-self: end;
 }
 .entry-dock .compact-date .date-trigger {
-  width: 44px;
+  width: var(--control-size);
   padding: 0;
   justify-content: center;
 }
@@ -642,9 +642,9 @@
   align-self: end;
 }
 .entry-dock .sheet-footer .list-icon {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
+  width: var(--control-size);
+  min-width: var(--control-size);
+  height: var(--control-size);
 }
 .date-floating .date-centered:not(.date-range) .date-months {
   grid-template-columns: minmax(0, 1fr);
@@ -683,7 +683,7 @@
 }
 .cron-setup summary {
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--control-size);
   display: flex;
   align-items: center;
 }
@@ -697,14 +697,14 @@
 }
 .cron-setup input {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--control-size);
   border: 1px solid var(--control-border);
   border-radius: 8px;
   padding: 8px;
 }
 .settings-module > .danger-text {
   margin: 4px 8px 4px 0;
-  min-height: 44px;
+  min-height: var(--control-size);
   white-space: normal;
 }
 @media (min-width: 761px) {
@@ -727,11 +727,11 @@
     flex: 2 1 180px;
   }
   .entry-dock .dock-primary .compact-date {
-    flex: 0 0 44px;
-    min-width: 44px;
+    flex: 0 0 var(--control-size);
+    min-width: var(--control-size);
   }
   .entry-dock .dock-primary .dock-more-field {
-    flex: 0 0 44px;
+    flex: 0 0 var(--control-size);
   }
   .entry-dock .dock-primary > .entry-effect,
   .entry-dock .dock-primary > .cari-error,
@@ -745,5 +745,5 @@
   }
 }
 .entry-dock .sheet-footer .list-icon {
-  flex: 0 0 44px;
+  flex: 0 0 var(--control-size);
 }

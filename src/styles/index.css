@@ -40,4 +40,5 @@
 @import "./party-context.css" layer(legacy);
 @import "./dialogs.css" layer(legacy);
 
+@import "./density.css" layer(legacy);
 @import "./primitives.css";

@@ -4,7 +4,7 @@
   background: var(--surface-page);
   font-synthesis: none;
   font-size: var(--text-body);
-  line-height: 1.5;
+  line-height: var(--line-ui);
 }
 * {
   box-sizing: border-box;
@@ -40,7 +40,7 @@ p {
 }
 h1 {
   font-size: var(--text-page);
-  line-height: 1.3;
+  line-height: 32px;
   letter-spacing: -0.8px;
   font-weight: 600;
 }
@@ -652,7 +652,7 @@ strong {
   white-space: nowrap;
 }
 .quiet-state {
-  padding: 20px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   color: var(--muted);
 }
 .transactions-panel .panel-heading {
@@ -1229,7 +1229,7 @@ dd {
   .summary {
     grid-template-columns: 1fr 1fr;
     gap: 22px;
-    padding: 20px;
+    padding: var(--panel-inset-y) var(--panel-inset-x);
   }
   .metric:nth-child(3) {
     border-left: none;
@@ -1618,7 +1618,7 @@ dd {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .auth-panel {
   padding: 32px;

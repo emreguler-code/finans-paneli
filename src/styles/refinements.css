@@ -77,7 +77,7 @@
   font-size: 14px;
 }
 .profile-fields .check-label {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .profile-fields .check-label span {
   min-width: 0;
@@ -132,7 +132,7 @@
 }
 .vehicle-grid .vehicle-card {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: var(--control-size) minmax(0, 1fr);
   gap: 16px;
   align-items: center;
   border: 0;
@@ -313,7 +313,7 @@
   }
   .summary-band:has(.summary-identity:empty) .summary-fields {
     padding-right: 0;
-    padding-top: 44px;
+    padding-top: var(--control-size);
   }
   .party-row {
     grid-template-columns: minmax(0, 1fr) auto 12px !important;
@@ -413,9 +413,9 @@
     gap: 8px;
   }
   .ledger-actions .icon-button {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
+    width: var(--control-size);
+    height: var(--control-size);
+    min-height: var(--control-size);
   }
   .ledger-action-row td:before {
     display: none;
@@ -713,7 +713,7 @@
   text-decoration: none;
   color: var(--ink);
   padding: 12px 8px;
-  min-height: 44px;
+  min-height: var(--control-size);
   border-radius: var(--radius-control);
   overflow-wrap: anywhere;
 }
@@ -740,10 +740,10 @@
 }
 .all-search-results {
   margin-top: 16px;
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .search-results-panel {
-  padding: 24px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
 }
 .search-results-panel .search-category {
   padding: 20px 0;
@@ -774,8 +774,8 @@
     top: 0;
   }
   .mobile-card-main > .card-local-actions button {
-    width: 44px;
-    height: 44px;
+    width: var(--control-size);
+    height: var(--control-size);
   }
   .mobile-card-main > strong {
     display: block;
@@ -840,7 +840,7 @@
     color: inherit;
   }
   .card-payment-line button {
-    min-height: 44px;
+    min-height: var(--control-size);
     white-space: nowrap;
   }
   .card-more {
@@ -848,7 +848,7 @@
     padding-top: 4px;
   }
   .card-more summary {
-    min-height: 44px;
+    min-height: var(--control-size);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -919,7 +919,7 @@
 }
 .backup-list,
 .settings-module {
-  padding: 24px;
+  padding: var(--panel-inset-y) var(--panel-inset-x);
   min-width: 0;
 }
 .backup-list > header {
@@ -980,7 +980,7 @@
   flex-shrink: 0;
 }
 .backup-row-actions button {
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .backup-note {
   margin-top: 20px;
@@ -996,7 +996,7 @@
 }
 .settings-module .cari-field select {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .sidebar-bottom button.active {
   background: var(--palette-dfeff1);
@@ -1045,5 +1045,5 @@
   margin-bottom: 12px;
 }
 .backup-error .secondary-button {
-  min-height: 44px;
+  min-height: var(--control-size);
 }

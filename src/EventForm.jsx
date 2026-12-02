@@ -1,3 +1,4 @@
+import { useSaveFeedback } from "./useSaveFeedback";
 import { PartyEntryForm } from "./PartyEntryForm";
 import { TagInput } from "./TagInput";
 import { SelectControl } from "./SelectControl";
@@ -109,6 +110,7 @@ export function EventForm({ context, data, onClose, onState, notify }) {
     ),
   });
   const [f, setF] = useState(initialForm);
+  const feedback = useSaveFeedback();
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [paymentMode, setPaymentMode] = useState(
@@ -310,6 +312,7 @@ export function EventForm({ context, data, onClose, onState, notify }) {
     ev.preventDefault();
     if (busy) return;
     setBusy(true);
+    feedback.setPhase("saving");
     setError("");
     try {
       let b = {
@@ -348,34 +351,37 @@ export function EventForm({ context, data, onClose, onState, notify }) {
       onState(r.state);
       notify("İşlem kaydedildi", f.description || operations[f.operation]);
       if ((!e.id && context.inline) || context.persistent) {
-        setF({
-          ...initialForm(),
-          operation: f.operation,
-          paymentPurpose: f.paymentPurpose,
-          amount: "",
-          description: "",
-          tag: "",
-          account: init.account || "",
-          cardId: fixedCard || "",
-          immediate: false,
-          settled: "0",
-          date: data.today,
-          time: "",
-          due: "",
-          document: "",
-          reason: "",
-          requestId: requestId(),
-          installments: 1,
-          planEnabled: false,
-          partyFirstDate: data.today,
-          paymentFirstDate: data.today,
+        await feedback.complete(() => {
+          setF({
+            ...initialForm(),
+            operation: f.operation,
+            paymentPurpose: f.paymentPurpose,
+            amount: "",
+            description: "",
+            tag: "",
+            account: init.account || "",
+            cardId: fixedCard || "",
+            immediate: false,
+            settled: "0",
+            date: data.today,
+            time: "",
+            due: "",
+            document: "",
+            reason: "",
+            requestId: requestId(),
+            installments: 1,
+            planEnabled: false,
+            partyFirstDate: data.today,
+            paymentFirstDate: data.today,
+          });
+          setPaymentMode("full");
         });
-        setPaymentMode("full");
       } else onClose();
     } catch (err) {
       setError(err.message);
     } finally {
       setBusy(false);
+      feedback.setPhase((p) => (p === "saving" ? "preview" : p));
     }
   }
   const title =
@@ -519,6 +525,8 @@ export function EventForm({ context, data, onClose, onState, notify }) {
           onClose,
           busy,
           error,
+          feedback,
+          clearError: () => setError(""),
           invoice,
           invoiceReturn,
           borcland,

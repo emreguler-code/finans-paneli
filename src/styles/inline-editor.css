@@ -16,7 +16,7 @@
 .ledger-editor-slot .choice-trigger {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 8px;
   border: 1px solid transparent;
   border-bottom-color: var(--line);
@@ -47,7 +47,7 @@
   gap: 5px;
   width: 100%;
   min-width: 36px;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 4px;
   border-color: transparent;
   font-size: 12px;
@@ -65,7 +65,7 @@
   gap: 6px;
   width: 100%;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -104,7 +104,7 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 10px 12px;
   text-align: left;
   border: 0;
@@ -198,7 +198,7 @@
 }
 .inline-extra-grid input,
 .inline-extra-grid .date-trigger {
-  min-height: 44px;
+  min-height: var(--control-size);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-raised);
@@ -237,11 +237,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 44px;
-  width: 44px;
-  min-width: 44px;
-  max-width: 44px;
-  min-height: 44px;
+  flex: 0 0 var(--control-size);
+  width: var(--control-size);
+  min-width: var(--control-size);
+  max-width: var(--control-size);
+  min-height: var(--control-size);
   padding: 8px;
 }
 .layout-shell .party-ledger-view .ledger-action-row:has(.entry-inline) > td {
@@ -258,7 +258,7 @@
   border-left: 1px solid var(--line);
   padding-left: 8px;
   color: var(--ink);
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 .inline-action-rail small {
   position: absolute;
@@ -283,7 +283,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control-size);
 }
 @container ledger (width < 880px) {
   .layout-shell .ledger-view tr.is-editing {
@@ -318,7 +318,7 @@
   }
   .ledger-editor-slot input,
   .ledger-editor-slot .choice-trigger {
-    min-height: 44px;
+    min-height: var(--control-size);
     font-size: 16px;
   }
   .ledger-editor-slot .date-trigger {
@@ -330,7 +330,7 @@
     gap: 8px;
     border-left: 0;
     padding: 4px 0;
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .layout-shell .party-ledger-view .ledger-action-row:has(.entry-inline) > td {
     padding: 0 16px 12px !important;
@@ -384,7 +384,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: var(--control-size);
   width: 24px;
   border: 0;
   padding: 0;
@@ -452,7 +452,7 @@
 .date-time-field input {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--control-size);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px;
@@ -488,8 +488,8 @@
 }
 
 .ledger-editor-slot .date-icon-only .date-trigger {
-  width: 44px;
-  min-width: 44px;
+  width: var(--control-size);
+  min-width: var(--control-size);
   justify-content: center;
 }
 .ledger-editor-slot .cari-field:has(input[name="amount"]) {
@@ -541,7 +541,7 @@
 }
 .record-inline-host input,
 .record-inline-host select {
-  min-height: 44px;
+  min-height: var(--control-size);
   border-radius: 8px;
 }
 @container ledger (width < 880px) {
@@ -656,7 +656,7 @@
   gap: 6px;
 }
 .operation-choices button {
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -704,10 +704,10 @@
 }
 .transaction-more summary {
   justify-content: center;
-  width: 44px;
+  width: var(--control-size);
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--control-size);
   cursor: pointer;
   color: var(--accent);
   font-size: 12px;
@@ -889,7 +889,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control-size);
   font-size: 12px;
 }
 .settlement-switch input {
@@ -924,8 +924,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--control-size);
+  min-height: var(--control-size);
   border: 1px solid var(--control-border);
   border-radius: 8px;
   cursor: pointer;
@@ -1141,7 +1141,7 @@
   transform: rotate(180deg);
 }
 .static-control {
-  min-height: 44px;
+  min-height: var(--control-size);
   display: flex;
   align-items: center;
   padding: 8px 12px;

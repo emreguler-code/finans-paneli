@@ -20,8 +20,8 @@
     position: absolute;
     top: 20px;
     right: 12px;
-    width: 44px;
-    height: 44px;
+    width: var(--control-size);
+    height: var(--control-size);
     justify-content: center;
     padding: 0;
   }
@@ -142,7 +142,9 @@
   }
   .layout-shell .plan-controls {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-columns: var(--control-size) minmax(0, 1fr) var(
+        --control-size
+      );
     gap: 8px;
     padding: 12px;
   }
@@ -153,7 +155,7 @@
     grid-column: 1;
     grid-row: 2;
     justify-self: stretch;
-    min-height: 44px;
+    min-height: var(--control-size);
     padding: 4px 0;
   }
   .layout-shell .plan-views {
@@ -175,7 +177,7 @@
   .layout-shell .plan-extra-controls button {
     text-align: left;
     padding: 4px 0;
-    min-height: 44px;
+    min-height: var(--control-size);
   }
   .notification-panel .notification-compact {
     padding: 0 12px 8px;
