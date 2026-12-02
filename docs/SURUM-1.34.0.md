@@ -13,3 +13,5 @@ POS Cihazı checkbox listesi yerine çoklu etiket combobox'ıdır. Önceki cari 
 Şema 13 korunur; 1.33 kurulumunda ek veritabanı geçişi gerekmez. Eski kurulumlar update.php ile şema 13'e geçer. Config, gerçek veri ve özel yedek paketlenmez. Hosting kurulumu kullanıcı tarafından yapılır. Fiziksel cihaz testi yapılmadı; otomasyon fiziksel iPad/telefon testi olarak sunulmaz.
 
 Yayın durumu ve kabul kanıtı TEST-RAPORU-1.34.0.md içinde izlenir.
+
+Yayın tamamlandı: [GitHub Release](https://github.com/emreguler-code/finans-paneli/releases/tag/v1.34.0), [CI](https://github.com/emreguler-code/finans-paneli/actions/runs/46861683042). Hosting ZIP depoda ve Release varlıklarında aynı dosyadır; dört varlık indirilerek doğrulandı.

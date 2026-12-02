@@ -2046,3 +2046,5 @@ Kullanıcı kompaktlaştırmadan önce bilimsel tasarım kaynağına dayanan ana
 ### 2 Aralık 2026 — 1.34.0 uygulama ve yayın yetkisi
 
 Kullanıcının “şimdilik bunları bir kodlayıp yayınla ve yeni sürümü tekrar inceleyelim” talimatı, 1.33 sonrası biriken notları ve kaynak temelli kompakt tasarım formülünü uygulama/test/GitHub Release/hosting ZIP yayını için yetkilendirir. Kapsam: global yoğunluk, tablet form/listesi, işlem geçiş sabitliği/efekti, önizleme-hata-başarı akışı, POS etiketleri/dikey gruplar ve kullanıcı listesi yerleşim hatası. Hosting yüklemesi kullanıcıdadır.
+
+1.34.0 uygulama/yayın kaydı: Birikmiş kompakt yoğunluk, tablet yerleşimi, geçiş, kayıt durumu, POS ve kullanıcı listesi notları uygulandı. Windows/Linux kabulü ve indirilen varlıkların checksum/byte eşliği tamamlandı. Kaynak/tag 69629ccc8d0fc10cb69b589bf663d653340a5dd4; Release v1.34.0. Güncel kurallar TASARIM-SOZLESMESI.md, gerçek doğrulama TEST-RAPORU-1.34.0.md içindedir. Sonraki yeni talepler ayrı not ve uygulama yetkisi gerektirir.
