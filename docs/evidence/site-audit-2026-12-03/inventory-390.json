@@ -1,0 +1,1585 @@
+[
+  {
+    "name": "01-overview",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Finansal görünüm",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Nakit akışı",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Dikkat isteyenler",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Son hareketler",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Hesapların",
+        "height": 20,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "İşlem ekle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Alacaklar142.025TLVerilen avans ve kart alacağı dâhil",
+        "h": 103.09375,
+        "w": 164.5
+      },
+      {
+        "name": "Borçlar168.990TLKredi kartları ve alınan avans dâhil",
+        "h": 134.09375,
+        "w": 164.5
+      },
+      {
+        "name": "Yaklaşan ödeme7 gün0TLToplam borcun vadesi yaklaşan kısmı",
+        "h": 134.09375,
+        "w": 164.5
+      },
+      {
+        "name": "Nakit akışı dönemi",
+        "h": 44,
+        "w": 226.0625
+      },
+      {
+        "name": "Hesap kapsamı",
+        "h": 44,
+        "w": 135.59375
+      },
+      {
+        "name": "Hareketleri incele",
+        "h": 26,
+        "w": 137.25
+      },
+      {
+        "name": "Geciken kayıtlarPoyraz Gıda · 21 Nis225.650 TL Vadesi geçti",
+        "h": 93,
+        "w": 309
+      },
+      {
+        "name": "Tümünü gör",
+        "h": 26,
+        "w": 101.890625
+      },
+      {
+        "name": "Filtreleri temizle",
+        "h": 26,
+        "w": 104.875
+      },
+      {
+        "name": "Tüm hesapları gör",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Günlük hesapBanka hesabı274.353 TL",
+        "h": 69,
+        "w": 307
+      },
+      {
+        "name": "Birikim hesabıBirikim hesabı75.000 TL",
+        "h": 69,
+        "w": 307
+      },
+      {
+        "name": "Nakit kasaKasa81.043 TL",
+        "h": 69,
+        "w": 307
+      },
+      {
+        "name": "KMH Deneme HesabıKredili Mevduat Hesabı-5.150 TL",
+        "h": 69,
+        "w": 307
+      }
+    ],
+    "scrollHeight": 2065,
+    "clientHeight": 943,
+    "url": "#/ozet"
+  },
+  {
+    "name": "02-settlement",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Tahsilat & Ödeme",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Seçili dönemin banka ve kasa hareketleri",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Yeni işlem",
+        "height": 20,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Ödeme",
+        "h": 44,
+        "w": 69.875
+      },
+      {
+        "name": "Tahsilat",
+        "h": 44,
+        "w": 72.765625
+      },
+      {
+        "name": "Virman",
+        "h": 44,
+        "w": 68.9375
+      },
+      {
+        "name": "İşlem tarihi",
+        "h": 44,
+        "w": 28
+      },
+      {
+        "name": "Vade bu işlemde kullanılmaz",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Taksitli işlem",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Etiket seçenekleri",
+        "h": 44,
+        "w": 24
+      },
+      {
+        "name": "İşlem hesabı *",
+        "h": 44,
+        "w": 317
+      },
+      {
+        "name": "Cari (isteğe bağlı)",
+        "h": 44,
+        "w": 317
+      },
+      {
+        "name": "Yeni işlemi iptal et",
+        "h": 44,
+        "w": 75.703125
+      },
+      {
+        "name": "İşlemi kaydet",
+        "h": 44,
+        "w": 98.796875
+      },
+      {
+        "name": "PDF indir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "CSV indir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Tarih sıralaması",
+        "h": 44,
+        "w": 47.25
+      },
+      {
+        "name": "İşlem sıralaması",
+        "h": 44,
+        "w": 29.984375
+      }
+    ],
+    "scrollHeight": 5746,
+    "clientHeight": 943,
+    "url": "#/odemeler"
+  },
+  {
+    "name": "03-plan",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Ödeme Planı",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Seçili dönem özeti",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Bugün ve yaklaşan işler",
+        "height": 20,
+        "margin": "0px 0px 10px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Tarih sıralaması",
+        "h": 44,
+        "w": 47.25
+      },
+      {
+        "name": "Tutar sıralaması",
+        "h": 44,
+        "w": 29.203125
+      },
+      {
+        "name": "CSV indir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Önceki dönem",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Takvim tarihi",
+        "h": 44,
+        "w": 221
+      },
+      {
+        "name": "Sonraki dönem",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Bugün",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Günlük",
+        "h": 44,
+        "w": 88.328125
+      },
+      {
+        "name": "Haftalık",
+        "h": 44,
+        "w": 88.34375
+      },
+      {
+        "name": "Aylık",
+        "h": 44,
+        "w": 88.328125
+      },
+      {
+        "name": "Gecikmiş: 219 kayıt · 153.295,00 TL ödeme · 150.185,00 TL tahsilat",
+        "h": 48,
+        "w": 325
+      },
+      {
+        "name": "Vadesiz (6)",
+        "h": 44,
+        "w": 74.90625
+      },
+      {
+        "name": "30 Kasım 2026, 0 planlanan işlem",
+        "h": 84,
+        "w": 49.84375
+      },
+      {
+        "name": "1 Aralık 2026, 1 planlanan işlem",
+        "h": 84,
+        "w": 49.859375
+      },
+      {
+        "name": "2 Aralık 2026, 0 planlanan işlem",
+        "h": 84,
+        "w": 49.859375
+      }
+    ],
+    "scrollHeight": 1748,
+    "clientHeight": 943,
+    "url": "#/odeme-plani"
+  },
+  {
+    "name": "04-cards",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Kredi kartları",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Axess",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "Bonus",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "World",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "Uyarılar",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "Son işlemler",
+        "height": 24,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Kart ekle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Ad sıralaması",
+        "h": 44,
+        "w": 34.640625
+      },
+      {
+        "name": "Bakiye sıralaması",
+        "h": 44,
+        "w": 37.59375
+      },
+      {
+        "name": "CSV indir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Axess Kart hareketleri",
+        "h": 293.78125,
+        "w": 317
+      },
+      {
+        "name": "Garanti Bonus Kart hareketleri",
+        "h": 293.78125,
+        "w": 317
+      },
+      {
+        "name": "World Kart hareketleri",
+        "h": 293.78125,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Kart ödemesi gecikmiş · World Kart · 20 Eyl 2026 · 700,00 TL",
+        "h": 67,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Kart ödemesi gecikmiş · Axess Kart · 20 Eyl 2026 · 1.250,00 TL",
+        "h": 67,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Kart ödemesi gecikmiş · Garanti Bonus Kart · 20 Eki 2026 · 12.000,00 TL",
+        "h": 85,
+        "w": 317
+      },
+      {
+        "name": "Dikkat: Ekstre tutarı uyuşmuyor · Garanti Bonus Kart · Tanımlı hareketler ekstre toplamını aşıyor; ekstre tarihini, iadeleri ve toplamını kontrol edin.",
+        "h": 103,
+        "w": 317
+      },
+      {
+        "name": "Dikkat: Ekstre tutarı uyuşmuyor · World Kart · Tanımlı hareketler ekstre toplamını aşıyor; ekstre tarihini, iadeleri ve toplamını kontrol edin.",
+        "h": 103,
+        "w": 317
+      },
+      {
+        "name": "Tümünü göster (6)",
+        "h": 44,
+        "w": 317
+      },
+      {
+        "name": "Demo 1013 kart harcamasıWorld Kart · Harcama13 Eki 2026 · 14:13−367,00 TL",
+        "h": 89,
+        "w": 317
+      },
+      {
+        "name": "Demo kuruşlu altı taksitTaksitli alışveriş toplamıAxess Kart · Harcama13 Eki 2026 · 10:00−1.234,57 TL",
+        "h": 111,
+        "w": 317
+      }
+    ],
+    "scrollHeight": 2251,
+    "clientHeight": 943,
+    "url": "#/kartlar"
+  },
+  {
+    "name": "05-campaigns",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Kampanyalar",
+        "height": 32,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Kampanya ekle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Örnek Bonus puan kampanyasıGaranti Bonus Kart31 Eki 2026TamamlananPuan100 puan bekleyen",
+        "h": 100,
+        "w": 269
+      },
+      {
+        "name": "Örnek Bonus puan kampanyası düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Örnek Axess nakit iadeAxess Kart31 Eki 2026TamamlananNakit iade0,00 TL bekleyen",
+        "h": 100,
+        "w": 269
+      },
+      {
+        "name": "Örnek Axess nakit iade düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Tedarikçi",
+        "h": 44,
+        "w": 317
+      },
+      {
+        "name": "İşlem etiketi",
+        "h": 44,
+        "w": 317
+      }
+    ],
+    "scrollHeight": 943,
+    "clientHeight": 943,
+    "url": "#/kampanyalar"
+  },
+  {
+    "name": "06-vehicles",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Araçlarım",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "06DEMO180",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "16DEMO110",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "34DEMO180",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "35DEMO110",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Uyarılar",
+        "height": 24,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Araç ekle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "06DEMO180Örnek servis aracı · Kamyonet128.000 kmSon güncelleme: 3 Ara 2026",
+        "h": 123,
+        "w": 273
+      },
+      {
+        "name": "16DEMO110Örnek saha aracı · Motosiklet186.500 kmSon güncelleme: 3 Ara 2026",
+        "h": 123,
+        "w": 273
+      },
+      {
+        "name": "34DEMO180Örnek şirket aracı · Otomobil · Sedan60.500 kmSon güncelleme: 3 Ara 2026",
+        "h": 123,
+        "w": 273
+      },
+      {
+        "name": "35DEMO110Örnek aile aracı · Otomobil · SUV45.200 kmSon güncelleme: 3 Ara 2026",
+        "h": 123,
+        "w": 273
+      },
+      {
+        "name": "Kritik: Araç ödemesi gecikmiş · 35DEMO110 · Aile aracı MTV ikinci taksit · 3.500,00 TL",
+        "h": 85,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Araç ödemesi gecikmiş · 06DEMO180 · 2026 MTV ikinci taksit · 3.500,00 TL",
+        "h": 85,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Saha aracı muayene yenileme gecikmiş · 16DEMO110 · Saha aracı muayene yenileme · 18 Eki 2026",
+        "h": 105,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Aile aracı trafik poliçesi gecikmiş · 35DEMO110 · Aile aracı trafik poliçesi · 19 Eki 2026",
+        "h": 85,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Araç ödemesi gecikmiş · 34DEMO180 · Yenilenen trafik poliçesi · 6.000,00 TL",
+        "h": 85,
+        "w": 317
+      },
+      {
+        "name": "Tümünü göster (15)",
+        "h": 44,
+        "w": 317
+      }
+    ],
+    "scrollHeight": 1411,
+    "clientHeight": 943,
+    "url": "#/araclar"
+  },
+  {
+    "name": "07-reports",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Raporlar",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Seçili dönem özeti",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Nakit akışı",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Hesap · Net nakit",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Etiket · Net nakit",
+        "height": 20,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Grafik dönemi",
+        "h": 44,
+        "w": 92.359375
+      },
+      {
+        "name": "Yeni işlem ekle",
+        "h": 44,
+        "w": 122.125
+      },
+      {
+        "name": "PDF indir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "CSV indir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Tarih sıralaması",
+        "h": 44,
+        "w": 47.25
+      },
+      {
+        "name": "İşlem sıralaması",
+        "h": 44,
+        "w": 29.984375
+      },
+      {
+        "name": "Açıklama sıralaması",
+        "h": 44,
+        "w": 51.53125
+      },
+      {
+        "name": "Etiket sıralaması",
+        "h": 44,
+        "w": 31.296875
+      },
+      {
+        "name": "Ekleyen sıralaması",
+        "h": 44,
+        "w": 44.0625
+      },
+      {
+        "name": "Tutar sıralaması",
+        "h": 44,
+        "w": 29.203125
+      }
+    ],
+    "scrollHeight": 1224,
+    "clientHeight": 909,
+    "url": "#/raporlar"
+  },
+  {
+    "name": "08-users",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Kullanıcılar",
+        "height": 32,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Yeni kayıt ekle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Düzenle",
+        "h": 44,
+        "w": 44
+      }
+    ],
+    "scrollHeight": 943,
+    "clientHeight": 943,
+    "url": "#/kullanicilar"
+  },
+  {
+    "name": "09-settings",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Ayarlar",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Yedekleme durumu",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Veritabanı yedekleri",
+        "height": 40,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Otomatik yedekleme",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Gerçek veriye başla",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Yedek al",
+        "h": 44,
+        "w": 97.578125
+      },
+      {
+        "name": "Tarih sıralaması",
+        "h": 44,
+        "w": 47.25
+      },
+      {
+        "name": "Yedek dosyası yükle",
+        "h": 44,
+        "w": 188.609375
+      },
+      {
+        "name": "Komutu kopyala",
+        "h": 44,
+        "w": 133.0625
+      },
+      {
+        "name": "Ayarları kaydet",
+        "h": 44,
+        "w": 125.78125
+      },
+      {
+        "name": "Demo verilerini temizle",
+        "h": 44,
+        "w": 178.890625
+      },
+      {
+        "name": "Fabrika ayarlarına sıfırla",
+        "h": 44,
+        "w": 186.078125
+      }
+    ],
+    "scrollHeight": 1618,
+    "clientHeight": 943,
+    "url": "#/ayarlar"
+  },
+  {
+    "name": "10-notifications",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Bildirimler",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Bildirimler 232",
+        "height": 22,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Önem ve vade sıralaması",
+        "h": 44,
+        "w": 100.796875
+      },
+      {
+        "name": "En yeni sıralaması",
+        "h": 44,
+        "w": 41.1875
+      },
+      {
+        "name": "CSV indir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kritik: Tahsilat gecikmiş · Lale Mimarlık · 16 Nis 2026 · 1.217,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Tahsilat gecikmiş · Deniz Yazılım · 18 Nis 2026 · 1.251,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Tahsilat gecikmiş · Lale Mimarlık · 20 Nis 2026 · 1.285,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Ödeme gecikmiş · Poyraz Gıda · 21 Nis 2026 · 713,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Tahsilat gecikmiş · Deniz Yazılım · 22 Nis 2026 · 1.319,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Ödeme gecikmiş · Mavi Ofis · 23 Nis 2026 · 739,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Tahsilat gecikmiş · Lale Mimarlık · 24 Nis 2026 · 1.353,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Ödeme gecikmiş · Poyraz Gıda · 25 Nis 2026 · 765,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Tahsilat gecikmiş · Deniz Yazılım · 26 Nis 2026 · 1.387,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Ödeme gecikmiş · Mavi Ofis · 27 Nis 2026 · 791,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Tahsilat gecikmiş · Lale Mimarlık · 28 Nis 2026 · 1.421,00 TL",
+        "h": 63,
+        "w": 317
+      },
+      {
+        "name": "Kritik: Ödeme gecikmiş · Poyraz Gıda · 29 Nis 2026 · 817,00 TL",
+        "h": 63,
+        "w": 317
+      }
+    ],
+    "scrollHeight": 4455,
+    "clientHeight": 943,
+    "url": "#/bildirimler"
+  },
+  {
+    "name": "11-search",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Arama sonuçları",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Cari hesaplar",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "İşlemler",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Hesaplar",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Kredi kartları",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Araçlarım",
+        "height": 20,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Daha fazla göster (542)",
+        "h": 44,
+        "w": 183.5
+      }
+    ],
+    "scrollHeight": 4952,
+    "clientHeight": 943,
+    "url": "#/arama?q=Demo"
+  },
+  {
+    "name": "12-card-detail",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Axess",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Kredi kartı özeti",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Yeni işlem",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Uyarılar",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "Son işlemler",
+        "height": 24,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Kredi kartlarına dön",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kart bilgileri",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kartı düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Ekstreyi öde",
+        "h": 44,
+        "w": 81.328125
+      },
+      {
+        "name": "Harcama",
+        "h": 44,
+        "w": 81.4375
+      },
+      {
+        "name": "İade",
+        "h": 44,
+        "w": 50.359375
+      },
+      {
+        "name": "Kart ödemesi",
+        "h": 44,
+        "w": 109.609375
+      },
+      {
+        "name": "Nakit avans",
+        "h": 44,
+        "w": 98.984375
+      },
+      {
+        "name": "İşlem tarihi",
+        "h": 44,
+        "w": 28
+      },
+      {
+        "name": "Vade bu işlemde kullanılmaz",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Taksitli işlem",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Etiket seçenekleri",
+        "h": 44,
+        "w": 24
+      },
+      {
+        "name": "Yeni işlemi iptal et",
+        "h": 44,
+        "w": 75.703125
+      },
+      {
+        "name": "İşlemi kaydet",
+        "h": 44,
+        "w": 98.796875
+      },
+      {
+        "name": "Ekstre",
+        "h": 44,
+        "w": 51.375
+      }
+    ],
+    "scrollHeight": 3961,
+    "clientHeight": 943,
+    "url": "#/kartlar/3"
+  },
+  {
+    "name": "13-card-tab-statement",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Axess",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Kredi kartı özeti",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Yeni işlem",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Uyarılar",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "Son işlemler",
+        "height": 24,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Kredi kartlarına dön",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kart bilgileri",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kartı düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Ekstreyi öde",
+        "h": 44,
+        "w": 81.328125
+      },
+      {
+        "name": "Ekstre",
+        "h": 44,
+        "w": 114.15625
+      },
+      {
+        "name": "Yeni ekstre gir",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Ekstreyi düzelt",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Harcama",
+        "h": 44,
+        "w": 81.4375
+      },
+      {
+        "name": "İade",
+        "h": 44,
+        "w": 50.359375
+      },
+      {
+        "name": "Kart ödemesi",
+        "h": 44,
+        "w": 109.609375
+      },
+      {
+        "name": "Nakit avans",
+        "h": 44,
+        "w": 98.984375
+      },
+      {
+        "name": "İşlem tarihi",
+        "h": 44,
+        "w": 28
+      },
+      {
+        "name": "Vade bu işlemde kullanılmaz",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Taksitli işlem",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Etiket seçenekleri",
+        "h": 44,
+        "w": 24
+      }
+    ],
+    "scrollHeight": 4066,
+    "clientHeight": 943,
+    "url": "#/kartlar/3?tab=Ekstre"
+  },
+  {
+    "name": "13-card-tab-current",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Axess",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Kredi kartı özeti",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Yeni işlem",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Uyarılar",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "Son işlemler",
+        "height": 24,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Kredi kartlarına dön",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kart bilgileri",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kartı düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Ekstreyi öde",
+        "h": 44,
+        "w": 81.328125
+      },
+      {
+        "name": "Harcama",
+        "h": 44,
+        "w": 81.4375
+      },
+      {
+        "name": "İade",
+        "h": 44,
+        "w": 50.359375
+      },
+      {
+        "name": "Kart ödemesi",
+        "h": 44,
+        "w": 109.609375
+      },
+      {
+        "name": "Nakit avans",
+        "h": 44,
+        "w": 98.984375
+      },
+      {
+        "name": "İşlem tarihi",
+        "h": 44,
+        "w": 28
+      },
+      {
+        "name": "Vade bu işlemde kullanılmaz",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Taksitli işlem",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Etiket seçenekleri",
+        "h": 44,
+        "w": 24
+      },
+      {
+        "name": "Yeni işlemi iptal et",
+        "h": 44,
+        "w": 75.703125
+      },
+      {
+        "name": "İşlemi kaydet",
+        "h": 44,
+        "w": 98.796875
+      },
+      {
+        "name": "Ekstre",
+        "h": 44,
+        "w": 51.375
+      }
+    ],
+    "scrollHeight": 4066,
+    "clientHeight": 943,
+    "url": "#/kartlar/3?tab=D%C3%B6nem+i%C3%A7i+i%C5%9Flemler"
+  },
+  {
+    "name": "13-card-tab-future",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Axess",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Kredi kartı özeti",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Yeni işlem",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Uyarılar",
+        "height": 24,
+        "margin": "0px"
+      },
+      {
+        "text": "Son işlemler",
+        "height": 24,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Kredi kartlarına dön",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kart bilgileri",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Kartı düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Ekstreyi öde",
+        "h": 44,
+        "w": 81.328125
+      },
+      {
+        "name": "Harcama",
+        "h": 44,
+        "w": 81.4375
+      },
+      {
+        "name": "İade",
+        "h": 44,
+        "w": 50.359375
+      },
+      {
+        "name": "Kart ödemesi",
+        "h": 44,
+        "w": 109.609375
+      },
+      {
+        "name": "Nakit avans",
+        "h": 44,
+        "w": 98.984375
+      },
+      {
+        "name": "İşlem tarihi",
+        "h": 44,
+        "w": 28
+      },
+      {
+        "name": "Vade bu işlemde kullanılmaz",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Taksitli işlem",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Etiket seçenekleri",
+        "h": 44,
+        "w": 24
+      },
+      {
+        "name": "Yeni işlemi iptal et",
+        "h": 44,
+        "w": 75.703125
+      },
+      {
+        "name": "İşlemi kaydet",
+        "h": 44,
+        "w": 98.796875
+      },
+      {
+        "name": "Ekstre",
+        "h": 44,
+        "w": 51.375
+      }
+    ],
+    "scrollHeight": 4066,
+    "clientHeight": 943,
+    "url": "#/kartlar/3?tab=Gelecek+D%C3%B6nem"
+  },
+  {
+    "name": "14-vehicle-detail",
+    "width": 390,
+    "headings": [
+      {
+        "text": "06DEMO180",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Araç özeti",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Yeni işlem",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "İşlemler",
+        "height": 20,
+        "margin": "0px"
+      },
+      {
+        "text": "Uyarılar",
+        "height": 24,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Araç listesine dön",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Araç kaydı ekle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Araç bilgileri",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Aracı düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Özet",
+        "h": 46,
+        "w": 46.984375
+      },
+      {
+        "name": "İşlemler",
+        "h": 46,
+        "w": 67.796875
+      },
+      {
+        "name": "Trafik sigortası",
+        "h": 44,
+        "w": 120.109375
+      },
+      {
+        "name": "Kasko",
+        "h": 44,
+        "w": 62.421875
+      },
+      {
+        "name": "MTV",
+        "h": 44,
+        "w": 53.34375
+      },
+      {
+        "name": "Bakım",
+        "h": 44,
+        "w": 62.359375
+      },
+      {
+        "name": "Muayene",
+        "h": 44,
+        "w": 82.78125
+      },
+      {
+        "name": "İşlem tarihi",
+        "h": 44,
+        "w": 28
+      },
+      {
+        "name": "Ödeme son tarihi",
+        "h": 44,
+        "w": 317
+      },
+      {
+        "name": "Bakım kalemi",
+        "h": 44,
+        "w": 317
+      },
+      {
+        "name": "Sonraki bakım tarihi",
+        "h": 44,
+        "w": 317
+      }
+    ],
+    "scrollHeight": 3826,
+    "clientHeight": 943,
+    "url": "#/araclar/2"
+  },
+  {
+    "name": "15-user-edit",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Kullanıcılar",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Değişiklik geçmişi",
+        "height": 44,
+        "margin": "0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Yeni kayıt ekle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Düzenle",
+        "h": 44,
+        "w": 44
+      },
+      {
+        "name": "Rol",
+        "h": 44,
+        "w": 283
+      },
+      {
+        "name": "Değişiklik geçmişi",
+        "h": 44,
+        "w": 283
+      },
+      {
+        "name": "Vazgeç",
+        "h": 44,
+        "w": 83.703125
+      },
+      {
+        "name": "Kaydet",
+        "h": 44,
+        "w": 80.796875
+      }
+    ],
+    "scrollHeight": 943,
+    "clientHeight": 943,
+    "url": "#/kullanicilar"
+  },
+  {
+    "name": "16-appearance",
+    "width": 390,
+    "headings": [
+      {
+        "text": "Ayarlar",
+        "height": 32,
+        "margin": "0px"
+      },
+      {
+        "text": "Yedekleme durumu",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Veritabanı yedekleri",
+        "height": 40,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Otomatik yedekleme",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Gerçek veriye başla",
+        "height": 20,
+        "margin": "0px 0px 12px"
+      },
+      {
+        "text": "Uygulama bilgileri",
+        "height": 20,
+        "margin": "4px 0px 0px"
+      }
+    ],
+    "buttons": [
+      {
+        "name": "Yedek al",
+        "h": 44,
+        "w": 97.578125
+      },
+      {
+        "name": "Tarih sıralaması",
+        "h": 44,
+        "w": 47.25
+      },
+      {
+        "name": "Yedek dosyası yükle",
+        "h": 44,
+        "w": 188.609375
+      },
+      {
+        "name": "Komutu kopyala",
+        "h": 44,
+        "w": 133.0625
+      },
+      {
+        "name": "Ayarları kaydet",
+        "h": 44,
+        "w": 125.78125
+      },
+      {
+        "name": "Demo verilerini temizle",
+        "h": 44,
+        "w": 178.890625
+      },
+      {
+        "name": "Fabrika ayarlarına sıfırla",
+        "h": 44,
+        "w": 186.078125
+      }
+    ],
+    "scrollHeight": 1618,
+    "clientHeight": 943,
+    "url": "#/ayarlar"
+  }
+]

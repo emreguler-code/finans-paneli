@@ -5,6 +5,7 @@ import {
   orderNotifications,
   notificationSource,
   readableAlertDetail,
+  alertAmountParts,
 } from "../src/notification-utils.mjs";
 import {
   currentVehicleRecord,
@@ -114,4 +115,27 @@ test("Policy validity and payment status remain independent and estimates do not
     vehiclePaid({ ...r, payment_events: [], estimated: true }, data),
     0,
   );
+});
+
+test("Alert amount promotion preserves signs and money inside descriptions", () => {
+  assert.deepEqual(
+    alertAmountParts("Kasa · İade -100,00 TL düzeltmesi · 1.234,56 TL"),
+    {
+      amount: "1.234,56 TL",
+      secondary: "Kasa · İade -100,00 TL düzeltmesi",
+    },
+  );
+  assert.deepEqual(alertAmountParts("Kasa · −1.234,56 TL"), {
+    amount: "−1.234,56 TL",
+    secondary: "Kasa",
+  });
+  assert.deepEqual(alertAmountParts("Kasa · -1.234,56 TL"), {
+    amount: "-1.234,56 TL",
+    secondary: "Kasa",
+  });
+  const prose = "KMH · Kullanılan limit 100,00 TL. Tahmin için oranı girin.";
+  assert.deepEqual(alertAmountParts(prose), {
+    amount: undefined,
+    secondary: prose,
+  });
 });

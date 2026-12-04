@@ -466,37 +466,6 @@ export function PartyEntryForm({
           >
             <div className="transaction-heading">
               <h2>{e.id ? "İşlemi düzenle" : "Yeni işlem"}</h2>
-              <div
-                className="operation-choices"
-                role="group"
-                aria-label="İşlem"
-              >
-                {options
-                  .filter((op) => op !== "purchase_no_invoice")
-                  .map((op) => (
-                    <button
-                      key={op}
-                      type="button"
-                      aria-pressed={
-                        f.operation === op ||
-                        (op === "employee_purchase" && borcland) ||
-                        (op === "staff_credit" &&
-                          ["salary", "meal", "collection", "payment"].includes(
-                            f.operation,
-                          )) ||
-                        (op === "purchase_invoice" &&
-                          f.operation === "purchase_no_invoice")
-                      }
-                      onClick={() => choose(op)}
-                    >
-                      {op === "purchase_invoice"
-                        ? "Alış"
-                        : context.settlement && op === "expense"
-                          ? "Ödeme"
-                          : operations[op]}
-                    </button>
-                  ))}
-              </div>
               <div className="transaction-meta">
                 <div className="cari-field compact-date">
                   <DatePicker
@@ -609,6 +578,37 @@ export function PartyEntryForm({
                     )}
                   </Popover>
                 )}
+              </div>
+              <div
+                className="operation-choices"
+                role="group"
+                aria-label="İşlem"
+              >
+                {options
+                  .filter((op) => op !== "purchase_no_invoice")
+                  .map((op) => (
+                    <button
+                      key={op}
+                      type="button"
+                      aria-pressed={
+                        f.operation === op ||
+                        (op === "employee_purchase" && borcland) ||
+                        (op === "staff_credit" &&
+                          ["salary", "meal", "collection", "payment"].includes(
+                            f.operation,
+                          )) ||
+                        (op === "purchase_invoice" &&
+                          f.operation === "purchase_no_invoice")
+                      }
+                      onClick={() => choose(op)}
+                    >
+                      {op === "purchase_invoice"
+                        ? "Alış"
+                        : context.settlement && op === "expense"
+                          ? "Ödeme"
+                          : operations[op]}
+                    </button>
+                  ))}
               </div>
             </div>
             <input

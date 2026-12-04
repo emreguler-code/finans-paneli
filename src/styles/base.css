@@ -1017,7 +1017,7 @@ footer {
   background: var(--palette-17263344);
   width: 100%;
   height: 100%;
-  backdrop-filter: blur(1px);
+  backdrop-filter: none;
 }
 .drawer {
   position: absolute;
@@ -1066,7 +1066,7 @@ footer {
 }
 form label {
   display: block;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
   font-size: var(--text-body);
   font-weight: 500;
 }
@@ -1079,7 +1079,7 @@ form select,
 form textarea {
   display: block;
   width: 100%;
-  margin-top: 7px;
+  margin-top: 4px;
   border: 1px solid var(--control-border);
   padding: 10px 12px;
   border-radius: var(--radius-control);

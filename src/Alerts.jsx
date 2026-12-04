@@ -2,6 +2,7 @@ import { staffAccrualAlerts } from "./staff-automation.mjs";
 import {
   notificationLevels,
   readableAlertDetail,
+  alertAmountParts,
 } from "./notification-utils.mjs";
 
 import { CircleAlert, Info, ChevronRight } from "lucide-react";
@@ -197,26 +198,21 @@ export function collectAlerts(data) {
     }
   return alerts;
 }
-export function AlertNotice({ alert, onOpen }) {
+export function AlertNotice({ alert, onOpen, context }) {
   if (!alert) return null;
   const Icon = alert.level === "info" ? Info : CircleAlert;
-  const parts = readableAlertDetail(alert.detail).split(/(\d[\d.]*,\d{2} TL)/g);
+  const detail = readableAlertDetail(alert.detail);
+  const { amount, secondary } = alertAmountParts(detail);
   const content = (
     <>
       <Icon size={18} />
-      <span>
-        <strong>{alert.title}</strong>
-        <small>
-          {parts.map((part, i) =>
-            /^[\d.]+,\d{2} TL$/.test(part) ? (
-              <span className="money-nowrap" key={i}>
-                {part}
-              </span>
-            ) : (
-              part
-            ),
-          )}
-        </small>
+      <span className="alert-content">
+        <span className="alert-heading">
+          <strong>{alert.title}</strong>
+          {amount && <b className="money-nowrap">{amount}</b>}
+        </span>
+        {context && <small className="alert-context">{context}</small>}
+        <small>{secondary}</small>
       </span>
       {onOpen && <ChevronRight size={16} />}
     </>

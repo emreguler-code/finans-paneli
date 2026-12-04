@@ -94,7 +94,7 @@ export function PartyMonthlySummary({ party, data }) {
         )}
       </div>
       {summary.net > 0 && summary.inner.length > 0 ? (
-        <>
+        <div className="monthly-distribution">
           <div
             className="party-donut"
             role="img"
@@ -212,7 +212,7 @@ export function PartyMonthlySummary({ party, data }) {
                 </div>
               ))}
           </div>
-        </>
+        </div>
       ) : (
         <p className="monthly-empty">
           {summary.notice ||

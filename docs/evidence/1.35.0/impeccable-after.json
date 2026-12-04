@@ -1,0 +1,699 @@
+[
+  {
+    "surface": "01-overview",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/ozet",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "02-parties",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/cariler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "03-settlement",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/odemeler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "04-plan",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "cramped-padding",
+        "name": "Cramped padding",
+        "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/odeme-plani",
+        "line": 0,
+        "snippet": "<span> \"plan-count\": children flush against bg on top (no inset)",
+        "selector": "span.plan-count"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/odeme-plani",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "05-accounts",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/hesaplar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "06-cards",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kartlar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "07-campaigns",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kampanyalar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "08-vehicles",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/araclar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "09-reports",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/raporlar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "10-users",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "11-settings",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/ayarlar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "12-notifications",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/bildirimler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "13-search",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/arama?q=Demo",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "14-card-ledger",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kartlar/3?tab=D%C3%B6nem+i%C3%A7i+i%C5%9Flemler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "15-vehicle-detail",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/araclar/2",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "16-user-edit",
+    "width": 1440,
+    "findings": [
+      {
+        "antipattern": "icon-tile-stack",
+        "name": "Icon tile stacked above heading",
+        "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "36x36px icon tile above h2 \"Kullanıcı bilgileri\"",
+        "selector": "h2.record-form-heading"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "01-overview",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/ozet",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "02-parties",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/cariler",
+        "line": 0,
+        "snippet": "\"yerde.\" alone on the last of 2 lines (18% of the measure)",
+        "advisory": true,
+        "selector": "p"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/cariler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "03-settlement",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/odemeler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "04-plan",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/odeme-plani",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "05-accounts",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/hesaplar",
+        "line": 0,
+        "snippet": "\"yerde.\" alone on the last of 2 lines (20% of the measure)",
+        "advisory": true,
+        "selector": "div.page-heading-identity > div > p"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/hesaplar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "06-cards",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kartlar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "07-campaigns",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/kampanyalar",
+        "line": 0,
+        "snippet": "\"takibi.\" alone on the last of 2 lines (19% of the measure)",
+        "advisory": true,
+        "selector": "div > p"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kampanyalar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "08-vehicles",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/araclar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "09-reports",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/raporlar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "10-users",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "\"yetkileri.\" alone on the last of 2 lines (27% of the measure)",
+        "advisory": true,
+        "selector": "div.page-heading-identity > div > p"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "11-settings",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/ayarlar",
+        "line": 0,
+        "snippet": "\"saklanır.\" alone on the last of 2 lines (16% of the measure)",
+        "advisory": true,
+        "selector": "header > div:nth-of-type(1) > p"
+      },
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/ayarlar",
+        "line": 0,
+        "snippet": "\"oluşturmaz.\" alone on the last of 3 lines (22% of the measure)",
+        "advisory": true,
+        "selector": "form > p:nth-of-type(2)"
+      },
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/ayarlar",
+        "line": 0,
+        "snippet": "\"korunur.\" alone on the last of 3 lines (17% of the measure)",
+        "advisory": true,
+        "selector": "section.panel.settings-module:nth-of-type(2) > p:nth-of-type(1)"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/ayarlar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "12-notifications",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/bildirimler",
+        "line": 0,
+        "snippet": "\"kayıtlar.\" alone on the last of 2 lines (23% of the measure)",
+        "advisory": true,
+        "selector": "div.page-heading-identity > div > p"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/bildirimler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "13-search",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/arama?q=Demo",
+        "line": 0,
+        "snippet": "\"kayıtlar\" alone on the last of 2 lines (21% of the measure)",
+        "advisory": true,
+        "selector": "div > p"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/arama?q=Demo",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "14-card-ledger",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kartlar/3?tab=D%C3%B6nem+i%C3%A7i+i%C5%9Flemler",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "15-vehicle-detail",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/araclar/2",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  },
+  {
+    "surface": "16-user-edit",
+    "width": 390,
+    "findings": [
+      {
+        "antipattern": "straggler",
+        "name": "Straggler",
+        "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "\"yetkileri.\" alone on the last of 2 lines (27% of the measure)",
+        "advisory": true,
+        "selector": "div.page-heading-identity > div > p"
+      },
+      {
+        "antipattern": "icon-tile-stack",
+        "name": "Icon tile stacked above heading",
+        "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "44x44px icon tile above h2 \"Kullanıcı bilgileri\"",
+        "selector": "h2.record-form-heading"
+      },
+      {
+        "antipattern": "overused-font",
+        "name": "Overused font",
+        "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://127.0.0.1:37817/#/kullanicilar",
+        "line": 0,
+        "snippet": "Primary font: inter (100% of text)",
+        "selector": "body"
+      }
+    ]
+  }
+]

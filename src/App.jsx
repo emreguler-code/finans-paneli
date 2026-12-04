@@ -1040,11 +1040,10 @@ export function App({ initialData, onLogout }) {
               </button>
             )}
             <button
-              onClick={() =>
-                setDrawer({
-                  type: "info",
-                })
-              }
+              onClick={() => {
+                shell.setOpen(false);
+                setDrawer({ type: "info" });
+              }}
             >
               <Settings size={18} />
               <span>Görünüm ve bilgiler</span>
@@ -1411,7 +1410,6 @@ export function App({ initialData, onLogout }) {
             >
               <div className="drawer-heading">
                 <div>
-                  <span className="eyebrow">AYRINTI</span>
                   <h2 id="drawer-title">
                     {drawer.type === "tx"
                       ? "Hareket ayrıntısı"

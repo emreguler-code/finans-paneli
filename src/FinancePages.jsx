@@ -647,7 +647,7 @@ export function FinancePages({
       onSort={setSort}
       autoCreate={settle || Boolean(party)}
       settlement={settle}
-      title={party ? "Cari hareketleri" : undefined}
+      title={party ? "Cari hareketleri" : "Hareketler"}
       scope={
         <>
           {" "}

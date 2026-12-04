@@ -10,6 +10,7 @@
   display: none;
 }
 .drawer-layer {
+  z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,7 +20,7 @@
   bottom: auto;
 }
 .backdrop {
-  backdrop-filter: blur(5px);
+  backdrop-filter: none;
   background: var(--palette-202c3933);
 }
 .drawer,
@@ -612,4 +613,11 @@
   .limit-legend span {
     white-space: normal;
   }
+}
+
+.drawer > dl {
+  margin: 12px 0;
+}
+.drawer > dl > div {
+  padding: 8px 0;
 }

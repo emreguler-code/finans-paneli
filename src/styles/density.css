@@ -359,6 +359,9 @@ h3 {
   }
 }
 @container ledger (width < 880px) {
+  .layout-shell .ledger-view .finance-table thead {
+    display: none;
+  }
   .mobile-ledger-head {
     display: grid;
     grid-template-columns: 100px minmax(0, 1fr) 80px minmax(120px, auto);
@@ -376,6 +379,16 @@ h3 {
     grid-template-columns: 100px minmax(0, 1fr) 80px minmax(120px, auto);
     gap: 4px 12px;
     align-items: center;
+  }
+  .layout-shell .mobile-movement-labels .cari-badge {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 0 auto;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    padding: 2px 8px;
   }
   .mobile-movement-labels {
     display: flex;
@@ -420,7 +433,7 @@ h3 {
   }
   .mobile-movement-date {
     grid-column: 1;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
     font-size: 12px;
   }
   .mobile-movement-info {
@@ -428,6 +441,10 @@ h3 {
   }
   .mobile-movement-creator {
     grid-column: 2;
+    display: none;
+  }
+  .expanded .mobile-movement-creator {
+    display: block;
   }
   .mobile-movement-money {
     grid-column: 2;
@@ -551,4 +568,58 @@ h3 {
   padding-top: 4px;
   padding-bottom: 4px;
   line-height: 20px;
+}
+
+/* Small visual surface, full non-overlapping pointer target. */
+@media (pointer: coarse), (any-pointer: coarse), (max-width: 760px) {
+  .layout-shell
+    :is(.list-icon, .icon-button, .date-trigger, .secondary-button.icon-only) {
+    position: relative;
+    isolation: isolate;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px;
+    border-color: transparent;
+    background: transparent;
+  }
+  .layout-shell
+    :is(
+      .list-icon,
+      .icon-button,
+      .date-trigger,
+      .secondary-button.icon-only
+    )::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: -1;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-raised);
+    pointer-events: none;
+  }
+  .layout-shell
+    :is(
+      .list-icon,
+      .icon-button,
+      .date-trigger,
+      .secondary-button.icon-only
+    ):hover::before {
+    background: var(--surface-hover);
+  }
+  .layout-shell .date-trigger:not(.icon-only) {
+    width: auto;
+  }
+  .layout-shell .operation-choices button {
+    min-height: 44px;
+  }
+}
+
+.layout-shell .summary-field.summary-metadata .summary-value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: left;
 }

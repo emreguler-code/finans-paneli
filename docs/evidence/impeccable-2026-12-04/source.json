@@ -1,0 +1,119 @@
+[
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/accounts-ledger.css",
+    "line": 83,
+    "snippet": ".ledger-view .expanded td:first-child — inset box-shadow 3px stripe on a row or cell (left edge)",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/app-shell.css",
+    "line": 570,
+    "snippet": ".layout-shell .ledger-view tr.expanded > .mobile-ledger-cell — inset box-shadow 3px stripe on a row or cell (left edge)",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/fonts.css",
+    "line": 2,
+    "snippet": "font-family: Inter",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/fonts.css",
+    "line": 9,
+    "snippet": "font-family: Inter",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/fonts.css",
+    "line": 16,
+    "snippet": "font-family: Inter",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/inline-editor.css",
+    "line": 278,
+    "snippet": ".layout-shell .ledger-new-row > td:first-child, .layout-shell .ledger-new-details > td — inset box-shadow 2px stripe on a row or cell (left edge)",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/refinements.css",
+    "line": 659,
+    "snippet": ".ledger-view .expanded td[data-label=\"Tarih\"] — inset box-shadow 3px stripe on a row or cell (left edge)",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/responsive.css",
+    "line": 48,
+    "snippet": ".ledger-view .expanded td:first-child — inset box-shadow 3px stripe on a row or cell (left edge)",
+    "importedBy": [
+      "index.css"
+    ]
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/finans-paneli/src/styles/responsive.css",
+    "line": 483,
+    "snippet": ".ledger-view .ledger-action-row > td — inset box-shadow 3px stripe on a row or cell (left edge)",
+    "importedBy": [
+      "index.css"
+    ]
+  }
+]

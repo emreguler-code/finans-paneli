@@ -1,0 +1,69 @@
+[
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://127.0.0.1:56461/#/odeme-plani",
+    "line": 0,
+    "snippet": "4.3:1 (need 4.5:1) — text #b54343 on #f5e1e1",
+    "advisory": true,
+    "selector": "em"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://127.0.0.1:56461/#/odeme-plani",
+    "line": 0,
+    "snippet": "4.1:1 (need 4.5:1) — text #087f8c on #e4f2f4",
+    "selector": "div.plan-views > button.active"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://127.0.0.1:56461/#/odeme-plani",
+    "line": 0,
+    "snippet": "3.1:1 (need 4.5:1) — text #83929c on #fafbfc (and 2 more)",
+    "selector": "button.plan-day.outside:nth-of-type(1) > header > strong"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://127.0.0.1:56461/#/odeme-plani",
+    "line": 0,
+    "snippet": "<span> \"plan-count\": children flush against bg on top (no inset)",
+    "selector": "span.plan-count"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:56461/#/odeme-plani",
+    "line": 0,
+    "snippet": "Primary font: inter (100% of text)",
+    "selector": "body"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://127.0.0.1:56461/#/odeme-plani",
+    "line": 0,
+    "snippet": "pixel contrast 1.7:1 median 1.7:1 (need 4.5:1) on opacity stack \"1\"",
+    "selector": "button.plan-day.outside:nth-of-type(33) > header > strong"
+  }
+]

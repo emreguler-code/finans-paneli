@@ -306,6 +306,9 @@ export function EntityDialog({ context, data, onClose, onState, notify }) {
       }
     >
       <EntryForm onSubmit={save}>
+        {entity === "user" && editing && (
+          <h2 className="record-form-heading">Kullanıcı bilgileri</h2>
+        )}
         <div className="sheet-scroll">
           {mode === "status" ? (
             <>

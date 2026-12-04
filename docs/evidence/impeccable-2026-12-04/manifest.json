@@ -1,0 +1,226 @@
+[
+  {
+    "name": "01-overview",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/ozet"
+  },
+  {
+    "name": "02-parties",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 3,
+    "route": "#/cariler"
+  },
+  {
+    "name": "03-settlement",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 4,
+    "route": "#/odemeler"
+  },
+  {
+    "name": "04-plan",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 6,
+    "route": "#/odeme-plani"
+  },
+  {
+    "name": "05-accounts",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/hesaplar"
+  },
+  {
+    "name": "06-cards",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/kartlar"
+  },
+  {
+    "name": "07-campaigns",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/kampanyalar"
+  },
+  {
+    "name": "08-vehicles",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/araclar"
+  },
+  {
+    "name": "09-reports",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 4,
+    "route": "#/raporlar"
+  },
+  {
+    "name": "10-users",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/kullanicilar"
+  },
+  {
+    "name": "11-settings",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 3,
+    "route": "#/ayarlar"
+  },
+  {
+    "name": "12-notifications",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/bildirimler"
+  },
+  {
+    "name": "13-search",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/arama?q=Demo"
+  },
+  {
+    "name": "14-card-ledger",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 4,
+    "route": "#/kartlar/3?tab=D%C3%B6nem+i%C3%A7i+i%C5%9Flemler"
+  },
+  {
+    "name": "15-vehicle-detail",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 4,
+    "route": "#/araclar/2"
+  },
+  {
+    "name": "16-user-edit",
+    "width": 1440,
+    "exitCode": 2,
+    "findings": 4,
+    "route": "#/kullanicilar"
+  },
+  {
+    "name": "01-overview",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 1,
+    "route": "#/ozet"
+  },
+  {
+    "name": "02-parties",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/cariler"
+  },
+  {
+    "name": "03-settlement",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 3,
+    "route": "#/odemeler"
+  },
+  {
+    "name": "04-plan",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 6,
+    "route": "#/odeme-plani"
+  },
+  {
+    "name": "05-accounts",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/hesaplar"
+  },
+  {
+    "name": "06-cards",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 1,
+    "route": "#/kartlar"
+  },
+  {
+    "name": "07-campaigns",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/kampanyalar"
+  },
+  {
+    "name": "08-vehicles",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 1,
+    "route": "#/araclar"
+  },
+  {
+    "name": "09-reports",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 3,
+    "route": "#/raporlar"
+  },
+  {
+    "name": "10-users",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/kullanicilar"
+  },
+  {
+    "name": "11-settings",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 4,
+    "route": "#/ayarlar"
+  },
+  {
+    "name": "12-notifications",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/bildirimler"
+  },
+  {
+    "name": "13-search",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 2,
+    "route": "#/arama?q=Demo"
+  },
+  {
+    "name": "14-card-ledger",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 3,
+    "route": "#/kartlar/3?tab=D%C3%B6nem+i%C3%A7i+i%C5%9Flemler"
+  },
+  {
+    "name": "15-vehicle-detail",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 3,
+    "route": "#/araclar/2"
+  },
+  {
+    "name": "16-user-edit",
+    "width": 390,
+    "exitCode": 2,
+    "findings": 4,
+    "route": "#/kullanicilar"
+  }
+]

@@ -192,6 +192,26 @@ data.events.push({
   plan: { role: "cash", parent_id: 1, index: 1, count: 1 },
   managed_parent_id: 1,
 });
+data.events.push({
+  ...events[0],
+  id: 9002,
+  party_id: null,
+  party_name: "",
+  operation: "expense",
+  kind: "Harcama",
+  card_id: 1,
+  card_name: "Test World",
+  account_id: null,
+  event_date: "2026-10-13",
+  period_date: "2027-01-01",
+  amount_cents: 10000,
+  party_effect: 0,
+  card_effect: 10000,
+  cash_effect: 0,
+  description: "Mobil rozet kabul kaydı",
+  cancelled: false,
+  scheduled: false,
+});
 const results = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
@@ -542,6 +562,46 @@ const server = http.createServer((req, res) => {
               return a.right <= b.right + 1 && a.bottom <= b.bottom + 1;
             }),
           );
+          if (width <= 760) {
+            const date = form
+              .locator(".transaction-meta .date-trigger")
+              .first();
+            ok(
+              type + " icon keeps a full touch target " + width,
+              await date.evaluate((n) => {
+                const r = n.getBoundingClientRect();
+                const face = getComputedStyle(n, "::before");
+                return (
+                  r.width >= 44 &&
+                  r.height >= 44 &&
+                  parseFloat(face.width) <= r.width - 8
+                );
+              }),
+            );
+            await date.click({ position: { x: 1, y: 22 } });
+            await p.locator(".radix-popover").waitFor();
+            ok(type + " icon target edge opens calendar " + width, true);
+            await p.keyboard.press("Escape");
+            const heading = form.locator(".transaction-heading");
+            ok(
+              type + " tools share the title band " + width,
+              await heading.evaluate((n) => {
+                const title = n.querySelector("h2").getBoundingClientRect();
+                const tools = n
+                  .querySelector(".transaction-meta")
+                  .getBoundingClientRect();
+                const choices = n
+                  .querySelector(".operation-choices")
+                  .getBoundingClientRect();
+                return (
+                  Math.abs(
+                    (title.top + title.bottom) / 2 -
+                      (tools.top + tools.bottom) / 2,
+                  ) <= 2 && choices.top >= title.bottom
+                );
+              }),
+            );
+          }
           if (width === 1440 || width === 390) await shot(type + "-" + width);
         }
         await p.setViewportSize({ width: 1440, height: 1000 });
@@ -672,6 +732,13 @@ const server = http.createServer((req, res) => {
       );
       await shot("profile-desktop");
       await p.setViewportSize({ width: 390, height: 900 });
+      ok(
+        "Touch profile disclosure keeps full hit area",
+        await supplierSection.evaluate(
+          (n) => n.getBoundingClientRect().height >= 44,
+        ),
+      );
+
       ok(
         "Narrow profile has no horizontal overflow",
         await profile.evaluate((n) => n.scrollWidth <= n.clientWidth + 1),
@@ -903,6 +970,65 @@ const server = http.createServer((req, res) => {
           .evaluate((n) => n.getBoundingClientRect().width === 0),
       );
       await shot("users-desktop");
+      await p.goto(base + "/#/kartlar/1");
+      await form.waitFor();
+      await p
+        .getByRole("button", { name: "Gelecek Dönem", exact: true })
+        .click();
+      for (const width of [390, 320]) {
+        await p.setViewportSize({ width, height: 900 });
+        ok(
+          "Mobile ledger hides desktop column header " + width,
+          await p
+            .locator(".finance-table thead")
+            .evaluate((n) => getComputedStyle(n).display === "none"),
+        );
+        ok(
+          "Mobile operation label stays on one line " + width,
+          await p
+            .locator(".mobile-movement-labels .cari-badge")
+            .evaluateAll((nodes) => {
+              const labels = nodes.filter(
+                (n) =>
+                  n.getBoundingClientRect().width &&
+                  n.textContent === "Harcama",
+              );
+              return (
+                labels.length > 0 &&
+                labels.every(
+                  (n) =>
+                    n.getBoundingClientRect().height <=
+                    parseFloat(getComputedStyle(n).lineHeight) + 6,
+                )
+              );
+            }),
+        );
+      }
+      await p.goto(base + "/#/ayarlar");
+      await p.getByRole("button", { name: "Menüyü aç", exact: true }).click();
+      await p
+        .locator(".sidebar")
+        .getByRole("button", { name: "Görünüm ve bilgiler", exact: true })
+        .click();
+      const info = p.getByRole("dialog", {
+        name: "Uygulama bilgileri",
+        exact: true,
+      });
+      await info.waitFor();
+      ok(
+        "Mobile information closes navigation before modal",
+        (await p.locator(".app").getAttribute("data-sidebar")) !== "drawer",
+      );
+      ok(
+        "Information overlay has no blur",
+        await p
+          .locator(".drawer-layer .backdrop")
+          .evaluate((n) => getComputedStyle(n).backdropFilter === "none"),
+      );
+      await info
+        .getByRole("button", { name: "Paneli kapat", exact: true })
+        .click();
+      await p.setViewportSize({ width: 1440, height: 1000 });
       await p.goto(base + "/#/raporlar");
       await p.getByText("Hesap ve etiket dağılımları", { exact: true }).click();
       await p.locator(".report-distributions").waitFor({ state: "visible" });

@@ -202,6 +202,7 @@ export function AccountSummary({ item: a, isCard, data, open }) {
             },
             {
               label: "Bağlı hesap",
+              metadata: true,
               value: linked?.name || "Bağlı hesap seçilmedi",
               help: "Kart sahibi: " + (a.holder || "Belirtilmedi"),
             },

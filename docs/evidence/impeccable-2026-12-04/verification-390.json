@@ -1,0 +1,112 @@
+{
+  "width": 390,
+  "plan": [
+    {
+      "text": "Aylık",
+      "tag": "BUTTON",
+      "disabled": false,
+      "ariaDisabled": null,
+      "opacity": "1",
+      "color": "rgb(8, 127, 140)",
+      "bg": "rgb(228, 242, 244)",
+      "font": "12px",
+      "weight": "400"
+    },
+    {
+      "text": "30",
+      "tag": "BUTTON",
+      "disabled": false,
+      "ariaDisabled": null,
+      "opacity": "0.5",
+      "color": "rgb(131, 146, 156)",
+      "bg": "rgb(250, 251, 252)",
+      "font": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "1 kayıt",
+      "tag": "SPAN",
+      "ariaDisabled": null,
+      "opacity": "1",
+      "color": "rgb(89, 104, 121)",
+      "bg": "rgb(237, 241, 243)",
+      "font": "12px",
+      "weight": "400"
+    },
+    {
+      "text": "1",
+      "tag": "BUTTON",
+      "disabled": false,
+      "ariaDisabled": null,
+      "opacity": "0.5",
+      "color": "rgb(131, 146, 156)",
+      "bg": "rgb(250, 251, 252)",
+      "font": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "2",
+      "tag": "BUTTON",
+      "disabled": false,
+      "ariaDisabled": null,
+      "opacity": "0.5",
+      "color": "rgb(131, 146, 156)",
+      "bg": "rgb(250, 251, 252)",
+      "font": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "3",
+      "tag": "BUTTON",
+      "disabled": false,
+      "ariaDisabled": null,
+      "opacity": "0.5",
+      "color": "rgb(131, 146, 156)",
+      "bg": "rgb(250, 251, 252)",
+      "font": "14px",
+      "weight": "400"
+    }
+  ],
+  "badges": [
+    {
+      "text": "Harcama",
+      "w": 65,
+      "h": 42,
+      "font": "12px",
+      "line": "18px",
+      "padding": "3px 8px",
+      "whiteSpace": "normal",
+      "overflowWrap": "anywhere"
+    },
+    {
+      "text": "Harcama",
+      "w": 0,
+      "h": 0,
+      "font": "12px",
+      "line": "18px",
+      "padding": "3px 8px",
+      "whiteSpace": "normal",
+      "overflowWrap": "break-word"
+    },
+    {
+      "text": "Harcama",
+      "w": 65,
+      "h": 42,
+      "font": "12px",
+      "line": "18px",
+      "padding": "3px 8px",
+      "whiteSpace": "normal",
+      "overflowWrap": "anywhere"
+    },
+    {
+      "text": "Harcama",
+      "w": 0,
+      "h": 0,
+      "font": "12px",
+      "line": "18px",
+      "padding": "3px 8px",
+      "whiteSpace": "normal",
+      "overflowWrap": "break-word"
+    }
+  ]
+}

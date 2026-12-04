@@ -55,16 +55,29 @@ export function SummaryBar({
           className="summary-fields"
           style={{ "--summary-count": items.length }}
         >
-          {items.map(({ label, value, help, tone = "", primary = false }) => (
-            <div
-              className={"summary-field " + (primary ? "summary-primary" : "")}
-              key={label}
-            >
-              <span>{label}</span>
-              <div className={"summary-value " + tone}>{value}</div>
-              {help && <small>{help}</small>}
-            </div>
-          ))}
+          {items.map(
+            ({
+              label,
+              value,
+              help,
+              tone = "",
+              primary = false,
+              metadata = false,
+            }) => (
+              <div
+                className={
+                  "summary-field " +
+                  (primary ? "summary-primary " : "") +
+                  (metadata ? "summary-metadata" : "")
+                }
+                key={label}
+              >
+                <span>{label}</span>
+                <div className={"summary-value " + tone}>{value}</div>
+                {help && <small>{help}</small>}
+              </div>
+            ),
+          )}
         </div>
         {children}
       </div>

@@ -20,7 +20,7 @@
 }
 .week-section h3 svg,
 .context-block h3 svg {
-  color: var(--accent);
+  color: var(--text-accent);
 }
 .week-period {
   color: var(--muted);
@@ -37,7 +37,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 4px;
   min-width: 0;
   min-height: 86px;
   padding: 8px 0;
@@ -69,7 +69,7 @@
 }
 .week-day.visit {
   background: var(--surface-hover);
-  color: var(--accent);
+  color: var(--text-accent);
 }
 .week-day.visit .day-dot,
 .week-day.past-visit .day-dot {
@@ -112,7 +112,7 @@
 .week-legend {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 4px;
   overflow-x: auto;
   white-space: nowrap;
   margin-top: 12px;
@@ -143,7 +143,7 @@
 .customer-history {
   border-top: 1px solid var(--line);
   padding-top: 20px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .party-compact-info {
   display: flex;
@@ -270,7 +270,7 @@
 .monthly-totals span {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
   color: var(--muted);
   font-size: 12px;
 }
@@ -284,7 +284,7 @@
   position: relative;
   width: 208px;
   height: 208px;
-  margin: 12px auto;
+  margin: 0 auto;
 }
 .donut-center {
   position: absolute;
@@ -343,7 +343,7 @@
 }
 .monthly-foot {
   border-top: 1px solid var(--line);
-  margin-top: 20px;
+  margin-top: 12px;
   padding-top: 12px;
   display: flex;
   flex-direction: column;
@@ -369,7 +369,7 @@
 }
 .customer-history summary {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--text-accent);
   cursor: pointer;
 }
 .work-plan-days {
@@ -397,8 +397,8 @@
     background: transparent;
   }
   .party-context-tabs button[aria-selected="true"] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    color: var(--text-accent);
+    border-bottom-color: var(--text-accent);
   }
   .party-context-stack[data-tab="info"] .party-month-view,
   .party-context-stack[data-tab="month"] .party-info-view {
@@ -546,7 +546,7 @@
   border-radius: 8px;
 }
 .party-context .profile-fields > .check-label:has([data-state="checked"]) {
-  border-color: var(--accent);
+  border-color: var(--text-accent);
   background: var(--surface-hover);
 }
 @media (max-width: 760px) {
@@ -555,5 +555,21 @@
     [data-record-inline="true"]
     .entry-section-fields:has(.pos-options) {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.party-monthly {
+  container-type: inline-size;
+}
+.monthly-distribution {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+@container (min-width: 520px) {
+  .monthly-distribution {
+    grid-template-columns: 208px minmax(0, 1fr);
   }
 }

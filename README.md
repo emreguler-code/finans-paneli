@@ -1,4 +1,6 @@
-# Finans Paneli 1.34.0
+# Finans Paneli 1.35.0
+
+1.35.0: Site geneline rol temelli yerleşim; kompakt görünen mobil ikonlar ve güvenli hedefler, okunur kontrastlar, mobil hareketler, özet/uyarı/aylık grafik ve bilgi paneli düzeltmeleri. [Kapsam](docs/SURUM-1.35.0.md) · [Doğrulama](docs/TEST-RAPORU-1.35.0.md).
 
 1.34.0: Kaynak temelli ortak kompakt ölçüler, tablet form/liste düzeni, önizleme-hata-başarı akışı, POS etiketleri ve kullanıcı listesi düzeltmesi. [Kapsam](docs/SURUM-1.34.0.md) · [Doğrulama](docs/TEST-RAPORU-1.34.0.md).
 

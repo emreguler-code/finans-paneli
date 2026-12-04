@@ -173,11 +173,15 @@ export function NotificationsPage({
         </header>
         {rows.slice(0, limit).map((a) => (
           <div className="notification-list-item" key={a.id}>
-            <span className={"notification-severity " + a.level}>
-              {notificationLevels[a.level] || "Bilgi"} ·{" "}
-              {notificationSources[notificationSource(a)]}
-            </span>
-            <AlertNotice alert={a} onOpen={() => onOpenNotification(a)} />
+            <AlertNotice
+              alert={a}
+              context={
+                (notificationLevels[a.level] || "Bilgi") +
+                " · " +
+                notificationSources[notificationSource(a)]
+              }
+              onOpen={() => onOpenNotification(a)}
+            />
           </div>
         ))}
         {!rows.length && <p className="empty">Bu kapsamda bildirim yok.</p>}

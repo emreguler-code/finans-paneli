@@ -2048,3 +2048,25 @@ Kullanıcı kompaktlaştırmadan önce bilimsel tasarım kaynağına dayanan ana
 Kullanıcının “şimdilik bunları bir kodlayıp yayınla ve yeni sürümü tekrar inceleyelim” talimatı, 1.33 sonrası biriken notları ve kaynak temelli kompakt tasarım formülünü uygulama/test/GitHub Release/hosting ZIP yayını için yetkilendirir. Kapsam: global yoğunluk, tablet form/listesi, işlem geçiş sabitliği/efekti, önizleme-hata-başarı akışı, POS etiketleri/dikey gruplar ve kullanıcı listesi yerleşim hatası. Hosting yüklemesi kullanıcıdadır.
 
 1.34.0 uygulama/yayın kaydı: Birikmiş kompakt yoğunluk, tablet yerleşimi, geçiş, kayıt durumu, POS ve kullanıcı listesi notları uygulandı. Windows/Linux kabulü ve indirilen varlıkların checksum/byte eşliği tamamlandı. Kaynak/tag 69629ccc8d0fc10cb69b589bf663d653340a5dd4; Release v1.34.0. Güncel kurallar TASARIM-SOZLESMESI.md, gerçek doğrulama TEST-RAPORU-1.34.0.md içindedir. Sonraki yeni talepler ayrı not ve uygulama yetkisi gerektirir.
+
+### 3 Aralık 2026 — 1.34 kompakt düzeninin yeniden değerlendirilmesi
+
+Kullanıcı yeni kompakt düzeni beğenmedi: özellikle mobilde ikon/düğme yükseklikleri anlamlı bulunmadı; Son 5 işlem, Aylık özet, Uyarılar ve Hesaplar bileşenlerinde içerik tasarımı yapılmadan küçültme uygulandığını belirtti. Başlık, alt başlık, içerik ve eylemler arasındaki ilişkiler dahil kapsamlı yeni analiz istedi. Bu talep analiz/belgeleme kapsamındadır; yeni uygulama veya yayın yetkisi değildir. Mevcut tasarım sözleşmesi bu incelemeyle değiştirilmez. Yeni analiz, gerçek yerel sürümün sentetik verili masaüstü/tablet/telefon görüntüleri üzerinden görünür ikon, düğme yüzeyi ve dokunma hedefini ayrı değerlendirecek; bileşene özgü yerleşim ve kabul ölçütleri önerecektir.
+
+İnceleme tamamlandı: [1.34 düzeni: içerik, boşluk ve kontrol analizi](TASARIM-INCELEMESI-2026-12-03.md). Dört sorunlu bileşen ve işlem formu, üç genişlikte 18 yeni sentetik veri görüntüsüyle değerlendirildi. Görsel kontrol/dokunma hedefi ayrımı, ilişkiye göre boşluk tablosu, bileşen bazlı yerleşim önerileri ve kapsam sınırları raporlandı. Henüz uygulama/yayın yapılmadı.
+
+### 3 Aralık 2026 — Tasarım incelemesini tüm ana sayfalara genişletme
+
+Kullanıcı incelemenin yalnız belirttiği bölümlerle sınırlı kalmamasını; diğer sayfaların da aynı başlık/alt başlık/içerik/eylem ve görünür kontrol/dokunma hedefi mantığıyla ele alınmasını istedi. Mevcut analiz Genel bakış, Tahsilat & Ödeme, Ödeme Planı, kredi kartları, araçlar, raporlar, kullanıcılar, ayarlar, bildirimler, arama ve görünüm sayfaları ile temsilî detay/düzenleme durumlarını kapsayacak şekilde genişletilecek. Bu talep analiz kapsamını genişletir; henüz ürün kodu/yayın yetkisi değildir.
+
+Genişletilmiş inceleme tamamlandı: [Site genelinde yerleşim ve boşluk incelemesi](SITE-GENELI-TASARIM-INCELEMESI-2026-12-03.md). Diğer ana sayfalar, detaylar ve temsilî düzenleme/açılır durumlar 43 yeni masaüstü/telefon görüntüsüyle değerlendirildi. Mobil bilgi panelinin menü altında kalması, kart hareketlerinde rozet kırılması, kart/araç metadata hiyerarşisi ve üst üste boşluk sorumlulukları önceliklendirildi. Ortak bileşen aileleri ve sayfa bazlı öneriler hazır; kodlama/yayın yapılmadı.
+
+### 4 Aralık 2026 — Impeccable ile tasarım incelemesi
+
+Kullanıcı tasarımın Impeccable kullanılarak gözden geçirilmesini istedi. Impeccable CLI 4.13.2 mevcut; whoami kontrolünde oturum açılmadığı görüldü. Hesap gerektirmeyen kaynak taraması çalıştırıldı; kaynak/tarayıcı taramalarının gerçek kapsamı, otomatik tasarım uyarılarının proje sözleşmesiyle uyumu ve doğrulanmış bulgular ayrı raporlanacak. Bu talep inceleme kapsamındadır; ürün kodu, font, seçili satır vurgusu veya sürüm değişikliği yetkisi değildir. Canlı hosting incelenmeyecek.
+
+Impeccable incelemesi tamamlandı: [4 Aralık raporu](IMPECCABLE-TASARIM-INCELEMESI-2026-12-04.md). Kaynakta 9, 32 tarayıcı kontrolünde89 ham sonuç; tekrarlar ve sözleşmeyle çelişen Inter/kenar vurgusu tavsiyeleri ayrıştırıldı. Öncelikler: küçük metin kontrastı, etkin ay dışı günler, mobil hareket yerleşimi, kullanıcı formu hiyerarşisi ve anlamlı grup boşlukları. Bağımsız görsel/mekanik değerlendirme yapıldı; formal kritik/audit puanı verilmedi. Ürün kodu ve sürüm değişmedi.
+
+### 4 Aralık 2026 — 1.35.0 uygulama ve yayın yetkisi
+
+Kullanıcının “analizden çıkardıklarını uygula ve yeni sürümü kodlayıp yayınla” talimatı; 3–4 Aralık bileşen/site geneli/Impeccable analizlerinin uygulanmasını, yerel ve Windows/Linux doğrulamasını, depoya kaynak/paket kaydını ve GitHub Release yayınını yetkilendirir. Kapsam: rol temelli yoğunluk, mobil kontrol görünümü/hedef ayrımı, hareket yerleşimi, özet/metrik/metadata, son işlemler, aylık özet, uyarı/bildirimler, hesap/kart/araç, rapor/ayar/arama ve bilgi paneli katmanı/odak düzeni, kontrast. Inter, finansal anlamlar, izinler, veri ve taslak koruması korunur. Hosting yüklemesi kullanıcıdadır; doğrudan hosting erişimi yapılmaz.

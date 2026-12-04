@@ -298,6 +298,16 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
             <div className="transaction-main" inert={busy ? true : undefined}>
               <div className="transaction-heading">
                 <h2>{editing ? "İşlemi düzenle" : "Yeni işlem"}</h2>
+                <div className="transaction-meta">
+                  <DatePicker
+                    iconOnly
+                    value={form.date}
+                    today={data.today}
+                    label="İşlem tarihi"
+                    required
+                    onChange={(v) => change("date", v)}
+                  />
+                </div>
                 <div
                   className="operation-choices"
                   role="group"
@@ -313,16 +323,6 @@ export function TrackingDialog({ context, data, onClose, onState, notify }) {
                       {label}
                     </button>
                   ))}
-                </div>
-                <div className="transaction-meta">
-                  <DatePicker
-                    iconOnly
-                    value={form.date}
-                    today={data.today}
-                    label="İşlem tarihi"
-                    required
-                    onChange={(v) => change("date", v)}
-                  />
                 </div>
               </div>
               <div className="transaction-values">

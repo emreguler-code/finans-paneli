@@ -17,7 +17,7 @@
   flex: 0 0 14px;
 }
 .sort-label:hover {
-  color: var(--accent);
+  color: var(--text-accent);
 }
 .sort-label:focus-visible {
   outline: 2px solid var(--accent);
@@ -60,4 +60,11 @@
   .sort-label {
     min-height: var(--control-size);
   }
+}
+
+.sort-caption {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
 }

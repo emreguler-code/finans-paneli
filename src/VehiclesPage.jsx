@@ -434,11 +434,17 @@ export function VehiclesPage({
               },
               {
                 label: "Ruhsat sahibi",
+                metadata: true,
                 value: vehicle.owner || "Belirtilmedi",
               },
-              { label: "Model yılı", value: vehicle.year || "Belirtilmedi" },
+              {
+                label: "Model yılı",
+                metadata: true,
+                value: vehicle.year || "Belirtilmedi",
+              },
               {
                 label: "Kilometre güncellemesi",
+                metadata: true,
                 value: dateLabel(vehicle.km_updated),
               },
             ]}

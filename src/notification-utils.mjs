@@ -93,3 +93,17 @@ export function recentEvents(data, { source, partyId, sign = 0 } = {}) {
     )
     .slice(0, 5);
 }
+
+// Promote only a generated trailing amount; preserve signs and prose verbatim.
+export function alertAmountParts(detail) {
+  const amount = detail.match(/(?:^| · )([+−-]?\d[\d.]*,\d{2} TL)$/)?.[1];
+  return {
+    amount,
+    secondary: amount
+      ? detail
+          .slice(0, detail.length - amount.length)
+          .replace(/\s*·\s*$/, "")
+          .trim()
+      : detail,
+  };
+}

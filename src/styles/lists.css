@@ -179,7 +179,8 @@
   background: var(--palette-f1f8f9);
 }
 .plan-day.outside {
-  opacity: 0.5;
+  color: var(--muted);
+  background: var(--palette-fafbfc);
 }
 .plan-day header {
   display: flex;

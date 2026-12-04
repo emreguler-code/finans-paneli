@@ -368,12 +368,6 @@ export function SettingsPage({ data, notify }) {
                 Otomatik yedek yalnız hosting zamanlanmış göreviyle alınır.
                 Ayarlar'a girmek veya bu seçeneği açmak yedek oluşturmaz.
               </p>
-              <p>
-                Hosting cron görevini İstanbul saat diliminde her gün 03.00 için
-                api/backup-cron.php dosyasını PHP 8.3+ ile çalıştıracak şekilde
-                ayarlayın. Hosting saat dilimi UTC ise 00.00 seçin. Cron
-                kurulmadan otomatik yedek alınmaz.
-              </p>
               <CronSetup script={status?.cronScript} />
               <p>
                 Türü ne olursa olsun sunucuda en fazla 5 yedek tutulur. Yeni
@@ -605,6 +599,12 @@ function CronSetup({ script }) {
   return (
     <details className="cron-setup">
       <summary>Hosting cron kurulumu</summary>
+      <p>
+        Hosting cron görevini İstanbul saat diliminde her gün 03.00 için
+        api/backup-cron.php dosyasını PHP 8.3+ ile çalıştıracak şekilde
+        ayarlayın. Hosting saat dilimi UTC ise 00.00 seçin. Cron kurulmadan
+        otomatik yedek alınmaz.
+      </p>
       <label className="cari-field">
         PHP CLI yolu
         <input

@@ -65,6 +65,9 @@ export function SortFields({ sort, onSort, options, className = "" }) {
       role="group"
       aria-label="Sıralama başlıkları"
     >
+      {className.includes("ledger-mobile-sort") && (
+        <span className="sort-caption">Sırala</span>
+      )}
       {unique.map(({ key, label, value }) => (
         <SortLabel
           key={key}

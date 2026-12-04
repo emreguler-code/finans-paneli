@@ -1,0 +1,23 @@
+{
+  "cli": "4.13.2",
+  "engine": "0.1.36",
+  "application": "1.34.0",
+  "source_revision": "a5caba3",
+  "signed_in": false,
+  "source_findings": 9,
+  "browser_scans": 32,
+  "browser_findings": 89,
+  "browser_by_type": {
+    "low-contrast": 42,
+    "overused-font": 32,
+    "cramped-padding": 1,
+    "skipped-heading": 2,
+    "nested-cards": 2,
+    "straggler": 10
+  },
+  "browser_by_severity": {
+    "advisory": 43,
+    "warning": 46
+  },
+  "scope": "Local synthetic demo only; detect plus scoped layout diagnosis; not formal critique scoring or full accessibility audit"
+}

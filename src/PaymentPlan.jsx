@@ -496,7 +496,20 @@ export function PaymentPlan({
                       label(d) + ", " + entries.length + " planlanan işlem"
                     }
                     aria-pressed={selectedDate === d}
-                    onClick={() => setSelectedDate(d)}
+                    aria-controls="plan-selected-day"
+                    onClick={() => {
+                      setSelectedDate(d);
+                      if (window.matchMedia("(max-width: 760px)").matches) {
+                        requestAnimationFrame(() =>
+                          document
+                            .getElementById("plan-selected-day")
+                            ?.scrollIntoView({
+                              block: "nearest",
+                              behavior: "instant",
+                            }),
+                        );
+                      }
+                    }}
                   >
                     <header>
                       <strong>{new Date(d + "T12:00:00Z").getUTCDate()}</strong>
@@ -569,7 +582,7 @@ export function PaymentPlan({
           )}
         </section>
         <aside className="plan-aside">
-          <section className="panel selected-day-panel">
+          <section id="plan-selected-day" className="panel selected-day-panel">
             <div className="panel-heading">
               <div>
                 <h2>

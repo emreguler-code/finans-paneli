@@ -118,14 +118,16 @@ export function RecentActivity({
               {e.description || operationLabel(e)}
               {e.recent_ids && <small>Taksitli alışveriş toplamı</small>}
             </strong>
-            <small>
-              {source === "parties"
-                ? e.party_name
-                : e.card_name || e.account_name}{" "}
-              · {operationLabel(e)}
-            </small>
-            <small>
-              {dateLabel(e.event_date)} · {e.event_time?.slice(0, 5)}
+            <small className="activity-meta">
+              <span>
+                {source === "parties"
+                  ? e.party_name
+                  : e.card_name || e.account_name}{" "}
+                · {operationLabel(e)}
+              </span>
+              <span>
+                {dateLabel(e.event_date)} · {e.event_time?.slice(0, 5)}
+              </span>
             </small>
           </span>
           <span className={"activity-amount " + tone(effect(e))}>
