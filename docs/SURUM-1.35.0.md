@@ -11,3 +11,5 @@ Küçük metin için turkuaz, olumlu ve olumsuz ön planlar koyulaştırıldı; 
 Şema 13 ve finansal model korunur. 1.33/1.34 kurulumunda ek şema geçişi gerekmez; daha eski sürümlerde update.php ile şema 13'e geçilir. Hosting kurulumu kullanıcıdadır; gerçek config, veri, oturum veya yedek paketlenmez. Fiziksel iPad/telefon testi yapılmadı.
 
 Yayın/kabul durumu TEST-RAPORU-1.35.0.md içinde tutulur.
+
+Yayın tamamlandı: [GitHub Release v1.35.0](https://github.com/emreguler-code/finans-paneli/releases/tag/v1.35.0), [başarılı Windows/Linux kabulü](https://github.com/emreguler-code/finans-paneli/actions/runs/47323411155). Kaynak/tag 2af9c3654dc40647b083d572893c9f3e0ec0f26a. Dört varlık indirilerek doğrulandı; hosting ZIP depodakiyle birebir aynı.

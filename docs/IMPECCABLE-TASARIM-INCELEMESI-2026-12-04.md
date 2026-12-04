@@ -118,3 +118,5 @@ Aşağıdaki sayıların tamamı ham sonuç adedidir; önem puanı değildir. He
 Kimlik korunacak; ortak değerler anlamlı rol tokenlarına ayrılacak. Her aday aynı veri/genişlikte karşılaştırılmalı. Fiziksel cihaz/Safari, klavye/odak, ekran okuyucu, metin aralığı artırma, yüzde 200 zoom, uzun/hatalı taslak, dolu rapor ve tüm sekme kaydırma senaryoları bu taramanın kabulü değildir. 32 otomatik ekranın tamamında kapsamlı insan UX kabulü yapılmış sayılmaz. Performans puanı, erişilebilirlik sertifikası veya kullanıcı araştırmasına dayalı başarı oranı üretilmedi.
 
 **Sorular atlandı:** bu çalışma salt okunur inceleme; kullanıcı önceliği zaten site genelinde tutarlı yoğunluk ve sadelik olarak belirlenmiş durumda. Ürün kodu/sürüm değişikliği ve yayın yapılmadı.
+
+Uygulama tarihçesi: Bu rapordaki kabul edilen kapsam 4 Aralık 2026 açık uygulama/yayın talimatıyla 1.35.0 içinde uygulandı. Güncel uygulama kuralları TASARIM-SOZLESMESI.md, test/yayın durumu TEST-RAPORU-1.35.0.md içindedir; yukarıdaki analiz bulguları inceleme tarihinin kaydıdır.

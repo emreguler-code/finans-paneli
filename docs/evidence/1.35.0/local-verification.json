@@ -1,0 +1,66 @@
+{
+  "source": "2af9c3654dc40647b083d572893c9f3e0ec0f26a",
+  "node": "26.13.1",
+  "npm": "12.2.2",
+  "python": "3.12.14",
+  "unit": 101,
+  "worker": 4,
+  "forms": [
+    {
+      "engine": "chromium",
+      "checks": 159
+    }
+  ],
+  "browser": "Chromium passed",
+  "startup_cache": "Chromium passed",
+  "packaged_installation": "Chromium passed",
+  "packaged_api_checks": 240,
+  "demo_reconciliation_checks": 715,
+  "physical_device": false,
+  "ci": "https://github.com/emreguler-code/finans-paneli/actions/runs/47323411155",
+  "ci_status": "success",
+  "same_data_geometry": [
+    {
+      "component": "Recent activity,390px",
+      "before": 518,
+      "after": 440
+    },
+    {
+      "component": "Monthly summary,960px",
+      "before": 659.2,
+      "after": 476.2
+    }
+  ],
+  "windows": {
+    "status": "passed",
+    "forms": [
+      {
+        "engine": "firefox",
+        "checks": 156
+      },
+      {
+        "engine": "chromium",
+        "checks": 159
+      }
+    ],
+    "startup_cache": [
+      "firefox",
+      "chromium"
+    ]
+  },
+  "release": "https://github.com/emreguler-code/finans-paneli/releases/tag/v1.35.0",
+  "linux": [
+    {
+      "engine": "chromium",
+      "checks": 159
+    },
+    {
+      "engine": "webkit",
+      "checks": 156
+    },
+    {
+      "engine": "firefox",
+      "checks": 156
+    }
+  ]
+}

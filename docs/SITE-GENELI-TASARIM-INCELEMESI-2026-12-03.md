@@ -172,3 +172,5 @@ Tek bir küçültme kuralı yerine aşağıdaki ortak bileşen aileleri üzerind
 Her ana sayfa için masaüstü/tablet/telefon, normal/uzun içerik, boş/dolu durum, klavye odağı ve dokunma hedefleri ayrı kontrol edilmeli. Finansal ve metadata formları için zorunlu alan/hata/açılan ayrıntı; kart sekmeleri için kaydırma ve liste başlangıcı; rapor/takvim için etiket ve hedef okunurluğu doğrulanmalı. Daha az scroll tek başına kabul değildir. Yeni prototipte metrik/metadata ayrımı ve grup ilişkileri, kullanıcıya gösterilerek değerlendirilmeli. Bu rapor bütün bu kabul adımlarının tamamlandığı anlamına gelmez.
 
 Uygulama kodu, tasarım sözleşmesi ve sürüm değiştirilmedi; yeni Release yayımlanmadı.
+
+Uygulama tarihçesi: Bu rapordaki kabul edilen kapsam 4 Aralık 2026 açık uygulama/yayın talimatıyla 1.35.0 içinde uygulandı. Güncel uygulama kuralları TASARIM-SOZLESMESI.md, test/yayın durumu TEST-RAPORU-1.35.0.md içindedir; yukarıdaki analiz bulguları inceleme tarihinin kaydıdır.

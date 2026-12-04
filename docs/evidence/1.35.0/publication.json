@@ -1,0 +1,222 @@
+{
+  "version": "1.35.0",
+  "source_tag": "v1.35.0",
+  "source_commit": "2af9c3654dc40647b083d572893c9f3e0ec0f26a",
+  "ci": "https://github.com/emreguler-code/finans-paneli/actions/runs/47323411155",
+  "ci_status": "success",
+  "release": "https://github.com/emreguler-code/finans-paneli/releases/tag/v1.35.0",
+  "published_at": "2026-12-04T11:25:19Z",
+  "assets": {
+    "finans-paneli-1.35.0.zip": {
+      "bytes": 1596039,
+      "sha256": "e83b2ae9b069aa98abf0124c02afbc57f7a3fb1238aec9a0970768fffd5ff993",
+      "matches_local_package": true
+    },
+    "finans-paneli-1.35.0.zip.sha256": {
+      "bytes": 91,
+      "sha256": "7b5d798ff04195acb928000f99ff3440c9f9f25dd96a1fa01be9eb5e1ad47611",
+      "matches_local_package": true
+    },
+    "finans-paneli-1.35.0-hosting.zip": {
+      "bytes": 1582468,
+      "sha256": "39e2ebabb04dfc45e44f83c5ae336db2f1ec4ceb700c3e864ff9bff6eba1264e",
+      "matches_local_package": true
+    },
+    "finans-paneli-1.35.0-hosting.zip.sha256": {
+      "bytes": 99,
+      "sha256": "044cfb88972a9d0b24bd38e9643818f20a98d336225e822683986992c5dc5da4",
+      "matches_local_package": true
+    }
+  },
+  "hosting_matches_repository": true,
+  "jobs": [
+    {
+      "name": "Windows Firefox and Chromium layout",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm install --global npm@12.2.2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install firefox chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:party-ui",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save Windows layout evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "package",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate release ref",
+          "conclusion": "success"
+        },
+        {
+          "name": "Use project npm version",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run audit:security",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check PHP syntax",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test financial API and migration recovery",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare browser for checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare WebKit for mobile checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check compact party UI against synthetic API",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test desktop and mobile workflows",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test mobile layouts across Chromium and WebKit",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reconcile comprehensive demo and reports",
+          "conclusion": "success"
+        },
+        {
+          "name": "Package hosting files",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test packaged hosting installation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify archive",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify repository hosting package",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7.0.2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Add hosting archive to existing release",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Publish GitHub release",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save browser evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record release result for Git-only clients",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

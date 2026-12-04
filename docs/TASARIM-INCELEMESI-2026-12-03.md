@@ -133,3 +133,5 @@ Fontun satır kutusu ile harfin görünen mürekkep sınırı aynı değildir; C
 Kabul yalnız daha kısa sayfa veya taşmama olmayacak. Kontroller: hesap/tutar/tarihi hızla bulabilme; kritik uyarıyı fark edebilme; aynı rolde tutarlı hizalar; uzun isim/tutar/çok satır/hata/boş durum; dokunma hedeflerinin çakışmaması; klavye/odak; yüzde 200 yakınlaştırma ve metin aralığı artırma; reduced-motion; işlem seçenekleri geçişinde olağan form/listenin zıplamaması. Grafik/uyarılar okunurluk için büyüyebilir. Fiziksel Safari/telefon testi uygulama kabulünde ayrıca gerekli; emülasyon bunun yerine geçmez.
 
 Kod tarafında aynı özelliği farklı dosyalardan yöneten kurallar sadeleştirilmeli; geometriyi bileşen, ortak rol ölçülerini token yönetmeli. Sonradan yeni bir global override dosyası eklemek, bu analizin ortaya çıkardığı temel sorunu tekrarlar.
+
+Uygulama tarihçesi: Bu rapordaki kabul edilen kapsam 4 Aralık 2026 açık uygulama/yayın talimatıyla 1.35.0 içinde uygulandı. Güncel uygulama kuralları TASARIM-SOZLESMESI.md, test/yayın durumu TEST-RAPORU-1.35.0.md içindedir; yukarıdaki analiz bulguları inceleme tarihinin kaydıdır.

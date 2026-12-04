@@ -2070,3 +2070,5 @@ Impeccable incelemesi tamamlandı: [4 Aralık raporu](IMPECCABLE-TASARIM-INCELEM
 ### 4 Aralık 2026 — 1.35.0 uygulama ve yayın yetkisi
 
 Kullanıcının “analizden çıkardıklarını uygula ve yeni sürümü kodlayıp yayınla” talimatı; 3–4 Aralık bileşen/site geneli/Impeccable analizlerinin uygulanmasını, yerel ve Windows/Linux doğrulamasını, depoya kaynak/paket kaydını ve GitHub Release yayınını yetkilendirir. Kapsam: rol temelli yoğunluk, mobil kontrol görünümü/hedef ayrımı, hareket yerleşimi, özet/metrik/metadata, son işlemler, aylık özet, uyarı/bildirimler, hesap/kart/araç, rapor/ayar/arama ve bilgi paneli katmanı/odak düzeni, kontrast. Inter, finansal anlamlar, izinler, veri ve taslak koruması korunur. Hosting yüklemesi kullanıcıdadır; doğrudan hosting erişimi yapılmaz.
+
+1.35.0 uygulama/yayın tamamlandı. Kaynak/tag 2af9c3654dc40647b083d572893c9f3e0ec0f26a; Windows/Linux CI47323411155 başarılı. Hosting ZIP ve checksum depoda, dört varlık GitHub Release'de; indirilerek checksum/byte eşliği doğrulandı. Aktif sözleşme1.35, ayrıntılı kayıt TEST-RAPORU-1.35.0.md. Bu onay yalnız tamamlanan1.35 kapsamınındır; sonraki yeni talepler için sürekli uygulama izni oluşturmaz.
