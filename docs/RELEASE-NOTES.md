@@ -1,11 +1,9 @@
-Finans 1.35.0 — İçeriğe göre tutarlı ve kompakt düzen.
+Finans 1.36.0 — Finans domain modülü ve sayfalandırılmış hareket API'si.
 
-- Mobil ikonların görünen yüzeyi küçüldü; güvenli dokunma hedefi korundu.
-- Mobil hareket rozetleri ve başlıkları, form araç grupları düzeltildi.
-- Son işlemler, aylık dağılım, uyarı/bildirim, hesap/kart/araç ve rapor aralıkları içerik rolüne göre düzenlendi.
-- Küçük metin kontrastları, etkin ay dışı günler, kullanıcı düzenleme başlığı ve mobil bilgi paneli düzeltildi.
-- Inter, mevcut tasarım kimliği, finansal hesaplar ve taslak koruması korundu.
+- Finans etkilerinin hesaplanması artık ortak `domain.php` modülünde tek kaynaktan yapılır.
+- Yeni `events` API'si limit/offset, hesap, cari, tür, tarih ve arama filtreleriyle hareketleri sayfalar halinde döndürür.
+- Eski `state` sözleşmesi ve şema 13 finansal modeli korunur.
+- Hosting dokümantasyonu şema 13 ile tutarlı hale getirildi.
+- `package-release.py`, Git olmayan ortamda da kaynak dosyalarını paketleyebilir.
 
-Hostinge hazır dosya finans-paneli-1.35.0-hosting.zip'tir. api/config.php ile gerçek verileri ve özel yedekleri koruyarak paketin tamamını yükleyin. Şema13;1.33/1.34 kurulumunda ek şema geçişi gerekmez. Eski sürümlerde yöneticiyle update.php uygulayın. Demo yenileme/veri temizleme gerekmez.
-
-Fiziksel iPad/telefon testi yapılmadı. Hosting yüklemesi kullanıcı tarafından yapılır.
+Hostinge hazır dosya yayın aşamasındadır. Yayın için GitHub kimliği gerekir; bu ortamda GitHub Release henüz oluşturulmadı. Gerçek config, oturum, veri veya yedek paketlenmez.

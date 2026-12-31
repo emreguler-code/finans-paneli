@@ -2072,3 +2072,9 @@ Impeccable incelemesi tamamlandı: [4 Aralık raporu](IMPECCABLE-TASARIM-INCELEM
 Kullanıcının “analizden çıkardıklarını uygula ve yeni sürümü kodlayıp yayınla” talimatı; 3–4 Aralık bileşen/site geneli/Impeccable analizlerinin uygulanmasını, yerel ve Windows/Linux doğrulamasını, depoya kaynak/paket kaydını ve GitHub Release yayınını yetkilendirir. Kapsam: rol temelli yoğunluk, mobil kontrol görünümü/hedef ayrımı, hareket yerleşimi, özet/metrik/metadata, son işlemler, aylık özet, uyarı/bildirimler, hesap/kart/araç, rapor/ayar/arama ve bilgi paneli katmanı/odak düzeni, kontrast. Inter, finansal anlamlar, izinler, veri ve taslak koruması korunur. Hosting yüklemesi kullanıcıdadır; doğrudan hosting erişimi yapılmaz.
 
 1.35.0 uygulama/yayın tamamlandı. Kaynak/tag 2af9c3654dc40647b083d572893c9f3e0ec0f26a; Windows/Linux CI47323411155 başarılı. Hosting ZIP ve checksum depoda, dört varlık GitHub Release'de; indirilerek checksum/byte eşliği doğrulandı. Aktif sözleşme1.35, ayrıntılı kayıt TEST-RAPORU-1.35.0.md. Bu onay yalnız tamamlanan1.35 kapsamınındır; sonraki yeni talepler için sürekli uygulama izni oluşturmaz.
+
+### 31 Aralık 2026 — 1.36.0 zayıf yön düzeltme taslağı
+
+Kullanıcının yeni sürüm olarak yayın talebi üzerine yerel kaynakta modülerlik, API sayfalandırma, şema dokümantasyonu ve paketleme zayıflıkları düzeltildi. Finans etkilerinin tek kaynaklı domain modülüne taşınması, `events` sayfalandırılmış API'si, şema 13 dokümantasyon tutarlılığı ve Git olmadan paketleme fallback'i uygulanır. `state` sözleşmesi ve şema 13 finansal modeli korunur; gerçek config, oturum, veri veya yedek paketlenmez.
+
+Kod değişiklikleri yerel klasörde yapıldı. PHP/MariaDB entegrasyon testleri ve GitHub Release yayın henüz tamamlanmadı; bu ortamda PHP/Python/Git/GitHub CLI ve GitHub kimliği bulunmadığı için yayın ancak uygun kimlikle tamamlanabilir. Ayrıntılı durum [SURUM-1.36.0.md](SURUM-1.36.0.md) ve [TEST-RAPORU-1.36.0.md](TEST-RAPORU-1.36.0.md) içindedir.

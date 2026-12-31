@@ -28,12 +28,16 @@ code,r=call('update_apply',{});ok('Schema 11 update succeeds',code==200)
 ok('Schema 13 active',state()['schemaVersion']==13)
 code,r=post('demo_seed',profile='compact');assert code==200,r
 ok('Demo seed succeeds',r.get('demoReady'))
+code,r=call('events',limit=2,offset=0);ok('Paginated events return a bounded first page',code==200 and len(r['events'])==2 and r['total']>=2 and r['has_more'])
+code,r=call('events',limit=2,offset=2);ok('Paginated events advance by offset',code==200 and len(r['events'])==2 and r['offset']==2)
+code,r=call('events',limit=0);ok('Invalid pagination limit is rejected',code==422)
 from datetime import datetime
 from zoneinfo import ZoneInfo
 ok('Demo mode keeps real Istanbul day',state()['demo'] and state()['today']==datetime.now(ZoneInfo('Europe/Istanbul')).strftime('%Y-%m-%d'))
 ok('Administrator login survives demo reset',call('login',dict(username=os.environ['API_TEST_USERNAME'],password=os.environ['API_TEST_PASSWORD']))[0]==200)
 s=state();ok('Demo has 4 accounts including KMH and 3 cards',len(s['accounts'])==4 and len(s['cards'])==3)
 supplier=next(p for p in s['parties'] if p['type']=='Tedarikçi')['id'];person=next(p for p in s['parties'] if p['type']=='Personel')['id'];customer=next(p for p in s['parties'] if p['type']=='Müşteri')['id'];card=s['cards'][0]['id'];card2=s['cards'][1]['id']
+code,r=call('events',party=supplier,limit=200,offset=0);ok('Party-filtered events stay scoped',code==200 and all(e['party_id']==supplier for e in r['events']))
 before=entity('accounts','bank')['balance_cents'];balance=entity('parties',supplier)['balance_cents']
 id=event(operation='purchase_invoice',partyId=supplier,amount='1000',settled='250',due='')
 ok('Partial invoice moves only settled cash',entity('accounts','bank')['balance_cents']==before-25000)

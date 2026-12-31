@@ -25,7 +25,20 @@ for source in (ROOT / "dist/client/assets").rglob("*"):
         files["hosting/assets/" + source.relative_to(ROOT / "dist/client/assets").as_posix()] = source
 # Use tracked PHP files only, excluding any production/local configuration.
 import subprocess
-tracked = subprocess.check_output(["git", "ls-files", "-z", "public/api", "database"], cwd=ROOT).decode().split("\0")
+try:
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z", "public/api", "database"],
+        cwd=ROOT,
+        stderr=subprocess.DEVNULL,
+    ).decode().split("\0")
+except (subprocess.CalledProcessError, FileNotFoundError):
+    tracked = []
+    for folder in ("public/api", "database"):
+        tracked.extend(
+            path.relative_to(ROOT).as_posix()
+            for path in (ROOT / folder).rglob("*")
+            if path.is_file()
+        )
 for name in filter(None, tracked):
     source = ROOT / name
     if name.startswith("public/api/") and (source.suffix == ".php" and source.name != "config.php" or name == "public/api/bank-catalog.json"):

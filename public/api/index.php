@@ -71,9 +71,11 @@ if ($method === "POST") {
 }
 require __DIR__ . "/v2/fields.php";
 require __DIR__ . "/v2/core.php";
+require __DIR__ . "/v2/domain.php";
 require __DIR__ . "/v2/finance.php";
 require __DIR__ . "/v2/plans.php";
 require __DIR__ . "/v2/tracking.php";
+require __DIR__ . "/v2/events.php";
 try {
     $db = new PDO(
         "mysql:host=" .

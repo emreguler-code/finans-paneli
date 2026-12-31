@@ -97,7 +97,7 @@ module.exports = async ({ p, go, ok, out }) => {
     "Manual backup appears with schema and kind",
     await row
       .innerText()
-      .then((t) => t.includes("Şema 12") && t.includes("Elle alınan")),
+      .then((t) => t.includes("Şema 13") && t.includes("Elle alınan")),
   );
   const priorIds = await p
     .locator(".backup-row")

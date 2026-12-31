@@ -732,6 +732,9 @@ if ($method === "GET") {
     if ($action === "state") {
         reply(v2state($db));
     }
+    if ($action === "events") {
+        reply(eventPage($db, $_GET));
+    }
     if ($action === "audit") {
         permit("view");
         $entity = field($_GET, "entity", 40, true);

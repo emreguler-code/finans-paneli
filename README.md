@@ -1,4 +1,6 @@
-# Finans Paneli 1.35.0
+# Finans Paneli 1.36.0
+
+1.36.0: Finans etkilerini ayrı domain modülüne çıkarma; sayfalandırılmış `events` API'si; şema 13 dokümantasyon tutarlılığı ve Git olmadan paketleme fallback'i. [Kapsam](docs/SURUM-1.36.0.md) · [Doğrulama](docs/TEST-RAPORU-1.36.0.md).
 
 1.35.0: Site geneline rol temelli yerleşim; kompakt görünen mobil ikonlar ve güvenli hedefler, okunur kontrastlar, mobil hareketler, özet/uyarı/aylık grafik ve bilgi paneli düzeltmeleri. [Kapsam](docs/SURUM-1.35.0.md) · [Doğrulama](docs/TEST-RAPORU-1.35.0.md).
 
