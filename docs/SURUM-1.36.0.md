@@ -20,4 +20,5 @@ Finansal model, şema 13, mevcut `state` yanıtı, izinler ve taslak koruması d
 
 ## Yayın durumu
 
-Yerel kaynak, test ve paket hazır; güvenlik denetimi 0 vulnerabilities. GitHub `main` ve `v1.36.0` tag’i güncellendikten sonra `release.yml` çalıştırılacak; Release ve CI sonucu doğrulanacak. Canlı hosting dağıtımı yapılmadı.
+GitHub Release `v1.36.0` yayınlandı: https://github.com/emreguler-code/finans-paneli/releases/tag/v1.36.0
+CI run `52985775172` başarıyla tamamlandı; tag/commit `9c3675f`, dört varlık ve checksumlar doğrulandı. Canlı hosting dağıtımı yapılmadı.

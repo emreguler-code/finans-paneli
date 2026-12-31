@@ -8,11 +8,11 @@
 - Paketleme: tam ZIP 42 dosya, hosting ZIP 36 dosya; iki arşiv ZIP testi ve SHA-256 eşleşmesinden geçti. `ZipInfo.create_system = 3` ile platform metadata sabiti; Python 3.11 çıktısı CI checksumlarıyla eşleşti.
 - `tests/settings-browser.cjs`: manuel yedek satırında şema beklentisi 13 olarak güncellendi.
 
-## CI durumu
+## CI ve yayın durumu
 
-- İlk yayın çalışması `52979604989`: Windows layout ve `npm test` geçti; `package` job’i güvenlik denetimi adımında başarısız oldu.
-- İkinci çalışma `52981958664`: API/migrasyon, browser/mobile/demo, paket kurulum ve arşiv testi geçti; commit edilmiş hosting ZIP ile CI ürettiği ZIP eşleşmedi.
-- Güvenlik lock düzeltmesi ve deterministik ZIP metadata düzeltmesi tamamlandı; yeni yayın çalışması tag güncellemesiyle tetiklenecek.
-- PHP/MariaDB, browser/mobile/demo ve paket integration testleri CI kapsamındadır.
+- Başarılı yayın çalışması `52985775172`: Windows layout, PHP/API/migrasyon, browser/mobile/demo, paket kurulum, arşiv ve repository hosting package kontrolleri geçti.
+- GitHub Release `v1.36.0`: https://github.com/emreguler-code/finans-paneli/releases/tag/v1.36.0
+- Tag/commit: `v1.36.0` = `9c3675f604b0c6a54fd17834676b412c1cb86916`; dört Release varlığı ve SHA-256 digest’leri doğrulandı.
+- Tam ZIP: `ecbd9f142e3c524bb5578b012cbf4cb916554516c5efe2c587aed970df2fbcf0`; hosting ZIP: `dc24433b39041217a271712ec625801b1cf7fd094bd371c272a17a47ddb17fdb`.
 
 Gerçek veritabanı, config, oturum veya canlı hosting değişikliği yapılmadı.
