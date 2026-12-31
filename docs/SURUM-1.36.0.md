@@ -20,4 +20,4 @@ Finansal model, şema 13, mevcut `state` yanıtı, izinler ve taslak koruması d
 
 ## Yayın durumu
 
-Yerel değişiklikler uygulandı. GitHub Release henüz oluşturulmadı; Git/GitHub CLI ve GitHub kimliği bu ortamda yoktur. Yayın, `GH_TOKEN` veya GitHub CLI/Git kimliği sağlandıktan sonra yapılmalıdır.
+Yerel kaynak, test ve paket hazır; güvenlik denetimi 0 vulnerabilities. GitHub `main` ve `v1.36.0` tag’i güncellendikten sonra `release.yml` çalıştırılacak; Release ve CI sonucu doğrulanacak. Canlı hosting dağıtımı yapılmadı.

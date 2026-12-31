@@ -5,5 +5,6 @@ Finans 1.36.0 — Finans domain modülü ve sayfalandırılmış hareket API'si.
 - Eski `state` sözleşmesi ve şema 13 finansal modeli korunur.
 - Hosting dokümantasyonu şema 13 ile tutarlı hale getirildi.
 - `package-release.py`, Git olmayan ortamda da kaynak dosyalarını paketleyebilir.
+- Güvenlik denetimi 0 vulnerabilities; tam ZIP 42 dosya ve hosting ZIP 36 dosya ile SHA-256 dosyaları yayın varlıklarında.
 
-Hostinge hazır dosya yayın aşamasındadır. Yayın için GitHub kimliği gerekir; bu ortamda GitHub Release henüz oluşturulmadı. Gerçek config, oturum, veri veya yedek paketlenmez.
+Gerçek config, oturum, veri veya yedek paketlenmez; canlı hosting dağıtımı yapılmadı.
