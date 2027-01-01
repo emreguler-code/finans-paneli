@@ -385,7 +385,7 @@ h3 {
     min-width: 0;
     max-width: 100%;
     flex: 0 0 auto;
-    white-space: normal;
+    white-space: nowrap;
     word-break: normal;
     overflow-wrap: normal;
     padding: 2px 8px;

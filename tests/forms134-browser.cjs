@@ -192,6 +192,14 @@ data.events.push({
   plan: { role: "cash", parent_id: 1, index: 1, count: 1 },
   managed_parent_id: 1,
 });
+const istanbulToday = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Istanbul",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+const futurePeriod = new Date(istanbulToday + "T12:00:00Z");
+futurePeriod.setUTCDate(futurePeriod.getUTCDate() + 7);
 data.events.push({
   ...events[0],
   id: 9002,
@@ -203,7 +211,7 @@ data.events.push({
   card_name: "Test World",
   account_id: null,
   event_date: "2026-10-13",
-  period_date: "2027-01-01",
+  period_date: futurePeriod.toISOString().slice(0, 10),
   amount_cents: 10000,
   party_effect: 0,
   card_effect: 10000,

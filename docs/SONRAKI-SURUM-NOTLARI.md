@@ -2086,3 +2086,11 @@ Kullanıcı `finans-paneli-release` çalışma kopyasında, mevcut işlevleri ve
 - Ortak kabuk, gezinme, sayfa başlığı, özet ve duyarlı bileşenler sadeleştirilecek; rota, izin, finansal hesaplama, veri güvenliği ve taslak koruması değiştirilmeyecek.
 - Sayfaya özel `releaseNNN.css` yamaları eklenmeyecek; gerçek config, veri, oturum, şifre veya yedek paketlenmeyecek ve canlı hosting dağıtımı yapılmayacak.
 - Uygulama talimatı sonrası tasarım sözleşmesi, sürüm notları ve test raporu birlikte güncellenecek; build, format/audit, unit/site, browser ve mobil kontrolleri çalıştırılacak.
+
+### 1 Ocak 2027 — 1.37.0 CI mobil rozet kabul düzeltmesi
+
+İlk CI run 53149212822 paket job’unda `Mobile operation label stays on one line 390` hatası alındı. Job loguyla kök neden doğrulandı: sentetik `9002` kaydının `period_date` değeri `2027-01-01`, uygulama ise gerçek İstanbul gününü `2027-01-01` olarak kullanıyordu; kayıt Gelecek Dönem listesinde oluşmadı. Hata görünür **İşlem ekle** eyleminden kaynaklanmadı.
+
+- `tests/forms134-browser.cjs`: sentetik gelecek dönem tarihi gerçek İstanbul gününden yedi gün sonrasına üretilecek.
+- `src/styles/density.css`: kısa mobil işlem rozeti ortak yoğunluk kuralıyla tek satır kalacak.
+- Yerel Chromium `test:party-ui`, startup, lint, format, build, 101 birim, 4 site ve güvenlik denetimi geçti. CI ve Release sonucu yeniden doğrulanacak; fiziksel cihaz testi yapılmadı.
