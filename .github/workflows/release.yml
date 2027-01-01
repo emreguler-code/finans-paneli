@@ -93,6 +93,10 @@ jobs:
           cd dist/releases
           sha256sum -c *.sha256
           for archive in *.zip; do python3 -m zipfile -t "$archive"; done
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: hosting-package
+          path: dist/releases/*
       - name: Verify repository hosting package
         run: |
           python3 - <<'PYCODE'
@@ -106,10 +110,6 @@ jobs:
           checksum = committed.with_suffix('.zip.sha256').read_text().split()[0]
           assert hashlib.sha256(committed.read_bytes()).hexdigest() == checksum, 'Repository ZIP checksum is invalid'
           PYCODE
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: hosting-package
-          path: dist/releases/*
       - name: Add hosting archive to existing release
         if: github.event_name == 'workflow_dispatch' && inputs.publish_hosting
         env:

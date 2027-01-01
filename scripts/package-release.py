@@ -51,17 +51,18 @@ files["licenses/Inter-OFL.txt"] = ROOT / "src/assets/fonts/OFL.txt"
 files["licenses/SHADCN-LISANS.txt"] = ROOT / "docs/SHADCN-LISANS.txt"
 files["licenses/PDF-LISANSLARI.txt"] = ROOT / "docs/PDF-LISANSLARI.txt"
 def write_archive(path, entries):
-    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    # Stored entries keep archive bytes identical across Python/zlib platforms.
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as z:
         for name, source in sorted(entries.items()):
             if source.is_symlink():
                 raise SystemExit(f"Refusing symlink: {source}")
             info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
             info.create_system = 3
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             info.external_attr = 0o100644 << 16
             z.writestr(info, source.read_bytes())
     checksum = hashlib.sha256(path.read_bytes()).hexdigest()
-    (output / f"{path.name}.sha256").write_text(f"{checksum}  {path.name}\n")
+    (output / f"{path.name}.sha256").write_bytes(f"{checksum}  {path.name}\n".encode())
     print(f"Created {path.relative_to(ROOT)} ({len(entries)} files)")
 
 write_archive(archive, files)
