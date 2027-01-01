@@ -1,4 +1,6 @@
-# Finans Paneli 1.36.0
+# Finans Paneli 1.37.0
+
+1.37.0: Ortak kabuk ve gezinme sadeleşmesi; Genel bakışta görünür işlem eylemi; tek özet yüzeyinde daha kompakt, duyarlı görsel düzen. [Kapsam](docs/SURUM-1.37.0.md) · [Doğrulama](docs/TEST-RAPORU-1.37.0.md).
 
 1.36.0: Finans etkilerini ayrı domain modülüne çıkarma; sayfalandırılmış `events` API'si; şema 13 dokümantasyon tutarlılığı ve Git olmadan paketleme fallback'i. [Kapsam](docs/SURUM-1.36.0.md) · [Doğrulama](docs/TEST-RAPORU-1.36.0.md).
 

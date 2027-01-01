@@ -1,6 +1,6 @@
 # Sade Netlik — tek güncel tasarım sözleşmesi
 
-Sözleşme sürümü 1.35, 4 Aralık 2026. Kullanıcının tasarım analizi sonrası açık uygulama talimatıyla yürürlüğe girer. Önceki tasarım belgeleri ve AGENTS sürüm paragrafları tarihçedir. Çelişki halinde bu belge kullanılır; yeni bir kullanıcı kararı uygulamaya alınırken bu belge de güncellenir. Bu belge ürünün finansal hesaplama modelini değiştirmez.
+Sözleşme sürümü 1.37, 1 Ocak 2027. Kullanıcının tasarım analizi sonrası açık uygulama talimatıyla yürürlüğe girer. Önceki tasarım belgeleri ve AGENTS sürüm paragrafları tarihçedir. Çelişki halinde bu belge kullanılır; yeni bir kullanıcı kararı uygulamaya alınırken bu belge de güncellenir. Bu belge ürünün finansal hesaplama modelini değiştirmez.
 
 ## 1. Konsept ve görsel roller
 
@@ -99,3 +99,12 @@ Dar finansal form başlığı ve tarih araçları aynı bantta; işlem seçenekl
 Ay dışı takvim günleri etkin kontrolse devre dışı gibi opacity ile soldurulmaz; gün seçimi dar ekranda seçili günün gerçek ayrıntısına götürür. Kullanıcı düzenlemede mantıksal h2 başlığı bulunur, geçmiş alt başlıktır; iç kayıt yuvası ikinci dekoratif çerçeve oluşturmaz. Mobil menüden bilgi paneli açılmadan menü kapanır; panel navigasyon katmanının üstünde, blur olmadan gösterilir.
 
 Inter, seçili satırın sol vurgusu, finansal anlamlar, sıralama, izinler ve taslak koruması korunur. Impeccable'ın genel font/vurgu önerileri bu kararların yerine geçmez. Normal küçük metin kontrastı en az 4,5:1 olacak şekilde semantik renkler değerlendirilir; oran yukarı yuvarlanarak yeterli kabul edilmez.
+
+## 10. 1.37.0 — görsel kullanılabilirlik
+
+1 Ocak 2027 onayıyla ortak kabuk ve Genel bakış görsel dili sadeleştirilir. Rota, finansal anlamlar, izinler, veri güvenliği ve taslak koruması değiştirilmez.
+
+- Tam sidebar 200 px; marka, bölüm etiketi ve gezinme satırları daha kısa ortak boşluklarla kullanılır. Seçili menü turkuaz vurgu ve açık yüzeyle görünür; tam/ikon/gizli tercih ve mobil drawer davranışları korunur.
+- Header ve içerik üst boşlukları kompaktlaştırılır. Sayfa başlığı altında görünür **İşlem ekle** birincil eylemi bulunur; izin yoksa düğme devre dışı kalır. Mobilde 44 px dokunma hedefi ve okunur etiket korunur.
+- Genel bakış özeti tek dış yüzeyde kalır; metrik iç dolgusu 16 px, bölüm aralığı 16 px ve açıklama üst boşluğu 8 px olur. Geniş/dar/mobil yerleşim içerik genişliğine göre iki veya tek sütuna geçer; uzun etiket/tutar kırpılmaz.
+- Sayfaya özel releaseNNN.css yaması eklenmez. Ortak `app-shell.css`, `layout-tokens.css` ve mevcut yoğunluk stilleri kullanılır. Finansal hesaplama, API sözleşmesi ve şema değişmez.

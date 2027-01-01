@@ -2078,3 +2078,11 @@ Kullanıcının “analizden çıkardıklarını uygula ve yeni sürümü kodlay
 Kullanıcının yeni sürüm olarak yayın talebi üzerine yerel kaynakta modülerlik, API sayfalandırma, şema dokümantasyonu ve paketleme zayıflıkları düzeltildi. Finans etkilerinin tek kaynaklı domain modülüne taşınması, `events` sayfalandırılmış API'si, şema 13 dokümantasyon tutarlılığı ve Git olmadan paketleme fallback'i uygulanır. `state` sözleşmesi ve şema 13 finansal modeli korunur; gerçek config, oturum, veri veya yedek paketlenmez.
 
 Kod değişiklikleri yerel klasörde yapıldı. PHP/MariaDB entegrasyon testleri ve GitHub Release yayın henüz tamamlanmadı; bu ortamda PHP/Python/Git/GitHub CLI ve GitHub kimliği bulunmadığı için yayın ancak uygun kimlikle tamamlanabilir. Ayrıntılı durum [SURUM-1.36.0.md](SURUM-1.36.0.md) ve [TEST-RAPORU-1.36.0.md](TEST-RAPORU-1.36.0.md) içindedir.
+
+### 1 Ocak 2027 — 1.37.0 görsel arayüz uygulama ve yayın onayı
+
+Kullanıcı `finans-paneli-release` çalışma kopyasında, mevcut işlevleri ve finansal anlamları koruyan daha kullanışlı bir görsel arayüz istedi ve **“Onaylıyorum, uygula ve yayınla”** talimatıyla 1.37.0 uygulama/yayın kapsamını onayladı. Yerel uygulama ve paketleme tamamlandı; tarayıcı/mobil CI ve GitHub Release sonucu doğrulanacak.
+
+- Ortak kabuk, gezinme, sayfa başlığı, özet ve duyarlı bileşenler sadeleştirilecek; rota, izin, finansal hesaplama, veri güvenliği ve taslak koruması değiştirilmeyecek.
+- Sayfaya özel `releaseNNN.css` yamaları eklenmeyecek; gerçek config, veri, oturum, şifre veya yedek paketlenmeyecek ve canlı hosting dağıtımı yapılmayacak.
+- Uygulama talimatı sonrası tasarım sözleşmesi, sürüm notları ve test raporu birlikte güncellenecek; build, format/audit, unit/site, browser ve mobil kontrolleri çalıştırılacak.

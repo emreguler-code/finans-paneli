@@ -1,7 +1,7 @@
 /* Geometry only: theme and component paint never own these measurements. */
 
 :root {
-  --shell-nav-full: 216px;
+  --shell-nav-full: 200px;
   --shell-nav-compact: 72px;
   --shell-header-height: 56px;
   --shell-nav-height: 56px;

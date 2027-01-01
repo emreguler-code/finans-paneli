@@ -1,10 +1,9 @@
-Finans 1.36.0 — Finans domain modülü ve sayfalandırılmış hareket API'si.
+Finans 1.37.0 — daha kullanışlı görsel arayüz.
 
-- Finans etkilerinin hesaplanması artık ortak `domain.php` modülünde tek kaynaktan yapılır.
-- Yeni `events` API'si limit/offset, hesap, cari, tür, tarih ve arama filtreleriyle hareketleri sayfalar halinde döndürür.
-- Eski `state` sözleşmesi ve şema 13 finansal modeli korunur.
-- Hosting dokümantasyonu şema 13 ile tutarlı hale getirildi.
-- `package-release.py`, Git olmayan ortamda da kaynak dosyalarını paketleyebilir.
-- Güvenlik denetimi 0 vulnerabilities; tam ZIP 42 dosya ve hosting ZIP 36 dosya ile SHA-256 dosyaları yayın varlıklarında.
+- Ortak kabukta tam sidebar 200 px; marka, gezinme ve seçili menü vurgusu sadeleştirildi.
+- Genel bakış başlığında görünür **İşlem ekle** birincil eylemi; izin ve taslak koruması korunur.
+- Güncel durum özeti tek yüzeyde, daha kompakt iç dolgu ve duyarlı sütun düzeniyle sunulur.
+- Rota, finansal anlamlar, API sözleşmesi, izinler, veri güvenliği ve şema 13 değişmez.
+- Sayfaya özel releaseNNN.css yaması eklenmedi; gerçek config, veri, oturum, şifre veya yedek paketlenmedi.
 
-Gerçek config, oturum, veri veya yedek paketlenmez; canlı hosting dağıtımı yapılmadı.
+Canlı hosting dağıtımı yapılmadı; hosting yüklemesi kullanıcıdadır.

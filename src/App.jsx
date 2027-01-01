@@ -1226,14 +1226,14 @@ export function App({ initialData, onLogout }) {
                   <p>{descriptions[page]}</p>
                 </div>
                 <button
-                  className="primary-button icon-only"
+                  className="primary-button"
                   aria-label="İşlem ekle"
                   title="İşlem ekle"
                   disabled={!can(fullData.user, "create")}
                   onClick={() => openForm()}
                 >
                   <Plus size={18} />
-                  <span className="sr-only">İşlem ekle</span>
+                  <span>İşlem ekle</span>
                 </button>
               </div>
             )}
@@ -1285,7 +1285,11 @@ export function App({ initialData, onLogout }) {
                     {fullDate} itibarıyla <i />
                   </span>
                 </div>
-                <section className="summary" data-region="5">
+                <section
+                  className="summary"
+                  data-region="5"
+                  aria-label="Güncel finansal özet"
+                >
                   <div className="metric major">
                     <div className="metric-label">
                       <Wallet size={16} />

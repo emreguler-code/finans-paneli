@@ -1028,9 +1028,13 @@ const ok = (name, test) => {
     .getByRole("button", { name: "Yeni kayıt ekle", exact: true })
     .boundingBox();
   ok(
-    "Overview add button matches other pages",
-    overviewAdd.width === 44 &&
-      overviewAdd.height === 44 &&
+    "Overview add action is labeled and usable",
+    overviewAdd.width >= 44 &&
+      overviewAdd.height >= 36 &&
+      (await p
+        .locator(".page-title")
+        .getByRole("button", { name: "İşlem ekle", exact: true })
+        .innerText()) === "İşlem ekle" &&
       partyAdd.width === 44 &&
       partyAdd.height === 44,
   );
