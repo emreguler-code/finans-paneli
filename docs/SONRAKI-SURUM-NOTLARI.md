@@ -2081,11 +2081,11 @@ Kod değişiklikleri yerel klasörde yapıldı. PHP/MariaDB entegrasyon testleri
 
 ### 1 Ocak 2027 — 1.37.0 görsel arayüz uygulama ve yayın onayı
 
-Kullanıcı `finans-paneli-release` çalışma kopyasında, mevcut işlevleri ve finansal anlamları koruyan daha kullanışlı bir görsel arayüz istedi ve **“Onaylıyorum, uygula ve yayınla”** talimatıyla 1.37.0 uygulama/yayın kapsamını onayladı. Yerel uygulama ve paketleme tamamlandı; tarayıcı/mobil CI ve GitHub Release sonucu doğrulanacak.
+Kullanıcı `finans-paneli-release` çalışma kopyasında, mevcut işlevleri ve finansal anlamları koruyan daha kullanışlı bir görsel arayüz istedi ve **“Onaylıyorum, uygula ve yayınla”** talimatıyla 1.37.0 uygulama/yayın kapsamını onayladı. Yerel uygulama ve paketleme tamamlandı; CI run 53157468384 ve GitHub Release publish başarıyla tamamlandı. Kaynak/tag `5ac5832`; dört Release varlığı indirildi ve depo ile byte/checksum eşliği doğrulandı.
 
-- Ortak kabuk, gezinme, sayfa başlığı, özet ve duyarlı bileşenler sadeleştirilecek; rota, izin, finansal hesaplama, veri güvenliği ve taslak koruması değiştirilmeyecek.
-- Sayfaya özel `releaseNNN.css` yamaları eklenmeyecek; gerçek config, veri, oturum, şifre veya yedek paketlenmeyecek ve canlı hosting dağıtımı yapılmayacak.
-- Uygulama talimatı sonrası tasarım sözleşmesi, sürüm notları ve test raporu birlikte güncellenecek; build, format/audit, unit/site, browser ve mobil kontrolleri çalıştırılacak.
+- Ortak kabuk, gezinme, sayfa başlığı, özet ve duyarlı bileşenler sadeleştirildi; rota, izin, finansal hesaplama, veri güvenliği ve taslak koruması değiştirilmedi.
+- Sayfaya özel `releaseNNN.css` yaması eklenmedi; gerçek config, veri, oturum, şifre veya yedek paketlenmedi ve canlı hosting dağıtımı yapılmadı.
+- Uygulama talimatı sonrası tasarım sözleşmesi, sürüm notları ve test raporu birlikte güncellendi; build, format/audit, unit/site, browser ve mobil kontrolleri çalıştırıldı.
 
 ### 1 Ocak 2027 — 1.37.0 CI mobil rozet kabul düzeltmesi
 
@@ -2093,4 +2093,9 @@ Kullanıcı `finans-paneli-release` çalışma kopyasında, mevcut işlevleri ve
 
 - `tests/forms134-browser.cjs`: sentetik gelecek dönem tarihi gerçek İstanbul gününden yedi gün sonrasına üretilecek.
 - `src/styles/density.css`: kısa mobil işlem rozeti ortak yoğunluk kuralıyla tek satır kalacak.
-- Yerel Chromium `test:party-ui`, startup, lint, format, build, 101 birim, 4 site ve güvenlik denetimi geçti. CI ve Release sonucu yeniden doğrulanacak; fiziksel cihaz testi yapılmadı.
+- Yerel Chromium `test:party-ui`, startup, lint, format, build, 101 birim, 4 site ve güvenlik denetimi geçti. CI run 53157468384 Windows/Linux tarayıcı, mobil, API, paket ve Release kontrolleri geçti; fiziksel cihaz testi yapılmadı.
+
+### 1 Ocak 2027 — 1.37.0 paket eşliği ve yayın kaydı
+
+- Önceki CI run 53152415795’de depodaki hosting ZIP ile CI’ın ürettiği ZIP byte eşliği başarısız oldu. Python/zlib platform farkı giderildi: `scripts/package-release.py` `ZIP_STORED` ve LF checksum kullanıyor; CI paket artefaktını doğrulamadan önce yükler.
+- Yeni run 53157468384 başarıyla tamamlandı. Kaynak/tag `5ac5832`; [v1.37.0 Release](https://github.com/emreguler-code/finans-paneli/releases/tag/v1.37.0) dört varlıkla yayımlandı. İndirilen varlıklar depo kopyalarıyla byte eşliği ve SHA-256 kontrolünden geçti. Gerçek config, veri, oturum, şifre veya yedek paketlenmedi; canlı hosting dağıtımı yapılmadı.

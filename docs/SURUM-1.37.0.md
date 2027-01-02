@@ -17,4 +17,4 @@ Rota, mevcut işlevler, finansal anlamlar, izinler, API sözleşmesi, veri güve
 
 ## Yayın durumu
 
-Yerel lint, format, build, 101 birim testi, 4 site testi, güvenlik denetimi, Chromium `test:party-ui` ve startup kontrolü geçti. İlk CI run 53149212822 paket job’unda mobil rozet kabul testi başarısız oldu; kök neden sentetik dönem tarihinin gerçek İstanbul günüyle eşit olmasıydı. Test verisi ve ortak CSS düzeltildi; tarayıcı/mobil CI ve GitHub Release sonucu yeniden doğrulanacak.
+Yerel lint, format, build, 101 birim testi, 4 site testi ve güvenlik denetimi geçti. CI run 53157468384 Windows Firefox/Chromium ve Linux Chromium/WebKit kabulü, API/migrasyon/yedek, paketlenmiş hosting kurulum, ZIP checksum ve depodaki hosting ZIP byte eşliği ile GitHub Release publish adımları geçti. Kaynak/tag `5ac5832`; [v1.37.0 Release](https://github.com/emreguler-code/finans-paneli/releases/tag/v1.37.0) yayımlandı. Dört Release varlığı indirildi; depo ile byte eşliği ve checksum doğrulandı. Fiziksel cihaz testi yapılmadı; canlı hosting dağıtımı yapılmadı.
